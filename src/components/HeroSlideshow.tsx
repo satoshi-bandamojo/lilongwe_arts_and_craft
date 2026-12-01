@@ -14,11 +14,6 @@ const SLIDES = [
     alt: 'Illustrative leather craft and beadwork',
   },
   {
-    src: '/hero/prog_metal_art_1795640097184.jpg',
-    label: 'Metal art',
-    alt: 'Illustrative metal art practice',
-  },
-  {
     src: '/hero/prog_pottery_ceramics_1795640095183.jpg',
     label: 'Pottery and ceramics',
     alt: 'Illustrative pottery and ceramics',
