@@ -36,7 +36,7 @@ export const COLLABORATION_AREAS: CollaborationArea[] = [
   },
   {
     id: 'youth-empowerment',
-    title: 'Youth Empowerment & Inclusion',
+    title: 'Youth Skills & Inclusion',
     description:
       'Expanding holistic social support, safeguarding, and life skills programming for vulnerable youth aged 15–35.',
     examples: [

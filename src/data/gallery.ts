@@ -35,7 +35,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Basketry',
     medium: 'Woven natural sisal and reed fibres (Illustrative visual)',
     caption:
-      'Illustrative craft photograph highlighting traditional Malawian geometric basket weaving techniques.',
+      'An illustrative view of geometric basket weaving using natural reed and sisal fibres.',
     image: '/src/assets/images/about_basket_weaving_1795640094024.jpg',
     imageAlt: 'Illustrative close-up of artisan hands weaving a patterned natural reed basket',
     aspect: 'square',
@@ -101,7 +101,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Beadwork',
     medium: 'Glass seed beads and woven threadwork (Illustrative visual)',
     caption:
-      'Illustrative beadwork showcase celebrating vibrant geometric collars, bracelets, and wearable craft.',
+      'An illustrative view of geometric beadwork in collars, bracelets and other wearable pieces.',
     image: '/src/assets/images/prog_leather_beadwork_1795640095942.jpg',
     imageAlt: 'Illustrative photograph of intricate geometric African beaded necklaces and bracelets',
     aspect: 'square',
@@ -123,7 +123,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Photography',
     medium: 'Studio product photography & cinema framing (Illustrative visual)',
     caption:
-      'Illustrative production image showing how photography and videography elevate local craft into global markets.',
+      'An illustrative craft photography and video production setup for documenting and presenting finished work.',
     image: '/src/assets/images/prog_photography_video_1795640106739.jpg',
     imageAlt: 'Illustrative studio shoot with a young Malawian photographer framing woven baskets',
     aspect: 'square',
@@ -134,7 +134,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Music and Performing Arts',
     medium: 'Traditional percussion, acoustic music & dance (Illustrative visual)',
     caption:
-      'Illustrative courtyard performance reflecting LCAC’s proposed music, poetry, drama, and dance discipline.',
+      'An illustrative courtyard performance showing music, poetry, drama and dance.',
     image: '/src/assets/images/prog_performing_arts_1795640097839.jpg',
     imageAlt: 'Illustrative golden-hour courtyard gathering with African drummers and dancer',
     aspect: 'wide',

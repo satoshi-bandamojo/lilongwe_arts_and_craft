@@ -57,7 +57,7 @@ export function ContactForm({
     }
 
     setSubmissionStatus(
-      'Your details are valid, but this website is not connected to an enquiry service. Your message has not been sent.'
+      'Your details are complete, but this website is not connected to an enquiry service. Your message has not been sent.'
     );
   };
 
@@ -72,7 +72,7 @@ export function ContactForm({
           Send an Enquiry
         </h2>
         <p className="mt-1.5 text-sm text-[#272522]/75 leading-relaxed">
-          Share your interest in LCAC. This form is a frontend prototype and does not transmit or store messages.
+          Use this form to outline a programme question, partnership idea or general enquiry. It does not currently send or store messages.
         </p>
       </div>
 
@@ -204,7 +204,7 @@ export function ContactForm({
 
       <div className="pt-2">
         <Button type="submit" variant="primary" size="lg">
-          Check Enquiry
+          Submit Enquiry
         </Button>
       </div>
     </form>

@@ -15,50 +15,50 @@ export const INSTITUTIONAL_IDENTITY = {
   abbreviation: 'LCAC',
   location: 'Mtandire Township, Lilongwe, Malawi',
   statusNotice:
-    'Proposed Community Institution — LCAC is currently in its establishment and planning phase. Figures, curricula, and facilities presented on this website reflect the proposed institutional concept.',
-  tagline: 'Transforming Lives Through Creative Skills Development and Opportunity.',
+    'Proposed community institution — LCAC is currently in the establishment and planning phase. The figures, programmes and facilities shown here describe the proposed concept, not existing operations.',
+  tagline: 'Creative Skills, Practical Enterprise and Community Learning.',
   vision:
-    "To become Malawi's leading community arts and creative skills centre that transforms disadvantaged youth into innovative artists, entrepreneurs and community leaders.",
+    'A Malawi where disadvantaged young people can use creative skills, knowledge and culture to build secure and independent livelihoods.',
   mission:
-    'To empower vulnerable youth through creative arts education, entrepreneurship, mentorship and cultural preservation that create sustainable livelihoods and stronger communities.',
+    'To establish a community creative skills centre in Mtandire that provides practical arts training, entrepreneurship support, mentorship and cultural learning for vulnerable young people.',
   overallGoal:
     'To establish an inclusive community creative skills hub in Mtandire Township that equips disadvantaged young people aged 15–35 with practical artistic training, enterprise capability, and pathways to dignified employment and self-employment.',
   coreValues: [
     {
       title: 'Creativity',
-      description: 'Nurturing original expression, curiosity, and artistic exploration across traditional and contemporary forms.',
+      description: 'Encouraging original expression and artistic exploration in both traditional and contemporary work.',
     },
     {
       title: 'Excellence',
-      description: 'Upholding high standards of craftsmanship, design quality, and professional readiness.',
+      description: 'Taking care with craftsmanship, design quality and professional standards.',
     },
     {
       title: 'Inclusion',
-      description: 'Creating safe, welcoming pathways for out-of-school youth, young mothers, and young people with disabilities.',
+      description: 'Making studio learning welcoming and accessible to out-of-school youth, young mothers and young people with disabilities.',
     },
     {
       title: 'Integrity',
-      description: 'Operating with transparency, accountability, and stewardship in every community and partner relationship.',
+      description: 'Working with transparency, accountability and careful use of resources.',
     },
     {
       title: 'Innovation',
-      description: 'Connecting Malawian heritage craft with modern design thinking, digital tools, and sustainable materials.',
+      description: 'Connecting Malawian craft knowledge with current design methods, digital tools and sustainable materials.',
     },
     {
       title: 'Cultural Heritage',
-      description: 'Preserving, documenting, and revitalising indigenous Malawian artistic traditions for new generations.',
+      description: 'Preserving and teaching Malawian artistic traditions so they remain relevant to future generations.',
     },
     {
       title: 'Empowerment',
-      description: 'Equipping young people with confidence, agency, and practical skills to shape their own futures.',
+      description: 'Helping young people develop confidence and practical skills to make decisions about their own work and livelihoods.',
     },
     {
       title: 'Community Service',
-      description: 'Strengthening social cohesion and neighbourhood pride within Mtandire Township and wider Lilongwe.',
+      description: 'Contributing to social connection and shared pride in Mtandire Township and wider Lilongwe.',
     },
     {
       title: 'Sustainability',
-      description: 'Promoting eco-conscious production, circular material use, and financially resilient youth-led enterprises.',
+      description: 'Using materials responsibly and supporting creative work that can provide a reliable income over time.',
     },
   ],
   challengesAddressed: [
@@ -140,7 +140,7 @@ export const PROPOSED_FIVE_YEAR_TARGETS = [
   {
     value: '≥ 60%',
     label: 'Employed or Self-Employed',
-    detail: 'Proposed target proportion of graduates transitioning into employment or self-employment within 12 months.',
+    detail: 'Proposed target proportion of participants moving into employment or self-employment within 12 months.',
   },
   {
     value: '500',
@@ -155,7 +155,7 @@ export const BEYOND_SKILLS_PILLARS = [
     number: '01',
     title: 'Innovation & Product Development',
     summary:
-      'Through the proposed Innovation Hub, trainees will experiment with materials, prototype contemporary craft products, work alongside mentors, and test ideas through design competitions.',
+      'The proposed Innovation Hub would give learners space to test materials, develop craft products and receive feedback from mentors.',
     points: [
       'Product design',
       'Experimentation',
@@ -169,7 +169,7 @@ export const BEYOND_SKILLS_PILLARS = [
     number: '02',
     title: 'Entrepreneurship & Business Development',
     summary:
-      'Creative mastery is paired with commercial capability and business incubation so emerging makers can price accurately, manage finances, register ventures, and form cooperatives.',
+      'Creative training would be accompanied by practical business learning, including pricing, financial record keeping, marketing, registration and cooperative work.',
     points: [
       'Business planning & pricing',
       'Marketing, branding & digital marketing',
@@ -184,7 +184,7 @@ export const BEYOND_SKILLS_PILLARS = [
     number: '03',
     title: 'Market Access & Creative Enterprise',
     summary:
-      'LCAC aims to connect studio learning with public showcases, community craft markets, tourism and hospitality channels, and corporate commissions.',
+      'LCAC plans to help learners understand markets for craft and media work, including local buyers, public showcases and hospitality or corporate commissions.',
     points: [
       'Annual art festivals & monthly craft showcases',
       'Tourism partnerships, hotel & airport souvenir shops',
@@ -218,14 +218,14 @@ export const LIFE_SKILLS_TOPICS = [
 
 export const EXPECTED_IMPACT_OUTCOMES = [
   {
-    title: 'Youth Empowerment',
+    title: 'Youth Skills',
     description:
-      'Equipping vulnerable young people in Mtandire Township with practical skills, agency, and constructive alternatives to unemployment and substance abuse.',
+      'Helping vulnerable young people in Mtandire Township develop practical skills for work and independent enterprise.',
   },
   {
     title: 'Employment & Self-Employment',
     description:
-      'Preparing graduates for income-generating careers across craft production, design studios, media services, hospitality, and creative entrepreneurship.',
+      'Preparing participants for paid work or income-generating activities in craft production, design, media and creative enterprise.',
   },
   {
     title: 'Enterprise Development',
@@ -248,14 +248,14 @@ export const EXPECTED_IMPACT_OUTCOMES = [
       'Championing equal participation, leadership, and safe studio environments for young women and young mothers across every discipline.',
   },
   {
-    title: 'Personal Development & Confidence',
+    title: 'Personal Development',
     description:
-      'Strengthening emotional intelligence, communication, conflict resolution, and creative self-belief through integrated life skills mentorship.',
+      'Building communication, conflict resolution and emotional skills through integrated life skills learning.',
   },
   {
     title: 'Community Development',
     description:
-      'Transforming Mtandire Township into a vibrant cultural hub that fosters social cohesion, public arts appreciation, and neighbourhood pride.',
+      'Supporting public interest in the arts and creating opportunities for creative work within Mtandire Township.',
   },
 ];
 

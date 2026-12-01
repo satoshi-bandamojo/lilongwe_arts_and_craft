@@ -35,7 +35,7 @@ export function EmailSubscribeForm() {
         </Button>
       </div>
       <p id="updates-email-note" className="mt-2 text-xs text-[#272522]/65">
-        We’ll share LCAC establishment and programme updates when available.
+        Establishment and programme updates will be shared when they are available.
       </p>
       {status && (
         <p role="status" aria-live="polite" className="mt-3 text-sm text-[#7A3223]">

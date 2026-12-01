@@ -24,8 +24,8 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
     <div>
       <HeroSection
         kicker="Proposed Creative Curriculum"
-        title="14 Proposed Creative & Craft Disciplines."
-        description="Explore LCAC’s proposed training disciplines spanning traditional Malawian arts and crafts, fashion and textile design, digital media, and performing arts."
+        title="Creative & Craft Disciplines."
+        description="Browse the proposed disciplines, from traditional Malawian crafts to fashion, digital media and performing arts."
         note="Proposed Curriculum Notice: Course durations, tuition or bursary structures, admission criteria, and intake dates are not yet confirmed and will be determined as LCAC progresses toward establishment."
       />
 
@@ -129,7 +129,7 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
           <SectionHeading
             kicker="Integrated Core Modules"
             title="Entrepreneurship & Life Skills Alongside Every Studio"
-            description="To prepare young creatives for sustainable livelihoods and personal resilience, LCAC intends to pair every technical discipline with practical business and life skills training."
+            description="LCAC proposes to pair each technical discipline with practical business and life skills learning."
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

@@ -36,7 +36,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <BrandMark variant="light" />
             </a>
             <p className="max-w-sm text-sm leading-relaxed text-[#F2EBDD]/75">
-              A proposed creative skills centre in {INSTITUTIONAL_IDENTITY.location}.
+              A proposed community creative skills centre in {INSTITUTIONAL_IDENTITY.location}.
             </p>
           </div>
 

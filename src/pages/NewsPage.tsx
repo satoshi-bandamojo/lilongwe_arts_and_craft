@@ -28,7 +28,7 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
       <HeroSection
         kicker="Dispatches & Community Calendar"
         title="News & Events."
-        description="Institutional announcements, exhibitions, monthly craft markets, workshops, and community updates will be published here once LCAC commences programming."
+        description="Updates from LCAC will be published here after the institution is established and its programmes begin."
         note="Pre-Establishment Status: Because LCAC is currently a proposed institution, no scheduled events, dates, or published announcements are active yet."
       />
 
@@ -84,9 +84,8 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
                     No Published {selectedCategory === 'All' ? 'News or Events' : selectedCategory} Yet
                   </h2>
                   <p className="text-sm sm:text-base text-[#272522]/80 leading-relaxed max-w-xl mx-auto">
-                    LCAC is presently in its pre-establishment phase in Mtandire Township,
-                    Lilongwe. Rather than listing placeholder dates, this space remains empty until
-                    official announcements, exhibitions, or community workshops are confirmed.
+                    LCAC is in the pre-establishment phase in Mtandire Township, Lilongwe.
+                    This page will remain without news or events until official dates and activities are confirmed.
                   </p>
                   <div className="pt-2 flex flex-wrap justify-center gap-3">
                     <Button

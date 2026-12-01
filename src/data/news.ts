@@ -22,7 +22,7 @@ export const PLANNED_PROGRAMMING_FORMATS = [
   {
     category: 'Art Exhibitions' as NewsCategory,
     description:
-      'Curated public showcases celebrating painting, sculpture, ceramics, photography, and contemporary Malawian design.',
+      'Planned public displays of painting, sculpture, ceramics, photography and contemporary Malawian design.',
   },
   {
     category: 'Craft Markets' as NewsCategory,

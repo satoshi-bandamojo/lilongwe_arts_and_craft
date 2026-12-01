@@ -19,8 +19,8 @@ export function PartnershipsPage({ onNavigate }: PartnershipsPageProps) {
     <div>
       <HeroSection
         kicker="Partnerships"
-        title="Build creative opportunities together."
-        description="LCAC welcomes conversations with people and organisations who share an interest in creative skills, cultural heritage, and opportunities for young people in Mtandire."
+        title="Contribute to the establishment of LCAC"
+        description="LCAC is seeking conversations with people and organisations interested in creative training, cultural heritage and support for young people in Mtandire."
         note="All partnership opportunities are prospective. No organisations are currently identified as confirmed partners."
       />
 
@@ -31,7 +31,7 @@ export function PartnershipsPage({ onNavigate }: PartnershipsPageProps) {
               Ways to collaborate
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#272522]/80">
-              Partners could contribute knowledge, mentorship, equipment, training support, or resources as LCAC works toward establishment.
+              A partner could contribute knowledge, mentorship, equipment, training support or resources during establishment.
             </p>
             <ul className="mt-5 grid gap-2 sm:grid-cols-2 text-sm text-[#272522]/85">
               {PARTNERSHIP_AREAS.map((area) => (

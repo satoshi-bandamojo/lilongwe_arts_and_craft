@@ -16,8 +16,8 @@ export function PartnershipSection({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <SectionHeading
           kicker="Strategic Collaboration"
-          title="Together, We Can Create More Opportunities."
-          description="Establishing LCAC in Mtandire Township requires shared commitment across skills training, cultural preservation, mentorship, establishment funding, and market linkages. All named stakeholders are prospective partners invited to collaborate."
+          title="Working with others to establish LCAC"
+          description="LCAC intends to work with organisations and practitioners across training, cultural heritage, mentorship, establishment funding and market access. These are prospective areas of collaboration, not confirmed partnerships."
         />
         {compact && (
           <div className="shrink-0">

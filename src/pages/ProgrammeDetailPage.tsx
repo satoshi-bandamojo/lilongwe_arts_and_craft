@@ -93,7 +93,7 @@ export function ProgrammeDetailPage({
                 Core Technical Skills Taught
               </h2>
               <p className="text-sm text-[#272522]/75">
-                Foundational competencies outlined in LCAC’s concept framework for this discipline:
+                The core skills proposed for this discipline:
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 {programme.skillsTaught.map((skill) => (
@@ -142,8 +142,8 @@ export function ProgrammeDetailPage({
                 Integrated Beyond-Craft Support
               </h3>
               <p className="text-sm text-[#272522]/80 leading-relaxed">
-                Every learner in {programme.title} will also participate in LCAC’s cross-cutting
-                entrepreneurship and life skills curriculum:
+                Participants in {programme.title} would also study the proposed cross-cutting
+                entrepreneurship and life skills subjects:
               </p>
               <div className="text-xs text-[#272522]/80 space-y-2 pt-2 border-t border-[#272522]/10">
                 <p>

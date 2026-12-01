@@ -29,7 +29,7 @@ export function ContactPage() {
       <HeroSection
         kicker="Connect With LCAC"
         title="Get in Touch."
-        description="Express interest in LCAC’s establishment in Mtandire Township, explore strategic partnerships, or enquire about future creative training pathways."
+        description="Ask about the proposed programmes, share an interest in LCAC’s establishment or discuss a possible partnership."
         note={INSTITUTIONAL_IDENTITY.statusNotice}
       />
 
@@ -165,9 +165,8 @@ export function ContactPage() {
               </div>
 
               <p className="text-xs text-[#F2EBDD]/80 leading-relaxed">
-                Mtandire Township is a vibrant, densely populated residential community in
-                Lilongwe, Malawi. Exact street address and campus coordinates will be published
-                once site acquisition and facility establishment are finalised.
+                Mtandire Township is a residential community in Lilongwe, Malawi. The exact street
+                address and campus location are not yet confirmed.
               </p>
             </div>
           </aside>

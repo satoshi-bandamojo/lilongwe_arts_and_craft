@@ -25,17 +25,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Lilongwe Centre for Arts and Craft · Mtandire, Lilongwe
               </p>
               <h1 className="hidden font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-[#272522] lg:block lg:text-[4.5rem]">
-                Where Creativity
-                <span className="block mt-2 text-[#963F2D]">Becomes Opportunity.</span>
+                Creative Skills.
+                <span className="block mt-2 text-[#963F2D]">Practical Futures.</span>
               </h1>
               <p className="mt-6 max-w-2xl text-base sm:text-lg text-[#272522]/85 leading-[1.75]">
-                <strong className="font-semibold text-[#272522]">LCAC is a proposed community arts and skills centre</strong>{' '}
-                for young people aged 15–35. We will teach practical creative skills, connect learning
-                to enterprise and markets, and help turn local talent into lasting livelihoods.
+                <strong className="font-semibold text-[#272522]">LCAC is a proposed community arts and creative skills centre</strong>{' '}
+                for young people aged 15–35 in Mtandire Township. It will combine practical arts
+                training with entrepreneurship, mentorship and an understanding of Malawian culture.
               </p>
               <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#272522]/75 leading-relaxed">
-                By creating accessible paths to training and income, LCAC aims to respond to youth
-                unemployment while celebrating Malawian creativity and strengthening the community.
+                The centre is intended to give local young people useful creative skills and a clearer
+                route to employment or self-employment, while supporting the craft traditions around them.
               </p>
 
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl">
@@ -56,8 +56,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <HeroSlideshow
                 mobileTitle={
                   <h1 className="font-serif text-3xl font-semibold leading-[0.98] tracking-tight text-[#F2EBDD] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] sm:text-4xl">
-                    Where Creativity
-                    <span className="mt-1 block">Becomes Opportunity.</span>
+                    Creative Skills.
+                    <span className="mt-1 block">Practical Futures.</span>
                   </h1>
                 }
               />
@@ -73,7 +73,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="space-y-6">
               <SectionHeading
                 kicker="Who We Are"
-                title="A creative skills centre, built for community."
+                title="A proposed centre for Mtandire’s young creatives"
               />
               <div className="space-y-4 text-base text-[#272522]/85 leading-[1.75] max-w-2xl">
                 <p>
@@ -82,9 +82,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   for young people seeking practical, welcoming routes into creative work.
                 </p>
                 <p>
-                  Training will bring artistic practice together with entrepreneurship, mentorship,
-                  and access to markets—so creative talent can grow into skills, self-employment,
-                  and stronger local opportunity.
+                  Training would bring hands-on artistic practice together with business skills,
+                  mentorship and market awareness. The aim is to prepare young people for work in
+                  the creative sector or for starting their own small enterprise.
                 </p>
               </div>
               <div className="aspect-[16/7] overflow-hidden rounded-lg border border-[#272522]/12 bg-[#E7DEC9]">
@@ -125,8 +125,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div>
             <SectionHeading
               kicker="Proposed Training Framework"
-              title="Explore our programmes."
-              description="Discover creative disciplines that connect Malawian craft heritage with contemporary design, digital media, and performance."
+              title="Fourteen proposed creative disciplines"
+              description="The programmes bring together Malawian craft traditions, contemporary design, digital media and performance."
             />
           </div>
 
@@ -161,15 +161,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
               <SectionHeading
                 kicker="Beyond Creative Skills"
-                title="Turning Creative Skills Into Opportunities."
-                description="Technical artistry alone is not enough. Every LCAC pathway pairs hands-on studio practice with business development, life skills, and real market channels."
+                title="Creative practice and practical support"
+                description="The proposed LCAC model would pair studio practice with business development, life skills and links to potential markets."
               />
               <div className="rounded-2xl bg-[#E7DEC9] p-6 sm:p-7">
                 <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#963F2D]">
                   The bigger picture
                 </p>
                 <p className="mt-3 font-serif text-2xl font-semibold leading-snug text-[#272522]">
-                  Make meaningful work. Build a livelihood. Shape what comes next.
+                  Learn a craft. Develop a business. Find a place in the creative community.
                 </p>
               </div>
               <div
@@ -226,8 +226,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <SectionHeading
               kicker="Our Vision & Impact"
-              title="Building More Than Skills. Building Futures."
-              description="Once established in Mtandire Township, LCAC’s proposed five-year plan is designed to measure real livelihood transitions—from creative skills development to employment, enterprise creation, and community renewal."
+              title="Proposed outcomes for the first five years"
+              description="These targets describe what LCAC hopes to measure after establishment, including skills training, employment or self-employment and youth-led enterprises."
               tone="light"
             />
           <ImpactStats tone="forest" />
@@ -245,7 +245,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="py-16 sm:py-22 lg:py-24 bg-[#F2EBDD]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#963F2D]">
-            Join the Establishment Journey
+            LCAC Establishment Updates
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#272522] leading-[1.12]">
             Get updates as LCAC takes shape.

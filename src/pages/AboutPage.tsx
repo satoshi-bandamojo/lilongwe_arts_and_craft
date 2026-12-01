@@ -13,8 +13,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
     <div>
       <HeroSection
         kicker="Institutional Profile · Proposed Centre"
-        title="Transforming Lives Through Creative Skills Development and Opportunity."
-        description="The Lilongwe Centre for Arts and Craft (LCAC) is a proposed community-based creative skills development centre in Mtandire Township, Lilongwe, Malawi—envisioned to empower vulnerable youth aged 15–35 through practical creative training, enterprise, and cultural preservation."
+        title="A proposed centre for creative learning in Mtandire"
+        description="The Lilongwe Centre for Arts and Craft (LCAC) is a proposed community-based centre in Mtandire Township, Lilongwe, Malawi. It would serve vulnerable young people aged 15–35 through practical arts training, entrepreneurship, mentorship and cultural preservation."
         note={INSTITUTIONAL_IDENTITY.statusNotice}
       />
 
@@ -24,20 +24,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="lg:col-span-6 space-y-5">
             <SectionHeading
               kicker="01 · Background"
-              title="Rooted in Mtandire Township, Built for Youth Agency."
+              title="Why LCAC is being proposed"
             />
             <div className="space-y-4 text-base text-[#272522]/85 leading-[1.75]">
               <p>
-                Across Lilongwe’s high-density communities such as Mtandire Township, thousands of
-                creative, capable young people face steep barriers to formal training, employment,
-                and capital. Without constructive economic pathways, talent too often remains
-                untapped.
+                Many young people in Mtandire and surrounding communities have creative ability,
+                but may have limited access to practical training, work experience or business support.
               </p>
               <p>
-                LCAC is conceived as an accessible neighbourhood creative institution—not an
-                ordinary classroom, nor a short-term charity project, but a permanent skills and
-                enterprise studio where young people can master traditional Malawian crafts,
-                contemporary design, and digital media while building real livelihoods.
+                LCAC is planned as a local centre where young people can study traditional Malawian
+                crafts alongside contemporary design and digital media. Its programmes would also
+                include the entrepreneurship and mentorship needed to develop work or a small business.
               </p>
             </div>
           </div>
@@ -128,7 +125,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <SectionHeading
             kicker="05 · Guiding Principles"
             title="Nine Core Institutional Values"
-            description="Every studio, mentorship relationship, and community initiative proposed by LCAC is anchored in these nine values."
+            description="The proposed programmes, mentorship and community work would be guided by these nine values."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -180,7 +177,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="lg:col-span-6 space-y-6">
             <SectionHeading
               kicker="08 · Target Beneficiaries"
-              title="Who LCAC Intends to Empower"
+              title="Young People LCAC Intends to Serve"
             />
             <div className="space-y-4">
               {INSTITUTIONAL_IDENTITY.targetBeneficiaries.map((item) => (

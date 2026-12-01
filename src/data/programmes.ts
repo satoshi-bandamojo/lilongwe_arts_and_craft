@@ -15,9 +15,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Fine Arts',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
-      'Foundational and contemporary visual expression across drawing, painting, sculpture, and community murals.',
+      'Drawing, painting, sculpture and murals for personal, public and commissioned work.',
     overview:
-      'The proposed Fine Arts programme will guide learners from observational drawing and colour theory to large-scale murals, figurative painting, and three-dimensional sculpture rooted in Malawian visual storytelling.',
+      'The proposed Fine Arts programme would introduce drawing, colour, painting and sculpture. Learners could apply these skills to portraits, murals and work shaped by Malawian stories and places.',
     skillsTaught: ['Drawing', 'Painting', 'Sculpture', 'Murals'],
     enterprisePathways: [
       'Original canvas and mural commissions for public and hospitality spaces',
@@ -34,9 +34,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Wood Craft',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
-      'Practical woodworking, sculptural carving, furniture making, and finely finished decorative timber pieces.',
+      'Furniture making, wood carving, joinery and finished timber products.',
     overview:
-      'Combining Malawian carving heritage with contemporary joinery and design standards, this proposed discipline equips young makers to build durable furniture, functional homeware, and carved cultural pieces.',
+      'This proposed discipline would teach the use of hand tools and woodworking equipment for furniture, household objects and carved designs. It would include care for materials and the construction methods needed for durable work.',
     skillsTaught: ['Furniture', 'Carving', 'Decorative products'],
     enterprisePathways: [
       'Bespoke furniture and interior joinery workshops',
@@ -53,9 +53,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Pottery and Ceramics',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
-      'Hands-on clay modelling, wheel-thrown and hand-built pottery, decorative ceramics, and functional kitchenware.',
+      'Preparing clay and making practical or decorative pots, bowls and vessels.',
     overview:
-      'Rooted in Malawi’s rich clay traditions, the proposed Pottery and Ceramics studio will teach clay preparation, hand-building, wheel throwing, surface glazing, and firing for both functional kitchenware and gallery vessels.',
+      'The proposed Pottery and Ceramics programme would cover clay preparation, hand-building and wheel throwing. Learners could practise glazing and firing, then make pieces for domestic use or exhibition.',
     skillsTaught: ['Clay modelling', 'Pottery', 'Decorative ceramics', 'Kitchenware'],
     enterprisePathways: [
       'Tableware and ceramic vessel supply for lodges, restaurants, and homes',
@@ -72,9 +72,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Fashion and Textile Design',
     categoryGroup: 'Fashion & Design',
     shortDescription:
-      'Apparel creation, pattern drafting, fabric printing, tie and dye, intricate embroidery, and contemporary jewellery.',
+      'Garment making, pattern drafting, fabric printing, dyeing and embroidery.',
     overview:
-      'This proposed studio bridges precision tailoring with textile surface innovation—helping young designers build cohesive clothing, fabric, and accessory collections suited to local retail and international markets.',
+      'The proposed Fashion and Textile Design programme would teach garment construction, sizing and pattern drafting. It would also include textile printing, tie and dye, embroidery and the making of coordinated clothing or accessories.',
     skillsTaught: [
       'Tailoring',
       'Garment making',
@@ -98,9 +98,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Leather Craft',
     categoryGroup: 'Fashion & Design',
     shortDescription:
-      'Pattern cutting, hand-stitching, and finishing for durable bags, belts, footwear, and everyday leather goods.',
+      'Cutting, stitching and finishing leather products such as bags, belts and shoes.',
     overview:
-      'Trainees in the proposed Leather Craft workshop will master hide selection, pattern engineering, saddle stitching, edge finishing, and hardware fitting to craft heirloom-quality bags, belts, shoes, and wallets.',
+      'The proposed Leather Craft programme would cover leather selection, pattern making and hand-stitching. Learners could practise edge finishing, fitting hardware and making consistent bags, belts, wallets or footwear.',
     skillsTaught: ['Bags', 'Belts', 'Shoes', 'Wallets'],
     enterprisePathways: [
       'Small-batch leather accessory brands and corporate gift lines',
@@ -117,9 +117,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Metal Art',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
-      'Expressive metalwork, artistic welding, surface patination, and sculptural home décor.',
+      'Cutting, shaping and welding metal for sculpture, fittings and decorative objects.',
     overview:
-      'The proposed Metal Art discipline introduces safe welding practice, metal bending, texture finishing, and structural composition to turn steel and reclaimed metal into architectural accents and home décor.',
+      'The proposed Metal Art programme would teach safe workshop practice, metal cutting and bending, welding and surface finishing. Learners could use these methods to make sculptures, furniture parts or architectural pieces.',
     skillsTaught: ['Decorative metalwork', 'Welding art', 'Home décor'],
     enterprisePathways: [
       'Architectural grilles, lighting fixtures, and sculptural interior décor',
@@ -136,9 +136,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Basketry',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
-      'Traditional Malawian natural-fibre weaving paired with contemporary forms for modern interiors.',
+      'Natural-fibre basket weaving, pattern work and useful or decorative forms.',
     overview:
-      'Preserving vital rural and peri-urban weaving knowledge, the proposed Basketry programme explores harvesting, natural dyeing, structural coiling, and modern basketry silhouettes for domestic and international audiences.',
+      'The proposed Basketry programme would teach weaving with materials such as sisal and reed, including preparation, coiling and patterning. Learners could make storage baskets, trays and other items for homes or public spaces.',
     skillsTaught: ['Traditional weaving', 'Modern basket designs'],
     enterprisePathways: [
       'Woven homeware, lighting shades, and storage collections',
@@ -155,9 +155,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Beadwork',
     categoryGroup: 'Fashion & Design',
     shortDescription:
-      'Intricate colour composition and fine beading techniques for necklaces, bracelets, and decorative home pieces.',
+      'Beading, colour selection and finishing for jewellery and decorative objects.',
     overview:
-      'The proposed Beadwork discipline develops precision pattern design, colour harmony, wire and thread finishing, and accessory prototyping for fashion adornment and interior accents.',
+      'The proposed Beadwork programme would cover pattern planning, threading and wirework, and consistent finishing of beads. Learners could make necklaces, bracelets and small decorative pieces.',
     skillsTaught: ['Necklaces', 'Bracelets', 'Home décor'],
     enterprisePathways: [
       'Boutique jewellery and fashion collaboration lines',
@@ -174,9 +174,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Recycling Art',
     categoryGroup: 'Fashion & Design',
     shortDescription:
-      'Creative circular design transforming plastic waste and reclaimed materials into upcycled furniture and eco-products.',
+      'Making useful objects and art from discarded plastic, glass, wood and other materials.',
     overview:
-      'Addressing environmental sustainability alongside youth enterprise, the proposed Recycling Art studio trains learners to reimagine discarded plastics, glass, and scrap timber into durable furniture and eco-friendly products.',
+      'The proposed Recycling Art programme would introduce ways to sort, clean and prepare reclaimed materials. Learners could practise joining, shaping and finishing waste materials for furniture, displays or everyday products.',
     skillsTaught: [
       'Plastic recycling',
       'Upcycled furniture',
@@ -198,9 +198,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Graphic Design',
     categoryGroup: 'Digital & Media Arts',
     shortDescription:
-      'Visual communication, Adobe Photoshop and Illustrator workflows, brand identity, and product packaging.',
+      'Page layout, typography, image editing, logos and product packaging.',
     overview:
-      'Equipping youth for Malawi’s growing digital economy, the proposed Graphic Design track builds practical fluency in layout, typography, image editing, brand systems, and market-ready product packaging.',
+      'The proposed Graphic Design programme would cover layout, typography and image editing using digital design software. Learners could practise creating logos, posters and clear packaging for local products.',
     skillsTaught: [
       'Adobe Photoshop',
       'Adobe Illustrator',
@@ -213,7 +213,7 @@ export const PROGRAMMES: Programme[] = [
       'Digital marketing assets for SMEs and cultural organisations',
     ],
     image: '/src/assets/images/prog_digital_arts_1795640109143.jpg',
-    imageAlt: 'Illustrative studio scene of a young African graphic designer creating vibrant brand packaging on a workstation',
+    imageAlt: 'Illustrative studio scene of a young African graphic designer working on brand packaging at a workstation',
   },
   {
     id: 'photography',
@@ -222,9 +222,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Photography',
     categoryGroup: 'Digital & Media Arts',
     shortDescription:
-      'Camera craft, studio lighting, product styling, portrait direction, and documentary event coverage.',
+      'Camera use, composition, lighting and editing for portraits, products and events.',
     overview:
-      'The proposed Photography programme trains young visual storytellers in composition, natural and studio lighting, post-production, and commercial product photography that helps local artisans sell online and abroad.',
+      'The proposed Photography programme would teach exposure, composition and both natural and studio lighting. Learners could practise portrait, product and event photography, as well as image selection and basic editing.',
     skillsTaught: ['Product photography', 'Studio photography', 'Event photography'],
     enterprisePathways: [
       'Product photography for craftspeople and fashion labels',
@@ -241,9 +241,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Videography',
     categoryGroup: 'Digital & Media Arts',
     shortDescription:
-      'Visual storytelling through documentary filmmaking, commercial video production, and social media content.',
+      'Planning, filming and editing documentaries, interviews and short commercial videos.',
     overview:
-      'From pre-production scripting to camera movement, sound capture, and editing, the proposed Videography track enables young creatives to produce compelling documentaries, brand films, and digital campaigns.',
+      'The proposed Videography programme would cover scripting, camera movement, lighting and sound recording. Learners could practise editing short documentaries, event films and clear promotional videos.',
     skillsTaught: [
       'Documentary production',
       'Commercial videos',
@@ -264,9 +264,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Digital Arts',
     categoryGroup: 'Digital & Media Arts',
     shortDescription:
-      'Contemporary digital creativity spanning animation, character and editorial illustration, and digital painting.',
+      'Digital painting, illustration, animation and screen-based visual storytelling.',
     overview:
-      'The proposed Digital Arts curriculum opens pathways into screen-based creative industries—teaching tablet illustration, digital painting, motion fundamentals, and visual storytelling for global remote and local markets.',
+      'The proposed Digital Arts programme would teach digital drawing, painting and basic animation. Learners could work with tablets and drawing software to make illustrations and visual sequences for print or screen.',
     skillsTaught: [
       'Animation',
       'Illustration',
@@ -288,9 +288,9 @@ export const PROGRAMMES: Programme[] = [
     title: 'Music and Performing Arts',
     categoryGroup: 'Music & Performing Arts',
     shortDescription:
-      'Cultural performance and contemporary expression across traditional dance, drama, poetry, and music production.',
+      'Traditional dance, drama, poetry, live performance and music production.',
     overview:
-      'Celebrating Malawi’s living performance traditions alongside modern stagecraft and audio recording, this proposed discipline builds disciplined performers, spoken-word poets, dramatists, and music producers.',
+      'The proposed Music and Performing Arts programme would include movement, acting, spoken word and music recording. Learners could practise individual and ensemble performance using both Malawian traditions and contemporary stagecraft.',
     skillsTaught: [
       'Traditional dance',
       'Drama',
