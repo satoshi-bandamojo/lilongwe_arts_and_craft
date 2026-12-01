@@ -2,7 +2,6 @@ import { ArrowRight, BriefcaseBusiness, Palette } from 'lucide-react';
 import { PROGRAMMES } from '../data/programmes';
 import { BEYOND_SKILLS_PILLARS, INSTITUTIONAL_IDENTITY } from '../data/site';
 import { Button } from '../components/Button';
-import { EmailSubscribeForm } from '../components/EmailSubscribeForm';
 import { HeroSlideshow } from '../components/HeroSlideshow';
 import { ImpactStats } from '../components/ImpactStats';
 import { PartnershipSection } from '../components/PartnershipSection';
@@ -241,21 +240,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 9. Final Call to Action */}
-      <section className="py-16 sm:py-22 lg:py-24 bg-[#F2EBDD]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#963F2D]">
-            LCAC Establishment Updates
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#272522] leading-[1.12]">
-            Get updates as LCAC takes shape.
-          </h2>
-          <p className="text-base sm:text-lg text-[#272522]/80 leading-[1.7] max-w-2xl mx-auto">
-            Subscribe for news about the centre’s establishment, programmes, and opportunities to get involved.
-          </p>
-          <EmailSubscribeForm />
-        </div>
-      </section>
 
     </div>
   );
