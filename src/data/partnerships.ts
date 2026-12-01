@@ -75,7 +75,7 @@ export const COLLABORATION_AREAS: CollaborationArea[] = [
     examples: [
       'Corporate gift production and hospitality procurement',
       'Hotel gift shops, airport retail, and festival showcases',
-      'Online marketplace and regional export readiness',
+      'Regional creative showcases and export readiness',
     ],
   },
 ];

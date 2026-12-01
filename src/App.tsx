@@ -5,7 +5,6 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
-import { ImpactPage } from './pages/ImpactPage';
 import { NewsPage } from './pages/NewsPage';
 import { PartnershipsPage } from './pages/PartnershipsPage';
 import { ProgrammeDetailPage } from './pages/ProgrammeDetailPage';
@@ -49,8 +48,6 @@ export default function App() {
             onNavigate={navigate}
           />
         );
-      case 'impact':
-        return <ImpactPage onNavigate={navigate} />;
       case 'gallery':
         return <GalleryPage />;
       case 'news':

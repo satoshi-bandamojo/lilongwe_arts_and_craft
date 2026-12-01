@@ -4,7 +4,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', path: '/', pageKey: 'home' },
   { label: 'About Us', path: '/about', pageKey: 'about' },
   { label: 'Programmes', path: '/programmes', pageKey: 'programmes' },
-  { label: 'Our Impact', path: '/impact', pageKey: 'impact' },
   { label: 'Gallery', path: '/gallery', pageKey: 'gallery' },
   { label: 'News & Events', path: '/news', pageKey: 'news' },
   { label: 'Partnerships', path: '/partnerships', pageKey: 'partnerships' },
@@ -175,7 +174,7 @@ export const BEYOND_SKILLS_PILLARS = [
       'Business planning & pricing',
       'Marketing, branding & digital marketing',
       'Financial literacy & customer service',
-      'E-commerce & export readiness',
+      'Export readiness & customer relations',
       'Shared workspaces & business registration support',
       'Cooperative formation & microfinance access',
     ],
@@ -185,11 +184,10 @@ export const BEYOND_SKILLS_PILLARS = [
     number: '03',
     title: 'Market Access & Creative Enterprise',
     summary:
-      'LCAC aims to bridge studio learning and real buyers through festivals, monthly craft markets, tourism hospitality channels, online retail, and corporate commissions.',
+      'LCAC aims to connect studio learning with public showcases, community craft markets, tourism and hospitality channels, and corporate commissions.',
     points: [
-      'Annual art festivals & monthly craft markets',
+      'Annual art festivals & monthly craft showcases',
       'Tourism partnerships, hotel & airport souvenir shops',
-      'Online marketplace & export promotion',
       'Corporate gift production',
     ],
   },
@@ -203,8 +201,6 @@ export const ENTREPRENEURSHIP_TOPICS = [
   'Customer service',
   'Pricing',
   'Digital marketing',
-  'E-commerce',
-  'Export readiness',
 ];
 
 export const LIFE_SKILLS_TOPICS = [

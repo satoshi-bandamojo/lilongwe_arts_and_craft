@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
+import { PROGRAMMES } from '../data/programmes';
 import type {
   ContactFormData,
   ContactValidationErrors,
@@ -9,116 +10,56 @@ import { validateContactForm } from '../utils/validation';
 import { Button } from './Button';
 
 const ENQUIRY_CATEGORIES: EnquiryCategory[] = [
-  'General Enquiry',
-  'Youth Training Interest',
-  'Partnership & Collaboration',
-  'Funding & Sponsorship',
-  'Mentorship & Teaching',
-  'Media & Institutional Briefing',
+  'Programme enquiry',
+  'General enquiry',
+  'Partnership opportunity',
+  'Sponsorship',
+  'Volunteering',
+  'Other',
 ];
 
-const INITIAL_FORM: ContactFormData = {
-  fullName: '',
-  email: '',
-  subject: '',
-  category: '',
-  message: '',
-};
-
 interface ContactFormProps {
-  onSubmitEnquiry?: (data: ContactFormData) => void | Promise<void>;
+  initialCategory?: EnquiryCategory;
+  initialProgrammeSlug?: string;
 }
 
-export function ContactForm({ onSubmitEnquiry }: ContactFormProps) {
-  const [formData, setFormData] = useState<ContactFormData>(INITIAL_FORM);
+export function ContactForm({
+  initialCategory,
+  initialProgrammeSlug = '',
+}: ContactFormProps) {
+  const [formData, setFormData] = useState<ContactFormData>({
+    fullName: '',
+    email: '',
+    phone: '',
+    category: initialCategory ?? (initialProgrammeSlug ? 'Programme enquiry' : ''),
+    programmeSlug: initialProgrammeSlug,
+    message: '',
+  });
   const [errors, setErrors] = useState<ContactValidationErrors>({});
-  const [previewPayload, setPreviewPayload] = useState<ContactFormData | null>(null);
+  const [submissionStatus, setSubmissionStatus] = useState('');
 
-  const handleChange = (
-    field: keyof ContactFormData,
-    value: string
-  ) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+  const handleChange = (field: keyof ContactFormData, value: string) => {
+    setFormData((previous) => ({ ...previous, [field]: value }));
+    setSubmissionStatus('');
     if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
+      setErrors((previous) => ({ ...previous, [field]: undefined }));
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
     const result = validateContactForm(formData);
+    setErrors(result.errors);
 
     if (!result.isValid) {
-      setErrors(result.errors);
-      setPreviewPayload(null);
+      setSubmissionStatus('');
       return;
     }
 
-    setErrors({});
-    if (onSubmitEnquiry) {
-      await onSubmitEnquiry(formData);
-    }
-    setPreviewPayload(formData);
-  };
-
-  const handleReset = () => {
-    setFormData(INITIAL_FORM);
-    setErrors({});
-    setPreviewPayload(null);
-  };
-
-  if (previewPayload) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="p-6 sm:p-8 rounded-lg bg-[#F7F2E8] border border-[#30483C]/30 space-y-5"
-      >
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="w-6 h-6 text-[#30483C] shrink-0 mt-0.5" aria-hidden="true" />
-          <div>
-            <h3 className="font-serif text-2xl font-semibold text-[#272522]">
-              Enquiry Validated (Frontend Prototype Preview)
-            </h3>
-            <p className="mt-2 text-sm text-[#272522]/80 leading-relaxed">
-              Your enquiry passed all validation checks. Because this is an initial frontend prototype and LCAC’s backend is not yet connected,{' '}
-              <strong className="font-semibold text-[#272522]">
-                no message has been transmitted to a server or inbox.
-              </strong>{' '}
-              In the upcoming phase, this form will store enquiries directly in Supabase.
-            </p>
-          </div>
-        </div>
-
-        <dl className="p-4 rounded-md bg-[#F2EBDD] border border-[#272522]/10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-          <div>
-            <dt className="text-xs uppercase tracking-wider text-[#272522]/60">Full Name</dt>
-            <dd className="mt-0.5 font-medium text-[#272522]">{previewPayload.fullName}</dd>
-          </div>
-          <div>
-            <dt className="text-xs uppercase tracking-wider text-[#272522]/60">Email</dt>
-            <dd className="mt-0.5 font-medium text-[#272522]">{previewPayload.email}</dd>
-          </div>
-          <div>
-            <dt className="text-xs uppercase tracking-wider text-[#272522]/60">Category</dt>
-            <dd className="mt-0.5 font-medium text-[#272522]">{previewPayload.category}</dd>
-          </div>
-          <div>
-            <dt className="text-xs uppercase tracking-wider text-[#272522]/60">Subject</dt>
-            <dd className="mt-0.5 font-medium text-[#272522]">{previewPayload.subject}</dd>
-          </div>
-          <div className="sm:col-span-2">
-            <dt className="text-xs uppercase tracking-wider text-[#272522]/60">Message</dt>
-            <dd className="mt-0.5 text-[#272522]/85 whitespace-pre-line">{previewPayload.message}</dd>
-          </div>
-        </dl>
-
-        <Button type="button" variant="outline" size="md" onClick={handleReset}>
-          Prepare Another Enquiry
-        </Button>
-      </div>
+    setSubmissionStatus(
+      'Your details are valid, but this website is not connected to an enquiry service. Your message has not been sent.'
     );
-  }
+  };
 
   return (
     <form
@@ -127,136 +68,117 @@ export function ContactForm({ onSubmitEnquiry }: ContactFormProps) {
       className="p-6 sm:p-8 rounded-lg bg-[#F7F2E8] border border-[#272522]/12 space-y-5"
     >
       <div className="pb-4 border-b border-[#272522]/10">
-        <h3 className="font-serif text-2xl font-semibold text-[#272522]">
+        <h2 className="font-serif text-2xl font-semibold text-[#272522]">
           Send an Enquiry
-        </h3>
+        </h2>
         <p className="mt-1.5 text-sm text-[#272522]/75 leading-relaxed">
-          Prototype contact form with client-side validation, prepared for future Supabase integration.
+          Share your interest in LCAC. This form is a frontend prototype and does not transmit or store messages.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label
-            htmlFor="contact-fullName"
-            className="block text-sm font-medium text-[#272522] mb-1.5"
-          >
-            Full Name <span className="text-[#963F2D]" aria-hidden="true">*</span>
+          <label htmlFor="contact-fullName" className="block text-sm font-medium text-[#272522] mb-1.5">
+            Full name <span className="text-[#963F2D]" aria-hidden="true">*</span>
           </label>
           <input
             id="contact-fullName"
             name="fullName"
-            type="text"
+            autoComplete="name"
             required
             value={formData.fullName}
-            onChange={(e) => handleChange('fullName', e.target.value)}
+            onChange={(event) => handleChange('fullName', event.target.value)}
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? 'error-fullName' : undefined}
-            placeholder="e.g. Chisomo Banda"
             className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] placeholder:text-[#272522]/45 focus:border-[#963F2D] focus:outline-none min-h-[42px]"
           />
-          {errors.fullName && (
-            <p id="error-fullName" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#963F2D]">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{errors.fullName}</span>
-            </p>
-          )}
+          {errors.fullName && <FieldError id="error-fullName">{errors.fullName}</FieldError>}
         </div>
 
         <div>
-          <label
-            htmlFor="contact-email"
-            className="block text-sm font-medium text-[#272522] mb-1.5"
-          >
-            Email Address <span className="text-[#963F2D]" aria-hidden="true">*</span>
+          <label htmlFor="contact-email" className="block text-sm font-medium text-[#272522] mb-1.5">
+            Email address <span className="text-[#963F2D]" aria-hidden="true">*</span>
           </label>
           <input
             id="contact-email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             value={formData.email}
-            onChange={(e) => handleChange('email', e.target.value)}
+            onChange={(event) => handleChange('email', event.target.value)}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'error-email' : undefined}
-            placeholder="name@organisation.org"
+            placeholder="name@example.org"
             className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] placeholder:text-[#272522]/45 focus:border-[#963F2D] focus:outline-none min-h-[42px]"
           />
-          {errors.email && (
-            <p id="error-email" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#963F2D]">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{errors.email}</span>
-            </p>
-          )}
+          {errors.email && <FieldError id="error-email">{errors.email}</FieldError>}
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label
-            htmlFor="contact-category"
-            className="block text-sm font-medium text-[#272522] mb-1.5"
-          >
-            Enquiry Category <span className="text-[#963F2D]" aria-hidden="true">*</span>
+          <label htmlFor="contact-phone" className="block text-sm font-medium text-[#272522] mb-1.5">
+            Phone number <span className="text-xs font-normal text-[#272522]/60">(optional)</span>
+          </label>
+          <input
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            value={formData.phone}
+            onChange={(event) => handleChange('phone', event.target.value)}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'error-phone' : undefined}
+            className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] placeholder:text-[#272522]/45 focus:border-[#963F2D] focus:outline-none min-h-[42px]"
+          />
+          {errors.phone && <FieldError id="error-phone">{errors.phone}</FieldError>}
+        </div>
+
+        <div>
+          <label htmlFor="contact-category" className="block text-sm font-medium text-[#272522] mb-1.5">
+            Enquiry type <span className="text-[#963F2D]" aria-hidden="true">*</span>
           </label>
           <select
             id="contact-category"
             name="category"
             required
             value={formData.category}
-            onChange={(e) => handleChange('category', e.target.value)}
+            onChange={(event) => handleChange('category', event.target.value)}
             aria-invalid={Boolean(errors.category)}
             aria-describedby={errors.category ? 'error-category' : undefined}
             className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] focus:border-[#963F2D] focus:outline-none min-h-[42px]"
           >
-            <option value="">Select a category</option>
-            {ENQUIRY_CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
+            <option value="">Select an enquiry type</option>
+            {ENQUIRY_CATEGORIES.map((category) => (
+              <option key={category} value={category}>{category}</option>
             ))}
           </select>
-          {errors.category && (
-            <p id="error-category" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#963F2D]">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{errors.category}</span>
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="contact-subject"
-            className="block text-sm font-medium text-[#272522] mb-1.5"
-          >
-            Subject <span className="text-[#963F2D]" aria-hidden="true">*</span>
-          </label>
-          <input
-            id="contact-subject"
-            name="subject"
-            type="text"
-            required
-            value={formData.subject}
-            onChange={(e) => handleChange('subject', e.target.value)}
-            aria-invalid={Boolean(errors.subject)}
-            aria-describedby={errors.subject ? 'error-subject' : undefined}
-            placeholder="Brief subject line"
-            className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] placeholder:text-[#272522]/45 focus:border-[#963F2D] focus:outline-none min-h-[42px]"
-          />
-          {errors.subject && (
-            <p id="error-subject" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#963F2D]">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{errors.subject}</span>
-            </p>
-          )}
+          {errors.category && <FieldError id="error-category">{errors.category}</FieldError>}
         </div>
       </div>
 
       <div>
-        <label
-          htmlFor="contact-message"
-          className="block text-sm font-medium text-[#272522] mb-1.5"
+        <label htmlFor="contact-programme" className="block text-sm font-medium text-[#272522] mb-1.5">
+          Programme of interest <span className="text-xs font-normal text-[#272522]/60">(optional)</span>
+        </label>
+        <select
+          id="contact-programme"
+          name="programmeSlug"
+          value={formData.programmeSlug}
+          onChange={(event) => handleChange('programmeSlug', event.target.value)}
+          aria-invalid={Boolean(errors.programmeSlug)}
+          aria-describedby={errors.programmeSlug ? 'error-programme' : undefined}
+          className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] focus:border-[#963F2D] focus:outline-none min-h-[42px]"
         >
+          <option value="">No specific programme</option>
+          {PROGRAMMES.map((programme) => (
+            <option key={programme.slug} value={programme.slug}>{programme.title}</option>
+          ))}
+        </select>
+        {errors.programmeSlug && <FieldError id="error-programme">{errors.programmeSlug}</FieldError>}
+      </div>
+
+      <div>
+        <label htmlFor="contact-message" className="block text-sm font-medium text-[#272522] mb-1.5">
           Message <span className="text-[#963F2D]" aria-hidden="true">*</span>
         </label>
         <textarea
@@ -265,28 +187,35 @@ export function ContactForm({ onSubmitEnquiry }: ContactFormProps) {
           rows={5}
           required
           value={formData.message}
-          onChange={(e) => handleChange('message', e.target.value)}
+          onChange={(event) => handleChange('message', event.target.value)}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'error-message' : undefined}
-          placeholder="Share how you would like to engage with LCAC's establishment..."
+          placeholder="Tell us how you would like to connect with LCAC."
           className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] placeholder:text-[#272522]/45 focus:border-[#963F2D] focus:outline-none"
         />
-        {errors.message && (
-          <p id="error-message" className="mt-1.5 flex items-center gap-1.5 text-xs text-[#963F2D]">
-            <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>{errors.message}</span>
-          </p>
-        )}
+        {errors.message && <FieldError id="error-message">{errors.message}</FieldError>}
       </div>
 
-      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <Button type="submit" variant="primary" size="lg">
-          Validate &amp; Preview Enquiry
-        </Button>
-        <p className="text-xs text-[#272522]/65">
-          Prototype only — no live server submission is active yet.
+      {submissionStatus && (
+        <p role="status" aria-live="polite" className="rounded-md border border-[#963F2D]/30 bg-[#963F2D]/5 p-4 text-sm leading-relaxed text-[#7A3223]">
+          {submissionStatus}
         </p>
+      )}
+
+      <div className="pt-2">
+        <Button type="submit" variant="primary" size="lg">
+          Check Enquiry
+        </Button>
       </div>
     </form>
+  );
+}
+
+function FieldError({ id, children }: { id: string; children: string }) {
+  return (
+    <p id={id} className="mt-1.5 flex items-center gap-1.5 text-xs text-[#963F2D]">
+      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span>{children}</span>
+    </p>
   );
 }

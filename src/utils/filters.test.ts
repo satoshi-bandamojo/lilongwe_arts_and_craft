@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PROGRAMMES } from '../data/programmes';
-import { GALLERY_ITEMS } from '../data/gallery';
+import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/gallery';
 import { filterGalleryItems, filterProgrammes } from './filters';
 
 test('PROGRAMMES dataset contains exactly 14 named disciplines', () => {
@@ -27,4 +27,13 @@ test('filterGalleryItems filters by gallery category cleanly', () => {
   const basketry = filterGalleryItems(GALLERY_ITEMS, 'Basketry');
   assert.equal(basketry.length, 1);
   assert.equal(basketry[0].category, 'Basketry');
+});
+
+test('showcase contains illustrative imagery for each creative discipline', () => {
+  for (const category of GALLERY_CATEGORIES) {
+    assert.ok(
+      GALLERY_ITEMS.some((item) => item.category === category),
+      `Expected a gallery item for ${category}`
+    );
+  }
 });

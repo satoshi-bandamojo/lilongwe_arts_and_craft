@@ -8,7 +8,7 @@ test('normalizePath trims whitespace, query strings, and trailing slashes', () =
   assert.equal(normalizePath('/programmes?category=all#top'), '/programmes');
 });
 
-test('parseRoute resolves all 8 primary pages and programme detail routes', () => {
+test('parseRoute resolves primary pages and programme detail routes', () => {
   assert.deepEqual(parseRoute('/'), { page: 'home' });
   assert.deepEqual(parseRoute('/about'), { page: 'about' });
   assert.deepEqual(parseRoute('/programmes'), { page: 'programmes' });
@@ -16,7 +16,7 @@ test('parseRoute resolves all 8 primary pages and programme detail routes', () =
     page: 'programme-detail',
     programmeSlug: 'pottery-and-ceramics',
   });
-  assert.deepEqual(parseRoute('/impact'), { page: 'impact' });
+  assert.deepEqual(parseRoute('/impact'), { page: 'home' });
   assert.deepEqual(parseRoute('/gallery'), { page: 'gallery' });
   assert.deepEqual(parseRoute('/news'), { page: 'news' });
   assert.deepEqual(parseRoute('/partnerships'), { page: 'partnerships' });

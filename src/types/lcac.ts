@@ -3,7 +3,6 @@ export type PageKey =
   | 'about'
   | 'programmes'
   | 'programme-detail'
-  | 'impact'
   | 'gallery'
   | 'news'
   | 'partnerships'
@@ -42,15 +41,19 @@ export interface Programme {
 
 export type GalleryCategory =
   | 'Fine Arts'
-  | 'Pottery'
   | 'Wood Craft'
-  | 'Fashion & Textiles'
+  | 'Pottery and Ceramics'
+  | 'Fashion and Textile Design'
   | 'Leather Craft'
+  | 'Metal Art'
   | 'Basketry'
   | 'Beadwork'
-  | 'Digital Arts'
+  | 'Recycling Art'
+  | 'Graphic Design'
   | 'Photography'
-  | 'Performing Arts';
+  | 'Videography'
+  | 'Digital Arts'
+  | 'Music and Performing Arts';
 
 export interface GalleryItem {
   id: string;
@@ -85,25 +88,27 @@ export interface NewsArticle {
 }
 
 export type EnquiryCategory =
-  | 'General Enquiry'
-  | 'Youth Training Interest'
-  | 'Partnership & Collaboration'
-  | 'Funding & Sponsorship'
-  | 'Mentorship & Teaching'
-  | 'Media & Institutional Briefing';
+  | 'Programme enquiry'
+  | 'General enquiry'
+  | 'Partnership opportunity'
+  | 'Sponsorship'
+  | 'Volunteering'
+  | 'Other';
 
 export interface ContactFormData {
   fullName: string;
   email: string;
-  subject: string;
+  phone: string;
   category: EnquiryCategory | '';
+  programmeSlug: string;
   message: string;
 }
 
 export interface ContactValidationErrors {
   fullName?: string;
   email?: string;
-  subject?: string;
+  phone?: string;
   category?: string;
+  programmeSlug?: string;
   message?: string;
 }

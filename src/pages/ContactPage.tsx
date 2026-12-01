@@ -1,9 +1,29 @@
 import { MapPin, Mail, Phone, Globe } from 'lucide-react';
 import { CONTACT_PLACEHOLDERS, INSTITUTIONAL_IDENTITY } from '../data/site';
+import { PROGRAMMES } from '../data/programmes';
+import type { EnquiryCategory } from '../types/lcac';
 import { ContactForm } from '../components/ContactForm';
 import { HeroSection } from '../components/HeroSection';
 
 export function ContactPage() {
+  const searchParams = new URLSearchParams(window.location.search);
+  const requestedCategory = searchParams.get('type');
+  const categories: EnquiryCategory[] = [
+    'Programme enquiry',
+    'General enquiry',
+    'Partnership opportunity',
+    'Sponsorship',
+    'Volunteering',
+    'Other',
+  ];
+  const initialCategory = categories.find((category) => category === requestedCategory);
+  const requestedProgramme = searchParams.get('programme') ?? '';
+  const initialProgrammeSlug = PROGRAMMES.some(
+    (programme) => programme.slug === requestedProgramme
+  )
+    ? requestedProgramme
+    : '';
+
   return (
     <div>
       <HeroSection
@@ -17,14 +37,18 @@ export function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Contact Form */}
           <div className="lg:col-span-7">
-            <ContactForm />
+            <ContactForm
+              key={`${initialCategory ?? ''}:${initialProgrammeSlug}`}
+              initialCategory={initialCategory}
+              initialProgrammeSlug={initialProgrammeSlug}
+            />
           </div>
 
           {/* Location & Placeholders Sidebar */}
           <aside className="lg:col-span-5 space-y-6">
             <div className="p-6 sm:p-7 rounded-lg bg-[#F7F2E8] border border-[#272522]/12 space-y-5">
               <h2 className="font-serif text-2xl font-semibold text-[#272522]">
-                Institutional Location &amp; Placeholders
+                Contact Details
               </h2>
 
               <dl className="space-y-4 text-sm">

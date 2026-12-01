@@ -50,9 +50,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 containerClassName="w-full h-full"
               />
             </div>
-            <p className="mt-2.5 text-xs text-[#272522]/65">
-              Illustrative Malawian craftsmanship · Connecting heritage skill mastery with contemporary livelihoods.
-            </p>
           </div>
         </div>
       </section>

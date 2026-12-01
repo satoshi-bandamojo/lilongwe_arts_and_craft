@@ -86,7 +86,7 @@ export const PROGRAMMES: Programme[] = [
     enterprisePathways: [
       'Independent tailoring studios and contemporary Malawian fashion labels',
       'Custom printed and hand-dyed textile yardage for interiors and apparel',
-      'Seasonal lookbooks, craft market showcases, and online sales',
+      'Seasonal lookbooks, craft market showcases, and creative commissions',
     ],
     image: '/src/assets/images/prog_fashion_textiles_1795640095971.jpg',
     imageAlt: 'Illustrative scene of an African textile designer draping patterned garments and natural tie-dye fabrics',
@@ -138,7 +138,7 @@ export const PROGRAMMES: Programme[] = [
     shortDescription:
       'Traditional Malawian natural-fibre weaving paired with contemporary forms for modern interiors.',
     overview:
-      'Preserving vital rural and peri-urban weaving knowledge, the proposed Basketry programme explores harvesting, natural dyeing, structural coiling, and modern basketry silhouettes for domestic and international buyers.',
+      'Preserving vital rural and peri-urban weaving knowledge, the proposed Basketry programme explores harvesting, natural dyeing, structural coiling, and modern basketry silhouettes for domestic and international audiences.',
     skillsTaught: ['Traditional weaving', 'Modern basket designs'],
     enterprisePathways: [
       'Woven homeware, lighting shades, and storage collections',
@@ -227,7 +227,7 @@ export const PROGRAMMES: Programme[] = [
       'The proposed Photography programme trains young visual storytellers in composition, natural and studio lighting, post-production, and commercial product photography that helps local artisans sell online and abroad.',
     skillsTaught: ['Product photography', 'Studio photography', 'Event photography'],
     enterprisePathways: [
-      'E-commerce product photography for craftspeople and fashion labels',
+      'Product photography for craftspeople and fashion labels',
       'Community portrait studios and event documentation',
       'Editorial storytelling and visual journalism',
     ],

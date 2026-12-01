@@ -10,7 +10,6 @@ export function validateContactForm(data: ContactFormData): {
 
   const fullName = data.fullName.trim();
   const email = data.email.trim();
-  const subject = data.subject.trim();
   const message = data.message.trim();
 
   if (!fullName) {
@@ -26,13 +25,7 @@ export function validateContactForm(data: ContactFormData): {
   }
 
   if (!data.category) {
-    errors.category = 'Please select an enquiry category.';
-  }
-
-  if (!subject) {
-    errors.subject = 'Please enter a subject for your enquiry.';
-  } else if (subject.length < 3) {
-    errors.subject = 'Subject must be at least 3 characters.';
+    errors.category = 'Please select an enquiry type.';
   }
 
   if (!message) {

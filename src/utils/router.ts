@@ -26,9 +26,6 @@ export function parseRoute(pathname: string): RouteMatch {
       return { page: 'programme-detail', programmeSlug: slug };
     }
   }
-  if (path === '/impact' || path === '/our-impact') {
-    return { page: 'impact' };
-  }
   if (path === '/gallery') {
     return { page: 'gallery' };
   }

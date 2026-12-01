@@ -3,7 +3,6 @@ import { CalendarOff } from 'lucide-react';
 import {
   NEWS_ARTICLES,
   NEWS_CATEGORIES,
-  PLANNED_PROGRAMMING_FORMATS,
 } from '../data/news';
 import type { NewsArticle, NewsCategory } from '../types/lcac';
 import { filterNewsArticles } from '../utils/filters';
@@ -11,7 +10,6 @@ import { ArticleDetailView } from '../components/ArticleDetailView';
 import { Button } from '../components/Button';
 import { HeroSection } from '../components/HeroSection';
 import { NewsCard } from '../components/NewsCard';
-import { SectionHeading } from '../components/SectionHeading';
 
 interface NewsPageProps {
   onNavigate: (path: string) => void;
@@ -127,35 +125,6 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
         </div>
       </section>
 
-      {/* Planned Event & Announcement Formats */}
-      <section className="py-16 sm:py-20 bg-[#F7F2E8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <SectionHeading
-            kicker="Future Editorial Calendar"
-            title="Planned Categories & Community Formats"
-            description="Once operational, LCAC intends to organise public programming and institutional updates across these seven areas."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PLANNED_PROGRAMMING_FORMATS.map((item, idx) => (
-              <div
-                key={item.category}
-                className="p-6 rounded-lg bg-[#F2EBDD] border border-[#272522]/12"
-              >
-                <p className="text-xs font-medium text-[#963F2D] tabular-nums mb-1.5">
-                  {String(idx + 1).padStart(2, '0')} · Planned Format
-                </p>
-                <h3 className="font-serif text-xl font-semibold text-[#272522]">
-                  {item.category}
-                </h3>
-                <p className="mt-2 text-sm text-[#272522]/80 leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

@@ -10,8 +10,7 @@ export const NEWS_CATEGORIES: NewsCategory[] = [
   'Partnership Announcements',
 ];
 
-// Intentionally empty during the initial pre-establishment prototype phase.
-// Future announcements and events will be populated via Supabase.
+// Intentionally empty during the initial pre-establishment phase.
 export const NEWS_ARTICLES: NewsArticle[] = [];
 
 export const PLANNED_PROGRAMMING_FORMATS = [

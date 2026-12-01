@@ -2,15 +2,19 @@ import type { GalleryCategory, GalleryItem } from '../types/lcac';
 
 export const GALLERY_CATEGORIES: GalleryCategory[] = [
   'Fine Arts',
-  'Pottery',
   'Wood Craft',
-  'Fashion & Textiles',
+  'Pottery and Ceramics',
+  'Fashion and Textile Design',
   'Leather Craft',
+  'Metal Art',
   'Basketry',
   'Beadwork',
-  'Digital Arts',
+  'Recycling Art',
+  'Graphic Design',
   'Photography',
-  'Performing Arts',
+  'Videography',
+  'Digital Arts',
+  'Music and Performing Arts',
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
@@ -39,7 +43,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-03',
     title: 'Terracotta & Glazed Stoneware Vessels',
-    category: 'Pottery',
+    category: 'Pottery and Ceramics',
     medium: 'Wheel-thrown clay and mineral glazes (Illustrative visual)',
     caption:
       'Illustrative pottery study showcasing functional kitchenware and decorative ceramic forms.',
@@ -72,7 +76,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-06',
     title: 'Chitenje-Inspired Draping & Tie-Dye',
-    category: 'Fashion & Textiles',
+    category: 'Fashion and Textile Design',
     medium: 'Hand-printed cotton and natural dye textiles (Illustrative visual)',
     caption:
       'Illustrative textile atelier piece pairing tailored silhouettes with contemporary African fabric prints.',
@@ -127,7 +131,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-11',
     title: 'Courtyard Rhythm, Dance & Spoken Word',
-    category: 'Performing Arts',
+    category: 'Music and Performing Arts',
     medium: 'Traditional percussion, acoustic music & dance (Illustrative visual)',
     caption:
       'Illustrative courtyard performance reflecting LCAC’s proposed music, poetry, drama, and dance discipline.',
@@ -145,5 +149,45 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     image: '/src/assets/images/prog_recycling_art_1795640096992.jpg',
     imageAlt: 'Illustrative gallery image of upcycled wooden chair and sculptural lamp',
     aspect: 'tall',
+  },
+  {
+    id: 'gal-13',
+    title: 'Sculptural Metalwork',
+    category: 'Metal Art',
+    medium: 'Decorative metalwork and sculptural forms (Illustrative visual)',
+    caption: 'Illustrative image representing creative metalwork in LCAC’s proposed programme.',
+    image: '/src/assets/images/prog_metal_art_1795640097184.jpg',
+    imageAlt: 'Illustrative scene of an artist creating sculptural metal artwork',
+    aspect: 'square',
+  },
+  {
+    id: 'gal-14',
+    title: 'Upcycled Materials and Colour',
+    category: 'Recycling Art',
+    medium: 'Reclaimed materials and circular design (Illustrative visual)',
+    caption: 'Illustrative image representing creative reuse and material experimentation.',
+    image: '/src/assets/images/prog_recycling_art_1795640096992.jpg',
+    imageAlt: 'Illustrative display of art and useful objects made from reclaimed materials',
+    aspect: 'wide',
+  },
+  {
+    id: 'gal-15',
+    title: 'Graphic Communication',
+    category: 'Graphic Design',
+    medium: 'Digital illustration and visual communication (Illustrative visual)',
+    caption: 'Illustrative image representing graphic design and visual storytelling.',
+    image: '/src/assets/images/prog_digital_arts_1795640109143.jpg',
+    imageAlt: 'Illustrative scene of a designer working on digital visual communication',
+    aspect: 'square',
+  },
+  {
+    id: 'gal-16',
+    title: 'Documentary Film Practice',
+    category: 'Videography',
+    medium: 'Camera, sound, and documentary production (Illustrative visual)',
+    caption: 'Illustrative image representing video production and community storytelling.',
+    image: '/src/assets/images/prog_photography_video_1795640106739.jpg',
+    imageAlt: 'Illustrative scene of a videographer framing a camera for a production',
+    aspect: 'wide',
   },
 ];

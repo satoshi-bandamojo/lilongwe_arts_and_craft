@@ -52,7 +52,7 @@ export function LightboxModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Viewing ${activeItem.title}`}
+      aria-labelledby="lightbox-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#272522]/90 backdrop-blur-sm p-4 sm:p-6"
       onClick={onClose}
     >
@@ -70,6 +70,7 @@ export function LightboxModal({
             type="button"
             onClick={onClose}
             aria-label="Close lightbox"
+            autoFocus
             className="inline-flex items-center justify-center w-10 h-10 rounded-md text-[#272522] hover:bg-[#E7DEC9] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -88,7 +89,7 @@ export function LightboxModal({
 
         <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#272522]">
+            <h3 id="lightbox-title" className="font-serif text-xl sm:text-2xl font-semibold text-[#272522]">
               {activeItem.title}
             </h3>
             <p className="mt-1 text-xs font-medium text-[#30483C]">

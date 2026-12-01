@@ -61,12 +61,12 @@ export function ProgrammeDetailPage({
 
               <div className="pt-2">
                 <Button
-                  href="/contact"
+                  href={`/contact?programme=${programme.slug}`}
                   onNavigate={onNavigate}
                   variant="primary"
                   size="md"
                 >
-                  Express Interest or Support
+                  Enquire about this programme
                 </Button>
               </div>
             </div>
@@ -80,9 +80,6 @@ export function ProgrammeDetailPage({
                   containerClassName="w-full h-full"
                 />
               </div>
-              <p className="mt-2.5 text-xs text-[#272522]/65">
-                Illustrative creative practice image for LCAC’s proposed {programme.title} discipline.
-              </p>
             </div>
           </div>
         </div>
