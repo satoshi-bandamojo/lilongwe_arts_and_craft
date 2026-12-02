@@ -37,19 +37,19 @@ export function PartnershipSection({
         {COLLABORATION_AREAS.map((area, index) => (
           <div
             key={area.id}
-            className="p-6 sm:p-7 rounded-lg bg-[#F7F2E8] border border-[#272522]/12 flex flex-col"
+            className="p-6 sm:p-7 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 flex flex-col"
           >
-            <p className="text-xs font-medium text-[#963F2D] tabular-nums mb-2">
+            <p className="text-xs font-semibold text-[#A8432A] tabular-nums mb-2">
               {String(index + 1).padStart(2, '0')}
             </p>
-            <h3 className="font-serif text-xl font-semibold text-[#272522]">
+            <h3 className="font-serif text-xl font-semibold text-[#1F1B18]">
               {area.title}
             </h3>
-            <p className="mt-2.5 text-sm text-[#272522]/80 leading-relaxed flex-1">
+            <p className="mt-2.5 text-sm text-[#1F1B18]/80 leading-relaxed flex-1">
               {area.description}
             </p>
             {!compact && (
-              <ul className="mt-4 pt-4 border-t border-[#272522]/10 space-y-1.5 text-xs text-[#272522]/75">
+              <ul className="mt-4 pt-4 border-t border-[#1F1B18]/10 space-y-1.5 text-xs text-[#1F1B18]/75">
                 {area.examples.map((example) => (
                   <li key={example} className="leading-relaxed">
                     • {example}

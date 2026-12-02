@@ -22,13 +22,13 @@ interface LinkButtonProps extends BaseProps {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#963F2D] text-[#F2EBDD] hover:bg-[#7A3223] border border-transparent',
+    'bg-[#A8432A] text-[#FAF7F0] hover:bg-[#86331F] border border-transparent',
   secondary:
-    'bg-[#30483C] text-[#F2EBDD] hover:bg-[#23362C] border border-transparent',
+    'bg-[#1A2E4C] text-[#FAF7F0] hover:bg-[#132238] border border-transparent',
   outline:
-    'bg-transparent text-[#272522] border border-[#272522]/30 hover:border-[#963F2D] hover:text-[#963F2D]',
+    'bg-transparent text-[#1F1B18] border border-[#1A2E4C]/35 hover:border-[#1A2E4C] hover:bg-[#1A2E4C] hover:text-[#FAF7F0]',
   'outline-light':
-    'bg-transparent text-[#F2EBDD] border border-[#F2EBDD]/40 hover:border-[#D6A15C] hover:text-[#D6A15C]',
+    'bg-transparent text-[#FAF7F0] border border-[#FAF7F0]/45 hover:border-[#E09F3E] hover:text-[#E09F3E]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -37,7 +37,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer';
+  'inline-flex items-center justify-center gap-2 rounded-sm font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer';
 
 export function Button(props: ActionButtonProps | LinkButtonProps) {
   const {

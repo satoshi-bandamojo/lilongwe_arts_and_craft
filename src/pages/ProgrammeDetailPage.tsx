@@ -23,7 +23,7 @@ export function ProgrammeDetailPage({
 
   return (
     <div>
-      <section className="bg-[#F7F2E8] border-b border-[#272522]/12">
+      <section className="bg-[#FAF7F0] border-b border-[#1F1B18]/12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <a
             href="/programmes"
@@ -33,7 +33,7 @@ export function ProgrammeDetailPage({
                 onNavigate('/programmes');
               }
             }}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#963F2D] hover:text-[#7A3223] mb-6"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#A8432A] hover:text-[#86331F] mb-6"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to All 14 Programmes</span>
@@ -41,8 +41,8 @@ export function ProgrammeDetailPage({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="text-xs font-medium text-[#272522]/75">
-                <span className="text-[#963F2D] tabular-nums">
+              <div className="text-xs font-medium text-[#1F1B18]/75">
+                <span className="font-semibold text-[#A8432A] tabular-nums">
                   Discipline {programme.numberLabel}
                 </span>
                 <span aria-hidden="true">{' · '}</span>
@@ -51,11 +51,11 @@ export function ProgrammeDetailPage({
                 <span>Proposed Programme</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#272522] leading-[1.1]">
+              <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#1F1B18] leading-[1.1]">
                 {programme.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-[#272522]/85 leading-[1.7]">
+              <p className="text-base sm:text-lg text-[#1F1B18]/85 leading-[1.7]">
                 {programme.overview}
               </p>
 
@@ -72,34 +72,44 @@ export function ProgrammeDetailPage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[4/3] rounded-lg overflow-hidden border border-[#272522]/12 bg-[#E7DEC9]">
-                <EditorialImage
-                  src={programme.image}
-                  alt={programme.imageAlt}
-                  loading="eager"
-                  containerClassName="w-full h-full"
-                />
-              </div>
+              <figure className="relative bg-[#FAF7F0] p-3 border border-[#1F1B18]/14 shadow-[0_12px_30px_rgba(31,27,24,0.08)] md:rotate-[0.9deg]">
+                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
+                  <EditorialImage
+                    src={programme.image}
+                    alt={programme.imageAlt}
+                    loading="eager"
+                    containerClassName="w-full h-full"
+                  />
+                </div>
+                <figcaption className="mt-2 px-1 flex items-baseline justify-between gap-3">
+                  <span className="font-hand text-lg text-[#1A2E4C]">
+                    {programme.title}
+                  </span>
+                  <span className="text-[11px] text-[#1F1B18]/55">
+                    Illustrative craft visual
+                  </span>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-14 sm:py-18 bg-[#F2EBDD] border-b border-[#272522]/12">
+      <section className="py-14 sm:py-18 bg-[#F4EFE4] border-b border-[#1F1B18]/12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7 space-y-8">
-            <div className="p-6 sm:p-7 rounded-lg bg-[#F7F2E8] border border-[#272522]/12 space-y-4">
-              <h2 className="font-serif text-2xl font-semibold text-[#272522]">
+            <div className="p-6 sm:p-7 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 space-y-4">
+              <h2 className="font-serif text-2xl font-semibold text-[#1F1B18]">
                 Core Technical Skills Taught
               </h2>
-              <p className="text-sm text-[#272522]/75">
+              <p className="text-sm text-[#1F1B18]/75">
                 The core skills proposed for this discipline:
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 {programme.skillsTaught.map((skill) => (
                   <li
                     key={skill}
-                    className="p-3.5 rounded-md bg-[#F2EBDD] border border-[#272522]/10 text-sm font-medium text-[#272522]"
+                    className="p-3.5 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/10 text-sm font-medium text-[#1F1B18]"
                   >
                     {skill}
                   </li>
@@ -107,14 +117,14 @@ export function ProgrammeDetailPage({
               </ul>
             </div>
 
-            <div className="p-6 sm:p-7 rounded-lg bg-[#F7F2E8] border border-[#272522]/12 space-y-4">
-              <h2 className="font-serif text-2xl font-semibold text-[#272522]">
+            <div className="p-6 sm:p-7 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 space-y-4">
+              <h2 className="font-serif text-2xl font-semibold text-[#1F1B18]">
                 Proposed Enterprise &amp; Market Pathways
               </h2>
-              <ul className="space-y-3 text-sm sm:text-base text-[#272522]/85 leading-relaxed">
+              <ul className="space-y-3 text-sm sm:text-base text-[#1F1B18]/85 leading-relaxed">
                 {programme.enterprisePathways.map((pathway) => (
                   <li key={pathway} className="flex items-start gap-2.5">
-                    <span className="text-[#963F2D] font-bold" aria-hidden="true">•</span>
+                    <span className="text-[#A8432A] font-bold" aria-hidden="true">•</span>
                     <span>{pathway}</span>
                   </li>
                 ))}
@@ -123,35 +133,35 @@ export function ProgrammeDetailPage({
           </div>
 
           <aside className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-lg bg-[#30483C] text-[#F2EBDD] space-y-3">
-              <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#D6A15C]">
+            <div className="p-6 rounded-sm bg-[#1A2E4C] text-[#F4EFE4] space-y-3">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#E09F3E]">
                 Proposed Programme Status
               </p>
               <h3 className="font-serif text-xl font-semibold">
                 Establishment Phase Notice
               </h3>
-              <p className="text-sm text-[#F2EBDD]/85 leading-relaxed">
+              <p className="text-sm text-[#F4EFE4]/85 leading-relaxed">
                 LCAC is currently a proposed institution in Mtandire Township, Lilongwe. Specific
                 course durations, fee or scholarship policies, admission requirements, and intake
                 dates have not yet been finalised and are intentionally omitted here.
               </p>
             </div>
 
-            <div className="p-6 rounded-lg bg-[#F7F2E8] border border-[#272522]/12 space-y-4">
-              <h3 className="font-serif text-xl font-semibold text-[#272522]">
+            <div className="p-6 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 space-y-4">
+              <h3 className="font-serif text-xl font-semibold text-[#1F1B18]">
                 Integrated Beyond-Craft Support
               </h3>
-              <p className="text-sm text-[#272522]/80 leading-relaxed">
+              <p className="text-sm text-[#1F1B18]/80 leading-relaxed">
                 Participants in {programme.title} would also study the proposed cross-cutting
                 entrepreneurship and life skills subjects:
               </p>
-              <div className="text-xs text-[#272522]/80 space-y-2 pt-2 border-t border-[#272522]/10">
+              <div className="text-xs text-[#1F1B18]/80 space-y-2 pt-2 border-t border-[#1F1B18]/10">
                 <p>
-                  <strong className="text-[#272522]">Entrepreneurship:</strong>{' '}
+                  <strong className="text-[#1F1B18]">Entrepreneurship:</strong>{' '}
                   {ENTREPRENEURSHIP_TOPICS.slice(0, 6).join(', ')} &amp; export readiness.
                 </p>
                 <p>
-                  <strong className="text-[#272522]">Life Skills:</strong>{' '}
+                  <strong className="text-[#1F1B18]">Life Skills:</strong>{' '}
                   {LIFE_SKILLS_TOPICS.slice(0, 6).join(', ')} &amp; civic responsibility.
                 </p>
               </div>
@@ -161,7 +171,7 @@ export function ProgrammeDetailPage({
       </section>
 
       {/* Sequential Discipline Navigation */}
-      <section className="py-10 bg-[#F7F2E8]">
+      <section className="py-10 bg-[#FAF7F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <a
             href={buildProgrammePath(prevProgramme.slug)}
@@ -171,7 +181,7 @@ export function ProgrammeDetailPage({
                 onNavigate(buildProgrammePath(prevProgramme.slug));
               }
             }}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#272522] hover:text-[#963F2D]"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#1F1B18] hover:text-[#A8432A]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>
@@ -187,7 +197,7 @@ export function ProgrammeDetailPage({
                 onNavigate(buildProgrammePath(nextProgramme.slug));
               }
             }}
-            className="inline-flex items-center justify-end gap-2 text-sm font-medium text-[#272522] hover:text-[#963F2D]"
+            className="inline-flex items-center justify-end gap-2 text-sm font-medium text-[#1F1B18] hover:text-[#A8432A]"
           >
             <span>
               Next: {nextProgramme.numberLabel} · {nextProgramme.title}

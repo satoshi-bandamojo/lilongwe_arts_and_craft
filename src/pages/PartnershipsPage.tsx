@@ -24,19 +24,19 @@ export function PartnershipsPage({ onNavigate }: PartnershipsPageProps) {
         note="All partnership opportunities are prospective. No organisations are currently identified as confirmed partners."
       />
 
-      <section className="py-14 sm:py-18 bg-[#F2EBDD]">
+      <section className="py-14 sm:py-18 bg-[#F4EFE4]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-lg border border-[#272522]/12 bg-[#F7F2E8] p-6 sm:p-8">
-            <h2 className="font-serif text-2xl font-semibold text-[#272522]">
+          <div className="rounded-sm border border-[#1F1B18]/14 bg-[#FAF7F0] p-6 sm:p-8 shadow-[0_6px_22px_rgba(31,27,24,0.05)]">
+            <h2 className="font-serif text-2xl font-semibold text-[#1F1B18]">
               Ways to collaborate
             </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#272522]/80">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#1F1B18]/80">
               A partner could contribute knowledge, mentorship, equipment, training support or resources during establishment.
             </p>
-            <ul className="mt-5 grid gap-2 sm:grid-cols-2 text-sm text-[#272522]/85">
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2 text-sm text-[#1F1B18]/85">
               {PARTNERSHIP_AREAS.map((area) => (
                 <li key={area} className="flex items-start gap-2">
-                  <span className="text-[#963F2D]" aria-hidden="true">•</span>
+                  <span className="text-[#A8432A]" aria-hidden="true">•</span>
                   <span>{area}</span>
                 </li>
               ))}

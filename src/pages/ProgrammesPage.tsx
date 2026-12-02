@@ -30,7 +30,7 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
       />
 
       {/* Filter Toolbar & Grid */}
-      <section className="py-12 sm:py-16 bg-[#F2EBDD] border-b border-[#272522]/12">
+      <section className="py-12 sm:py-16 bg-[#F4EFE4] border-b border-[#1F1B18]/12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div
@@ -42,10 +42,10 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
                 type="button"
                 onClick={() => setSelectedCategory('All')}
                 aria-pressed={selectedCategory === 'All'}
-                className={`px-4 py-2 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[40px] ${
+                className={`px-4 py-2 rounded-sm text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[40px] ${
                   selectedCategory === 'All'
-                    ? 'bg-[#963F2D] text-[#F2EBDD]'
-                    : 'bg-[#F7F2E8] text-[#272522] border border-[#272522]/15 hover:border-[#963F2D]'
+                    ? 'bg-[#1A2E4C] text-[#F4EFE4]'
+                    : 'bg-[#FAF7F0] text-[#1F1B18] border border-[#1F1B18]/16 hover:border-[#1A2E4C]'
                 }`}
               >
                 All Disciplines ({PROGRAMMES.length})
@@ -56,10 +56,10 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
                   type="button"
                   onClick={() => setSelectedCategory(category)}
                   aria-pressed={selectedCategory === category}
-                  className={`px-4 py-2 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[40px] ${
+                  className={`px-4 py-2 rounded-sm text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[40px] ${
                     selectedCategory === category
-                      ? 'bg-[#963F2D] text-[#F2EBDD]'
-                      : 'bg-[#F7F2E8] text-[#272522] border border-[#272522]/15 hover:border-[#963F2D]'
+                      ? 'bg-[#A8432A] text-[#F4EFE4]'
+                      : 'bg-[#FAF7F0] text-[#1F1B18] border border-[#1F1B18]/16 hover:border-[#A8432A]'
                   }`}
                 >
                   {category}
@@ -72,7 +72,7 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
                 Search creative disciplines or skills
               </label>
               <Search
-                className="w-4 h-4 text-[#272522]/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#1F1B18]/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -81,21 +81,21 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search discipline or skill..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-md bg-[#F7F2E8] border border-[#272522]/20 text-sm text-[#272522] placeholder:text-[#272522]/50 focus:border-[#963F2D] focus:outline-none min-h-[42px]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/20 text-sm text-[#1F1B18] placeholder:text-[#1F1B18]/50 focus:border-[#254D8F] focus:outline-none min-h-[42px]"
               />
             </div>
           </div>
 
-          <p className="text-xs text-[#272522]/70 tabular-nums">
+          <p className="text-xs text-[#1F1B18]/70 tabular-nums">
             Showing {filtered.length} of {PROGRAMMES.length} proposed disciplines
           </p>
 
           {filtered.length === 0 ? (
-            <div className="p-10 rounded-lg bg-[#F7F2E8] border border-[#272522]/12 text-center">
-              <h2 className="font-serif text-2xl font-semibold text-[#272522]">
+            <div className="p-10 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 text-center">
+              <h2 className="font-serif text-2xl font-semibold text-[#1F1B18]">
                 No matching disciplines found
               </h2>
-              <p className="mt-2 text-sm text-[#272522]/75">
+              <p className="mt-2 text-sm text-[#1F1B18]/75">
                 Try clearing your search term or selecting “All Disciplines”.
               </p>
               <button
@@ -104,7 +104,7 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
                   setSelectedCategory('All');
                   setSearchQuery('');
                 }}
-                className="mt-4 px-5 py-2.5 rounded-md bg-[#963F2D] text-[#F2EBDD] text-sm font-medium cursor-pointer"
+                className="mt-4 px-5 py-2.5 rounded-sm bg-[#A8432A] text-[#F4EFE4] text-sm font-medium cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -124,7 +124,7 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
       </section>
 
       {/* Complementary Core Training: Entrepreneurship & Life Skills */}
-      <section className="py-16 sm:py-20 bg-[#F7F2E8]">
+      <section className="py-16 sm:py-20 bg-[#FAF7F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeading
             kicker="Integrated Core Modules"
@@ -133,42 +133,42 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="p-7 rounded-lg bg-[#F2EBDD] border border-[#272522]/12 space-y-4">
-              <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#963F2D]">
+            <div className="p-7 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/14 space-y-4">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#A8432A]">
                 Module A · Enterprise Readiness
               </p>
-              <h3 className="font-serif text-2xl font-semibold text-[#272522]">
+              <h3 className="font-serif text-2xl font-semibold text-[#1F1B18]">
                 Entrepreneurship Training
               </h3>
-              <p className="text-sm text-[#272522]/80 leading-relaxed">
+              <p className="text-sm text-[#1F1B18]/80 leading-relaxed">
                 Equipping emerging makers and artists to price sustainably, build recognisable
                 brands, reach digital customers, and prepare products for regional and export trade.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-sm text-[#272522]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-sm text-[#1F1B18]">
                 {ENTREPRENEURSHIP_TOPICS.map((topic) => (
                   <li key={topic} className="flex items-center gap-2">
-                    <span className="text-[#963F2D]" aria-hidden="true">•</span>
+                    <span className="text-[#A8432A]" aria-hidden="true">•</span>
                     <span>{topic}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-7 rounded-lg bg-[#F2EBDD] border border-[#272522]/12 space-y-4">
-              <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#30483C]">
+            <div className="p-7 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/14 space-y-4">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#2D6A4F]">
                 Module B · Holistic Development
               </p>
-              <h3 className="font-serif text-2xl font-semibold text-[#272522]">
+              <h3 className="font-serif text-2xl font-semibold text-[#1F1B18]">
                 Life Skills Programme
               </h3>
-              <p className="text-sm text-[#272522]/80 leading-relaxed">
+              <p className="text-sm text-[#1F1B18]/80 leading-relaxed">
                 Supporting young people’s health, confidence, communication, and community
                 leadership across Mtandire Township.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-sm text-[#272522]">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-sm text-[#1F1B18]">
                 {LIFE_SKILLS_TOPICS.map((topic) => (
                   <li key={topic} className="flex items-center gap-2">
-                    <span className="text-[#30483C]" aria-hidden="true">•</span>
+                    <span className="text-[#2D6A4F]" aria-hidden="true">•</span>
                     <span>{topic}</span>
                   </li>
                 ))}

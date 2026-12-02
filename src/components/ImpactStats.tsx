@@ -1,25 +1,25 @@
 import { PROPOSED_FIVE_YEAR_TARGETS } from '../data/site';
 
 interface ImpactStatsProps {
-  tone?: 'forest' | 'cream';
+  tone?: 'indigo' | 'raffia';
 }
 
-export function ImpactStats({ tone = 'forest' }: ImpactStatsProps) {
-  const isForest = tone === 'forest';
+export function ImpactStats({ tone = 'indigo' }: ImpactStatsProps) {
+  const isIndigo = tone === 'indigo';
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-current/15">
         <p
-          className={`text-xs font-medium tracking-[0.14em] uppercase ${
-            isForest ? 'text-[#D6A15C]' : 'text-[#963F2D]'
+          className={`text-xs font-semibold tracking-[0.14em] uppercase ${
+            isIndigo ? 'text-[#E09F3E]' : 'text-[#A8432A]'
           }`}
         >
           Proposed Five-Year Institutional Targets
         </p>
         <p
           className={`text-xs ${
-            isForest ? 'text-[#F2EBDD]/75' : 'text-[#272522]/70'
+            isIndigo ? 'text-[#F4EFE4]/75' : 'text-[#1F1B18]/70'
           }`}
         >
           Projected goals upon establishment — not measured historical results
@@ -30,15 +30,15 @@ export function ImpactStats({ tone = 'forest' }: ImpactStatsProps) {
         {PROPOSED_FIVE_YEAR_TARGETS.map((target) => (
           <div
             key={target.label}
-            className={`p-6 sm:p-7 rounded-lg border ${
-              isForest
-                ? 'bg-[#23362C]/70 border-[#F2EBDD]/15 text-[#F2EBDD]'
-                : 'bg-[#F7F2E8] border-[#272522]/12 text-[#272522]'
+            className={`p-6 sm:p-7 rounded-sm border ${
+              isIndigo
+                ? 'bg-[#14243D] border-[#F4EFE4]/15 text-[#F4EFE4]'
+                : 'bg-[#FAF7F0] border-[#1F1B18]/14 text-[#1F1B18]'
             }`}
           >
             <p
               className={`font-serif text-4xl sm:text-5xl font-semibold tabular-nums tracking-tight ${
-                isForest ? 'text-[#D6A15C]' : 'text-[#963F2D]'
+                isIndigo ? 'text-[#F2C14E]' : 'text-[#A8432A]'
               }`}
             >
               {target.value}
@@ -48,7 +48,7 @@ export function ImpactStats({ tone = 'forest' }: ImpactStatsProps) {
             </h3>
             <p
               className={`mt-2 text-sm leading-relaxed ${
-                isForest ? 'text-[#F2EBDD]/80' : 'text-[#272522]/75'
+                isIndigo ? 'text-[#F4EFE4]/82' : 'text-[#1F1B18]/75'
               }`}
             >
               {target.detail}

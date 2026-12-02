@@ -65,21 +65,21 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="p-6 sm:p-8 rounded-lg bg-[#F7F2E8] border border-[#272522]/12 space-y-5"
+      className="p-6 sm:p-8 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 space-y-5 shadow-[0_6px_22px_rgba(31,27,24,0.05)]"
     >
-      <div className="pb-4 border-b border-[#272522]/10">
-        <h2 className="font-serif text-2xl font-semibold text-[#272522]">
+      <div className="pb-4 border-b border-[#1F1B18]/12">
+        <h2 className="font-serif text-2xl font-semibold text-[#1F1B18]">
           Send an Enquiry
         </h2>
-        <p className="mt-1.5 text-sm text-[#272522]/75 leading-relaxed">
+        <p className="mt-1.5 text-sm text-[#1F1B18]/75 leading-relaxed">
           Use this form to outline a programme question, partnership idea or general enquiry. It does not currently send or store messages.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="contact-fullName" className="block text-sm font-medium text-[#272522] mb-1.5">
-            Full name <span className="text-[#963F2D]" aria-hidden="true">*</span>
+          <label htmlFor="contact-fullName" className="block text-sm font-medium text-[#1F1B18] mb-1.5">
+            Full name <span className="text-[#A8432A]" aria-hidden="true">*</span>
           </label>
           <input
             id="contact-fullName"
@@ -90,14 +90,14 @@ export function ContactForm({
             onChange={(event) => handleChange('fullName', event.target.value)}
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? 'error-fullName' : undefined}
-            className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] placeholder:text-[#272522]/45 focus:border-[#963F2D] focus:outline-none min-h-[42px]"
+            className="w-full px-3.5 py-2.5 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/25 text-sm text-[#1F1B18] placeholder:text-[#1F1B18]/45 focus:border-[#254D8F] focus:outline-none min-h-[42px]"
           />
           {errors.fullName && <FieldError id="error-fullName">{errors.fullName}</FieldError>}
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="block text-sm font-medium text-[#272522] mb-1.5">
-            Email address <span className="text-[#963F2D]" aria-hidden="true">*</span>
+          <label htmlFor="contact-email" className="block text-sm font-medium text-[#1F1B18] mb-1.5">
+            Email address <span className="text-[#A8432A]" aria-hidden="true">*</span>
           </label>
           <input
             id="contact-email"
@@ -110,14 +110,14 @@ export function ContactForm({
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'error-email' : undefined}
             placeholder="name@example.org"
-            className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] placeholder:text-[#272522]/45 focus:border-[#963F2D] focus:outline-none min-h-[42px]"
+            className="w-full px-3.5 py-2.5 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/25 text-sm text-[#1F1B18] placeholder:text-[#1F1B18]/45 focus:border-[#254D8F] focus:outline-none min-h-[42px]"
           />
           {errors.email && <FieldError id="error-email">{errors.email}</FieldError>}
         </div>
 
         <div>
-          <label htmlFor="contact-phone" className="block text-sm font-medium text-[#272522] mb-1.5">
-            Phone number <span className="text-xs font-normal text-[#272522]/60">(optional)</span>
+          <label htmlFor="contact-phone" className="block text-sm font-medium text-[#1F1B18] mb-1.5">
+            Phone number <span className="text-xs font-normal text-[#1F1B18]/60">(optional)</span>
           </label>
           <input
             id="contact-phone"
@@ -128,14 +128,14 @@ export function ContactForm({
             onChange={(event) => handleChange('phone', event.target.value)}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'error-phone' : undefined}
-            className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] placeholder:text-[#272522]/45 focus:border-[#963F2D] focus:outline-none min-h-[42px]"
+            className="w-full px-3.5 py-2.5 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/25 text-sm text-[#1F1B18] placeholder:text-[#1F1B18]/45 focus:border-[#254D8F] focus:outline-none min-h-[42px]"
           />
           {errors.phone && <FieldError id="error-phone">{errors.phone}</FieldError>}
         </div>
 
         <div>
-          <label htmlFor="contact-category" className="block text-sm font-medium text-[#272522] mb-1.5">
-            Enquiry type <span className="text-[#963F2D]" aria-hidden="true">*</span>
+          <label htmlFor="contact-category" className="block text-sm font-medium text-[#1F1B18] mb-1.5">
+            Enquiry type <span className="text-[#A8432A]" aria-hidden="true">*</span>
           </label>
           <select
             id="contact-category"
@@ -145,7 +145,7 @@ export function ContactForm({
             onChange={(event) => handleChange('category', event.target.value)}
             aria-invalid={Boolean(errors.category)}
             aria-describedby={errors.category ? 'error-category' : undefined}
-            className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] focus:border-[#963F2D] focus:outline-none min-h-[42px]"
+            className="w-full px-3.5 py-2.5 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/25 text-sm text-[#1F1B18] focus:border-[#254D8F] focus:outline-none min-h-[42px]"
           >
             <option value="">Select an enquiry type</option>
             {ENQUIRY_CATEGORIES.map((category) => (
@@ -157,8 +157,8 @@ export function ContactForm({
       </div>
 
       <div>
-        <label htmlFor="contact-programme" className="block text-sm font-medium text-[#272522] mb-1.5">
-          Programme of interest <span className="text-xs font-normal text-[#272522]/60">(optional)</span>
+        <label htmlFor="contact-programme" className="block text-sm font-medium text-[#1F1B18] mb-1.5">
+          Programme of interest <span className="text-xs font-normal text-[#1F1B18]/60">(optional)</span>
         </label>
         <select
           id="contact-programme"
@@ -167,7 +167,7 @@ export function ContactForm({
           onChange={(event) => handleChange('programmeSlug', event.target.value)}
           aria-invalid={Boolean(errors.programmeSlug)}
           aria-describedby={errors.programmeSlug ? 'error-programme' : undefined}
-          className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] focus:border-[#963F2D] focus:outline-none min-h-[42px]"
+          className="w-full px-3.5 py-2.5 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/25 text-sm text-[#1F1B18] focus:border-[#254D8F] focus:outline-none min-h-[42px]"
         >
           <option value="">No specific programme</option>
           {PROGRAMMES.map((programme) => (
@@ -178,8 +178,8 @@ export function ContactForm({
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-sm font-medium text-[#272522] mb-1.5">
-          Message <span className="text-[#963F2D]" aria-hidden="true">*</span>
+        <label htmlFor="contact-message" className="block text-sm font-medium text-[#1F1B18] mb-1.5">
+          Message <span className="text-[#A8432A]" aria-hidden="true">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -191,13 +191,13 @@ export function ContactForm({
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'error-message' : undefined}
           placeholder="Tell us how you would like to connect with LCAC."
-          className="w-full px-3.5 py-2.5 rounded-md bg-[#F2EBDD] border border-[#272522]/25 text-sm text-[#272522] placeholder:text-[#272522]/45 focus:border-[#963F2D] focus:outline-none"
+          className="w-full px-3.5 py-2.5 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/25 text-sm text-[#1F1B18] placeholder:text-[#1F1B18]/45 focus:border-[#254D8F] focus:outline-none"
         />
         {errors.message && <FieldError id="error-message">{errors.message}</FieldError>}
       </div>
 
       {submissionStatus && (
-        <p role="status" aria-live="polite" className="rounded-md border border-[#963F2D]/30 bg-[#963F2D]/5 p-4 text-sm leading-relaxed text-[#7A3223]">
+        <p role="status" aria-live="polite" className="rounded-sm border border-[#1A2E4C]/30 bg-[#1A2E4C]/5 p-4 text-sm leading-relaxed text-[#1A2E4C]">
           {submissionStatus}
         </p>
       )}
@@ -213,7 +213,7 @@ export function ContactForm({
 
 function FieldError({ id, children }: { id: string; children: string }) {
   return (
-    <p id={id} className="mt-1.5 flex items-center gap-1.5 text-xs text-[#963F2D]">
+    <p id={id} className="mt-1.5 flex items-center gap-1.5 text-xs text-[#A8432A]">
       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       <span>{children}</span>
     </p>

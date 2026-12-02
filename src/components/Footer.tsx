@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { CONTACT_PLACEHOLDERS, INSTITUTIONAL_IDENTITY, NAV_ITEMS } from '../data/site';
 import { BrandMark } from './BrandMark';
+import { CraftPatternStrip } from './CraftPatternStrip';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -28,27 +29,31 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#272522] text-[#F2EBDD] border-t border-[#D6A15C]/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="space-y-3">
+    <footer className="bg-[#1A2E4C] text-[#F4EFE4]">
+      <CraftPatternStrip variant="section-divider" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5 space-y-3.5">
             <a href="/" onClick={(event) => handleLink(event, '/')} aria-label="LCAC home">
               <BrandMark variant="light" />
             </a>
-            <p className="max-w-sm text-sm leading-relaxed text-[#F2EBDD]/75">
+            <p className="font-serif text-lg text-[#F4EFE4]">
+              {INSTITUTIONAL_IDENTITY.name}
+            </p>
+            <p className="max-w-sm text-sm leading-relaxed text-[#F4EFE4]/80">
               A proposed community creative skills centre in {INSTITUTIONAL_IDENTITY.location}.
             </p>
           </div>
 
-          <nav aria-label="Footer navigation">
-            <h2 className="font-serif text-base font-semibold">Explore</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+          <nav aria-label="Footer navigation" className="lg:col-span-4">
+            <h2 className="font-serif text-base font-semibold text-[#E09F3E]">Explore</h2>
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.path}>
                   <a
                     href={item.path}
                     onClick={(event) => handleLink(event, item.path)}
-                    className="text-sm text-[#F2EBDD]/75 transition-colors hover:text-[#D6A15C]"
+                    className="text-sm text-[#F4EFE4]/80 transition-colors hover:text-[#E09F3E]"
                   >
                     {item.label}
                   </a>
@@ -57,14 +62,19 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </nav>
 
-          <div>
-            <h2 className="font-serif text-base font-semibold">Social channels</h2>
+          <div className="lg:col-span-3">
+            <h2 className="font-serif text-base font-semibold text-[#E09F3E]">
+              Social channels
+            </h2>
+            <p className="mt-2 text-xs text-[#F4EFE4]/70 leading-relaxed">
+              Channels to be announced upon establishment.
+            </p>
             <ul aria-label="Social channels" className="mt-3 flex items-center gap-3">
               {CONTACT_PLACEHOLDERS.socialPlaceholders.map(({ platform }) => {
                 const Icon = SOCIAL_ICONS[platform];
                 return (
                   <li key={platform}>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F2EBDD]/20 text-[#D6A15C]">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#F4EFE4]/20 text-[#E09F3E]">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                       <span className="sr-only">{platform} channel</span>
                     </span>
@@ -75,8 +85,11 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-[#F2EBDD]/15 pt-5 text-xs text-[#F2EBDD]/60">
-          © {new Date().getFullYear()} Lilongwe Centre for Arts and Craft · Mtandire, Lilongwe, Malawi
+        <div className="mt-10 border-t border-[#F4EFE4]/15 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#F4EFE4]/65">
+          <span>
+            © {new Date().getFullYear()} Lilongwe Centre for Arts and Craft (LCAC) · Mtandire, Lilongwe, Malawi
+          </span>
+          <span>Proposed community institution</span>
         </div>
       </div>
     </footer>

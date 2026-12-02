@@ -32,7 +32,7 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
         note="Pre-Establishment Status: Because LCAC is currently a proposed institution, no scheduled events, dates, or published announcements are active yet."
       />
 
-      <section className="py-12 sm:py-16 bg-[#F2EBDD] border-b border-[#272522]/12">
+      <section className="py-12 sm:py-16 bg-[#F4EFE4] border-b border-[#1F1B18]/12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {activeArticle ? (
             <ArticleDetailView
@@ -50,10 +50,10 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
                   type="button"
                   onClick={() => setSelectedCategory('All')}
                   aria-pressed={selectedCategory === 'All'}
-                  className={`px-4 py-2 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[40px] ${
+                  className={`px-4 py-2 rounded-sm text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[40px] ${
                     selectedCategory === 'All'
-                      ? 'bg-[#963F2D] text-[#F2EBDD]'
-                      : 'bg-[#F7F2E8] text-[#272522] border border-[#272522]/15 hover:border-[#963F2D]'
+                      ? 'bg-[#1A2E4C] text-[#F4EFE4]'
+                      : 'bg-[#FAF7F0] text-[#1F1B18] border border-[#1F1B18]/16 hover:border-[#1A2E4C]'
                   }`}
                 >
                   All Updates
@@ -64,10 +64,10 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
                     type="button"
                     onClick={() => setSelectedCategory(category)}
                     aria-pressed={selectedCategory === category}
-                    className={`px-4 py-2 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[40px] ${
+                    className={`px-4 py-2 rounded-sm text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer min-h-[40px] ${
                       selectedCategory === category
-                        ? 'bg-[#963F2D] text-[#F2EBDD]'
-                        : 'bg-[#F7F2E8] text-[#272522] border border-[#272522]/15 hover:border-[#963F2D]'
+                        ? 'bg-[#A8432A] text-[#F4EFE4]'
+                        : 'bg-[#FAF7F0] text-[#1F1B18] border border-[#1F1B18]/16 hover:border-[#A8432A]'
                     }`}
                   >
                     {category}
@@ -76,14 +76,14 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
               </div>
 
               {filteredArticles.length === 0 ? (
-                <div className="p-10 sm:p-12 rounded-lg bg-[#F7F2E8] border border-[#272522]/12 text-center max-w-3xl mx-auto space-y-4">
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#E7DEC9] text-[#963F2D]">
+                <div className="p-10 sm:p-12 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 text-center max-w-3xl mx-auto space-y-4">
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#E9DFCB] text-[#A8432A]">
                     <CalendarOff className="w-6 h-6" aria-hidden="true" />
                   </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#272522]">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1F1B18]">
                     No Published {selectedCategory === 'All' ? 'News or Events' : selectedCategory} Yet
                   </h2>
-                  <p className="text-sm sm:text-base text-[#272522]/80 leading-relaxed max-w-xl mx-auto">
+                  <p className="text-sm sm:text-base text-[#1F1B18]/80 leading-relaxed max-w-xl mx-auto">
                     LCAC is in the pre-establishment phase in Mtandire Township, Lilongwe.
                     This page will remain without news or events until official dates and activities are confirmed.
                   </p>
