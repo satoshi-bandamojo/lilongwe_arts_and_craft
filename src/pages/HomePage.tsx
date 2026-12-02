@@ -24,8 +24,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Lilongwe Centre for Arts and Craft · Mtandire, Lilongwe
               </p>
               <h1 className="hidden font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-[#272522] lg:block lg:text-[4.5rem]">
-                Creative Skills.
-                <span className="block mt-2 text-[#963F2D]">Practical Futures.</span>
+                Where Creativity
+                <span className="block mt-2 text-[#963F2D]">Becomes Opportunity.</span>
               </h1>
               <p className="mt-6 max-w-2xl text-base sm:text-lg text-[#272522]/85 leading-[1.75]">
                 <strong className="font-semibold text-[#272522]">LCAC is a proposed community arts and creative skills centre</strong>{' '}
