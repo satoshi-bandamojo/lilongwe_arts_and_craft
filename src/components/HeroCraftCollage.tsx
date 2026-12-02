@@ -77,15 +77,15 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
                 />
                 <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
                   <img
-                    src="/src/assets/images/craft_indigo_chitenje_dye_1796198521632.jpg"
-                    alt="Illustrative craft photograph of hands lifting freshly dyed deep indigo and marigold chitenje fabric"
+                    src="/hero/prog_fashion_textiles_1795640095971.jpg"
+                    alt="Fashion designer working with colorful patterned fabric in a craft studio"
                     loading="eager"
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#1A2E4C] leading-none">
-                  indigo &amp; ochre chitenje dye
+                  fashion &amp; textiles
                 </p>
               </div>
 
@@ -101,15 +101,15 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
                 />
                 <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
                   <img
-                    src="/src/assets/images/craft_wood_carving_hands_1796198522864.jpg"
-                    alt="Illustrative close-up of artisan hands carving patterned red-brown hardwood with a hand chisel"
+                    src="/hero/prog_leather_beadwork_1795640095942.jpg"
+                    alt="Leatherwork, beadwork and handmade accessories arranged in a studio"
                     loading="eager"
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#86331F] leading-none">
-                  hand-carved hardwood
+                  leather &amp; beadwork
                 </p>
               </div>
 
@@ -125,15 +125,15 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
                 />
                 <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
                   <img
-                    src="/src/assets/images/craft_beadwork_closeup_1796198525046.jpg"
-                    alt="Illustrative close-up of hands threading crimson, cobalt, marigold, and malachite seed beads on a raffia mat"
+                    src="/hero/prog_pottery_ceramics_1795640095183.jpg"
+                    alt="Handmade pottery and ceramics displayed in a working studio"
                     loading="eager"
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#1F1B18] leading-none">
-                  seed beads on woven raffia
+                  pottery &amp; ceramics
                 </p>
               </div>
 
@@ -149,15 +149,15 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
                 />
                 <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
                   <img
-                    src="/hero/about_basket_weaving_1795640094024.jpg"
-                    alt="Illustrative close-up of artisan hands weaving a natural reed and sisal basket"
+                    src="/hero/prog_recycling_art_1795640096992.jpg"
+                    alt="Recycled craft materials and handmade furniture in a creative studio"
                     loading="eager"
                     decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#2D6A4F] leading-none">
-                  sisal &amp; reed basketry
+                  recycling &amp; craft design
                 </p>
               </div>
             </div>

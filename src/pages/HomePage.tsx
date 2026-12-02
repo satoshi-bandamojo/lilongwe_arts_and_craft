@@ -196,7 +196,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        <CraftPatternStrip variant="weave-flow" />
       </section>
 
       {/* Skills to opportunity */}
@@ -265,6 +264,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      <CraftPatternStrip variant="weave-flow" />
 
       {/* Proposed five-year targets */}
       <section className="py-16 sm:py-22 lg:py-24 bg-[#1A2E4C] text-[#F4EFE4]">
