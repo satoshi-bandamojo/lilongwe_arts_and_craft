@@ -10,8 +10,6 @@ export const GALLERY_CATEGORIES: GalleryCategory[] = [
   'Basketry',
   'Beadwork',
   'Recycling Art',
-  'Graphic Design',
-  'Photography',
   'Videography',
   'Digital Arts',
   'Music and Performing Arts',
@@ -104,28 +102,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       'Illustrative close-up of crimson, cobalt, marigold, and malachite beadwork in progress.',
     image: '/src/assets/images/craft_beadwork_closeup_1796198525046.jpg',
     imageAlt: 'Illustrative overhead photograph of hands threading bright red, blue, yellow, and green seed beads',
-    aspect: 'square',
-  },
-  {
-    id: 'gal-09',
-    title: 'Craft Catalogue & Brand Layout',
-    category: 'Graphic Design',
-    medium: 'Editorial layout, swatch curation & packaging (Illustrative studio visual)',
-    caption:
-      'Illustrative design studio scene demonstrating packaging and brand presentation for local craft.',
-    image: '/src/assets/images/craft_digital_media_studio_1796198523908.jpg',
-    imageAlt: 'Illustrative photograph of a young African designer reviewing craft layouts and textile swatches',
-    aspect: 'wide',
-  },
-  {
-    id: 'gal-10',
-    title: 'Material Swatches & Studio Documentation',
-    category: 'Photography',
-    medium: 'Product styling & studio documentation (Illustrative studio visual)',
-    caption:
-      'Illustrative documentation setup showing camera gear and woven textile swatches.',
-    image: '/src/assets/images/craft_digital_media_studio_1796198523908.jpg',
-    imageAlt: 'Illustrative studio desk with camera lens, colour swatches, and design notebook',
     aspect: 'square',
   },
   {
