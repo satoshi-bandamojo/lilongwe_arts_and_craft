@@ -11,7 +11,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'fine-arts',
     slug: 'fine-arts',
-    numberLabel: '01',
     title: 'Fine Arts',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
@@ -30,7 +29,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'wood-craft',
     slug: 'wood-craft',
-    numberLabel: '02',
     title: 'Wood Craft',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
@@ -49,7 +47,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'pottery-and-ceramics',
     slug: 'pottery-and-ceramics',
-    numberLabel: '03',
     title: 'Pottery and Ceramics',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
@@ -68,7 +65,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'fashion-and-textile-design',
     slug: 'fashion-and-textile-design',
-    numberLabel: '04',
     title: 'Fashion and Textile Design',
     categoryGroup: 'Fashion & Design',
     shortDescription:
@@ -94,7 +90,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'leather-craft',
     slug: 'leather-craft',
-    numberLabel: '05',
     title: 'Leather Craft',
     categoryGroup: 'Fashion & Design',
     shortDescription:
@@ -113,7 +108,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'metal-art',
     slug: 'metal-art',
-    numberLabel: '06',
     title: 'Metal Art',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
@@ -132,7 +126,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'basketry',
     slug: 'basketry',
-    numberLabel: '07',
     title: 'Basketry',
     categoryGroup: 'Traditional Arts & Crafts',
     shortDescription:
@@ -151,7 +144,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'beadwork',
     slug: 'beadwork',
-    numberLabel: '08',
     title: 'Beadwork',
     categoryGroup: 'Fashion & Design',
     shortDescription:
@@ -170,7 +162,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'recycling-art',
     slug: 'recycling-art',
-    numberLabel: '09',
     title: 'Recycling Art',
     categoryGroup: 'Fashion & Design',
     shortDescription:
@@ -194,7 +185,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'graphic-design',
     slug: 'graphic-design',
-    numberLabel: '10',
     title: 'Graphic Design',
     categoryGroup: 'Digital & Media Arts',
     shortDescription:
@@ -218,7 +208,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'photography',
     slug: 'photography',
-    numberLabel: '11',
     title: 'Photography',
     categoryGroup: 'Digital & Media Arts',
     shortDescription:
@@ -237,7 +226,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'videography',
     slug: 'videography',
-    numberLabel: '12',
     title: 'Videography',
     categoryGroup: 'Digital & Media Arts',
     shortDescription:
@@ -260,7 +248,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'digital-arts',
     slug: 'digital-arts',
-    numberLabel: '13',
     title: 'Digital Arts',
     categoryGroup: 'Digital & Media Arts',
     shortDescription:
@@ -284,7 +271,6 @@ export const PROGRAMMES: Programme[] = [
   {
     id: 'music-and-performing-arts',
     slug: 'music-and-performing-arts',
-    numberLabel: '14',
     title: 'Music and Performing Arts',
     categoryGroup: 'Music & Performing Arts',
     shortDescription:

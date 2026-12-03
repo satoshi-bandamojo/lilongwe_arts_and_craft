@@ -28,7 +28,6 @@ export type ProgrammeCategoryGroup =
 export interface Programme {
   id: string;
   slug: string;
-  numberLabel: string;
   title: string;
   categoryGroup: ProgrammeCategoryGroup;
   shortDescription: string;
