@@ -106,7 +106,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div>
             <SectionHeading
               kicker="Proposed Training Framework"
-              title="Fourteen proposed creative disciplines"
+              title="Proposed creative disciplines"
               description="The programmes bring together Malawian craft traditions, contemporary design, digital media and performance."
             />
           </div>
@@ -128,7 +128,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               variant="outline"
               size="md"
             >
-              View all 14 programmes
+              Explore all programmes
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Button>
           </div>

@@ -48,7 +48,7 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
                     : 'bg-[#FAF7F0] text-[#1F1B18] border border-[#1F1B18]/16 hover:border-[#1A2E4C]'
                 }`}
               >
-                All Disciplines ({PROGRAMMES.length})
+                All Disciplines
               </button>
               {PROGRAMME_CATEGORIES.map((category) => (
                 <button
@@ -85,10 +85,6 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
               />
             </div>
           </div>
-
-          <p className="text-xs text-[#1F1B18]/70 tabular-nums">
-            Showing {filtered.length} of {PROGRAMMES.length} proposed disciplines
-          </p>
 
           {filtered.length === 0 ? (
             <div className="p-10 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 text-center">

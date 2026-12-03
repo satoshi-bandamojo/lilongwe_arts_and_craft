@@ -73,7 +73,7 @@ export const INSTITUTIONAL_IDENTITY = {
     'Limited access to business opportunities',
   ],
   specificObjectives: [
-    'Deliver structured, practice-oriented training across 14 traditional, design, digital, and performing arts disciplines.',
+    'Deliver structured, practice-oriented training across traditional, design, digital, and performing arts disciplines.',
     'Integrate entrepreneurship, pricing, branding, and financial literacy into every creative training pathway.',
     'Provide holistic life skills education addressing leadership, personal wellbeing, civic responsibility, and gender equality.',
     'Establish a dedicated Innovation Hub for product experimentation, prototyping, mentorship, and design competitions.',
@@ -116,7 +116,7 @@ export const INSTITUTIONAL_IDENTITY = {
     {
       role: 'Programme Manager',
       responsibility:
-        'Proposed academic and studio lead coordinating the 14 creative disciplines, entrepreneurship training, life skills modules, and mentorship schedules.',
+        'Proposed academic and studio lead coordinating creative disciplines, entrepreneurship training, life skills modules, and mentorship schedules.',
     },
     {
       role: 'Finance, Administration & Partnerships Manager',

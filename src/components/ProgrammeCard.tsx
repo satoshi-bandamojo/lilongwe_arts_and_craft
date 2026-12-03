@@ -26,10 +26,6 @@ export function ProgrammeCard({ programme, onNavigate }: ProgrammeCardProps) {
 
       <div className="flex flex-col flex-1 p-6">
         <div className="flex items-center gap-2 text-xs text-[#1F1B18]/65 mb-2.5">
-          <span className="font-semibold text-[#A8432A] tabular-nums">
-            {programme.numberLabel}
-          </span>
-          <span aria-hidden="true">·</span>
           <span>{programme.categoryGroup}</span>
         </div>
 

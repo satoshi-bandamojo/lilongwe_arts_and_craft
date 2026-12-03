@@ -20,7 +20,7 @@ export function GalleryPage() {
       <HeroSection
         kicker="Studio Wall · Craft & Creative Disciplines"
         title="Putting the craft on the wall."
-        description="Illustrative photography across all fourteen proposed creative disciplines—from indigo chitenje dyeing, beadwork, and woodcarving to ceramics, digital design, and courtyard performance."
+        description="Illustrative photography across proposed creative disciplines—from indigo chitenje dyeing, beadwork, and woodcarving to ceramics, digital design, and courtyard performance."
         note="Illustrative Discipline Gallery: Because LCAC is still in its establishment phase, these visuals represent proposed crafts and studios rather than completed learner works."
       />
 

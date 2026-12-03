@@ -35,16 +35,12 @@ export function ProgrammeDetailPage({
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#A8432A] hover:text-[#86331F] mb-6"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to All 14 Programmes</span>
+            <span>Back to all programmes</span>
           </a>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="text-xs font-medium text-[#1F1B18]/75">
-                <span className="font-semibold text-[#A8432A] tabular-nums">
-                  Discipline {programme.numberLabel}
-                </span>
-                <span aria-hidden="true">{' · '}</span>
                 <span>{programme.categoryGroup}</span>
                 <span aria-hidden="true">{' · '}</span>
                 <span>Proposed Programme</span>
@@ -167,7 +163,7 @@ export function ProgrammeDetailPage({
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>
-              Previous: {prevProgramme.numberLabel} · {prevProgramme.title}
+              Previous: {prevProgramme.title}
             </span>
           </a>
 
@@ -182,7 +178,7 @@ export function ProgrammeDetailPage({
             className="inline-flex items-center justify-end gap-2 text-sm font-medium text-[#1F1B18] hover:text-[#A8432A]"
           >
             <span>
-              Next: {nextProgramme.numberLabel} · {nextProgramme.title}
+              Next: {nextProgramme.title}
             </span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
