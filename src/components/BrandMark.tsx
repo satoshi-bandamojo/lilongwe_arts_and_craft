@@ -1,23 +1,25 @@
 interface BrandMarkProps {
   variant?: 'dark' | 'light';
+  showSymbol?: boolean;
 }
 
-export function BrandMark({ variant = 'dark' }: BrandMarkProps) {
+export function BrandMark({ variant = 'dark', showSymbol = true }: BrandMarkProps) {
   const strokeColor = variant === 'light' ? '#F4EFE4' : '#1A2E4C';
   const accentColor = variant === 'light' ? '#E09F3E' : '#A8432A';
   const textColor = variant === 'light' ? 'text-[#F4EFE4]' : 'text-[#1F1B18]';
 
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 28 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
-      >
+      {showSymbol && (
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 28 28"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          className="shrink-0"
+        >
         <rect
           x="1.5"
           y="1.5"
@@ -49,7 +51,8 @@ export function BrandMark({ variant = 'dark' }: BrandMarkProps) {
           strokeWidth="1.5"
           strokeLinecap="round"
         />
-      </svg>
+        </svg>
+      )}
       <span className={`font-serif text-xl font-semibold tracking-tight ${textColor}`}>
         LCAC
       </span>

@@ -1,4 +1,5 @@
 import { ArrowRight, BriefcaseBusiness, Palette } from 'lucide-react';
+import aboutImage from '../assets/images/about_basket_weaving_1795640094024.jpg';
 import { GALLERY_ITEMS } from '../data/gallery';
 import { PROGRAMMES } from '../data/programmes';
 import { BEYOND_SKILLS_PILLARS, INSTITUTIONAL_IDENTITY } from '../data/site';
@@ -74,7 +75,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 />
                 <div className="aspect-[16/10] overflow-hidden bg-[#E9DFCB]">
                   <EditorialImage
-                    src="/hero/about_basket_weaving_1795640094024.jpg"
+                    src={aboutImage}
                     alt="Illustrative close-up of hands weaving a natural-fibre basket"
                     containerClassName="w-full h-full"
                   />

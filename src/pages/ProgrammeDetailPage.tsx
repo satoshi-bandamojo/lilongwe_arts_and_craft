@@ -3,7 +3,6 @@ import { PROGRAMMES } from '../data/programmes';
 import { ENTREPRENEURSHIP_TOPICS, LIFE_SKILLS_TOPICS } from '../data/site';
 import { buildProgrammePath } from '../utils/router';
 import { Button } from '../components/Button';
-import { EditorialImage } from '../components/EditorialImage';
 
 interface ProgrammeDetailPageProps {
   slug?: string;
@@ -72,24 +71,7 @@ export function ProgrammeDetailPage({
             </div>
 
             <div className="lg:col-span-6">
-              <figure className="relative bg-[#FAF7F0] p-3 border border-[#1F1B18]/14 shadow-[0_12px_30px_rgba(31,27,24,0.08)] md:rotate-[0.9deg]">
-                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
-                  <EditorialImage
-                    src={programme.image}
-                    alt={programme.imageAlt}
-                    loading="eager"
-                    containerClassName="w-full h-full"
-                  />
-                </div>
-                <figcaption className="mt-2 px-1 flex items-baseline justify-between gap-3">
-                  <span className="font-hand text-lg text-[#1A2E4C]">
-                    {programme.title}
-                  </span>
-                  <span className="text-[11px] text-[#1F1B18]/55">
-                    Illustrative craft visual
-                  </span>
-                </figcaption>
-              </figure>
+              <div className="aspect-[4/3] overflow-hidden border border-[#1F1B18]/14 bg-[#E9DFCB] shadow-[0_12px_30px_rgba(31,27,24,0.08)]" />
             </div>
           </div>
         </div>

@@ -8,6 +8,7 @@ interface CraftPatternStripProps {
     | 'chitenje-flow'
     | 'weave-flow';
   className?: string;
+  motion?: boolean;
 }
 
 const TRACK_WIDTH = 2304; // Divisible by both 64px (36 tiles) and 72px (32 tiles) for seamless 50% looping
@@ -20,6 +21,7 @@ const TRACK_WIDTH = 2304; // Divisible by both 64px (36 tiles) and 72px (32 tile
 export function CraftPatternStrip({
   variant = 'section-divider',
   className = '',
+  motion = false,
 }: CraftPatternStripProps) {
   const uid = useId().replace(/:/g, '');
 
@@ -61,7 +63,7 @@ export function CraftPatternStrip({
         className={`w-full overflow-hidden border-y border-[#1F1B18]/10 bg-[#1A2E4C] ${className}`.trim()}
         style={{ height: `${h}px` }}
       >
-        <div className="flex w-max will-change-transform animate-pattern-left">
+        <div className="flex w-max">
           {[0, 1].map((copy) => {
             const patId = `chitenje-flow-${uid}-${copy}`;
             return (
@@ -107,7 +109,7 @@ export function CraftPatternStrip({
         className={`w-full overflow-hidden border-y border-[#1F1B18]/10 bg-[#E9DFCB] ${className}`.trim()}
         style={{ height: `${h}px` }}
       >
-        <div className="flex w-max will-change-transform animate-pattern-right">
+        <div className="flex w-max">
           {[0, 1].map((copy) => {
             const patId = `weave-flow-${uid}-${copy}`;
             return (
@@ -153,6 +155,51 @@ export function CraftPatternStrip({
   }
 
   const height = variant === 'top-border' ? 8 : 10;
+
+  if (motion) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`w-full overflow-hidden ${className}`.trim()}
+        style={{ height: `${height}px` }}
+      >
+        <div className="flex w-max will-change-transform animate-pattern-left">
+          {[0, 1].map((copy) => (
+            <svg
+              key={copy}
+              width={TRACK_WIDTH}
+              height={height}
+              viewBox={`0 0 ${TRACK_WIDTH} ${height}`}
+              xmlns="http://www.w3.org/2000/svg"
+              className="shrink-0 block"
+            >
+              <defs>
+                <pattern
+                  id={`moving-chitenje-weave-${variant}-${uid}-${copy}`}
+                  width="48"
+                  height={height}
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="48" height={height} fill="#1A2E4C" />
+                  <polygon points={`0,${height} 6,0 12,${height}`} fill="#E09F3E" />
+                  <polygon points={`12,0 18,${height} 24,0`} fill="#A8432A" />
+                  <polygon points={`24,${height} 30,0 36,${height}`} fill="#254D8F" />
+                  <polygon points={`36,0 42,${height} 48,0`} fill="#2D6A4F" />
+                  <circle cx="12" cy={height / 2} r="1.5" fill="#F4EFE4" />
+                  <circle cx="36" cy={height / 2} r="1.5" fill="#F2C14E" />
+                </pattern>
+              </defs>
+              <rect
+                width={TRACK_WIDTH}
+                height={height}
+                fill={`url(#moving-chitenje-weave-${variant}-${uid}-${copy})`}
+              />
+            </svg>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

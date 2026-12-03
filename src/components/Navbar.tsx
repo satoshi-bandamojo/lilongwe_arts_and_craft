@@ -33,7 +33,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#F4EFE4]/95 backdrop-blur-sm border-b border-[#1F1B18]/12">
-      <CraftPatternStrip variant="top-border" />
+      <CraftPatternStrip variant="top-border" motion />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6 xl:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
@@ -48,7 +48,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           aria-label="Lilongwe Centre for Arts and Craft — Home"
           className="whitespace-nowrap shrink-0 py-1"
         >
-          <BrandMark variant="dark" />
+          <BrandMark variant="dark" showSymbol={false} />
         </a>
 
         {/* Zone 2: Desktop Navigation Links */}

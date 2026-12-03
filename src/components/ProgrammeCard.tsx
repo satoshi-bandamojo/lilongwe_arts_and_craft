@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import type { Programme } from '../types/lcac';
 import { buildProgrammePath } from '../utils/router';
-import { EditorialImage } from './EditorialImage';
 
 interface ProgrammeCardProps {
   programme: Programme;
@@ -21,15 +20,9 @@ export function ProgrammeCard({ programme, onNavigate }: ProgrammeCardProps) {
             onNavigate(detailPath);
           }
         }}
-        className="block aspect-[4/3] overflow-hidden bg-[#E9DFCB]"
-      >
-        <EditorialImage
-          src={programme.image}
-          alt={programme.imageAlt}
-          containerClassName="w-full h-full"
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-        />
-      </a>
+        className="block aspect-[4/3] overflow-hidden border-b border-[#1F1B18]/12 bg-[#E9DFCB]"
+        aria-label={`View ${programme.title} programme`}
+      />
 
       <div className="flex flex-col flex-1 p-6">
         <div className="flex items-center gap-2 text-xs text-[#1F1B18]/65 mb-2.5">

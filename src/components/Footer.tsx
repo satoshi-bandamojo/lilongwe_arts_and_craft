@@ -30,7 +30,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
   return (
     <footer className="bg-[#1A2E4C] text-[#F4EFE4]">
-      <CraftPatternStrip variant="section-divider" />
+      <CraftPatternStrip variant="section-divider" motion />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-3.5">
