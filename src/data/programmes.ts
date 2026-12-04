@@ -220,8 +220,8 @@ export const PROGRAMMES: Programme[] = [
       'Community portrait studios and event documentation',
       'Editorial storytelling and visual journalism',
     ],
-    image: '/src/assets/images/craft_photography_studio_1796370152807.jpg',
-    imageAlt: 'Illustrative daylight studio scene of a young Malawian photographer lighting woven baskets and terracotta pottery',
+    image: '/illustrations/photography-studio.svg',
+    imageAlt: 'Illustrative product-photography setup with a camera, pottery, and woven crafts',
   },
   {
     id: 'videography',
@@ -242,8 +242,8 @@ export const PROGRAMMES: Programme[] = [
       'Commercial video reels for Malawian businesses and tourism',
       'Digital content creation and social media studio retainers',
     ],
-    image: '/src/assets/images/craft_videography_documentary_1796370154323.jpg',
-    imageAlt: 'Illustrative golden-hour courtyard documentary shoot capturing textile weaving on a loom',
+    image: '/illustrations/videography-studio.svg',
+    imageAlt: 'Illustrative documentary video setup with a camera, viewfinder, and clapboard',
   },
   {
     id: 'digital-arts',
@@ -265,8 +265,8 @@ export const PROGRAMMES: Programme[] = [
       'Digital asset creation for regional creative agencies',
       'Original art prints and licensed visual merchandise',
     ],
-    image: '/src/assets/images/craft_digital_illustration_studio_1796370154571.jpg',
-    imageAlt: 'Illustrative studio desk where a young illustrator sketches geometric Malawian motifs on a drawing tablet',
+    image: '/illustrations/digital-arts-studio.svg',
+    imageAlt: 'Illustrative digital-art workspace with a drawing tablet, stylus, and geometric artwork',
   },
   {
     id: 'music-and-performing-arts',

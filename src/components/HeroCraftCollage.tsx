@@ -62,107 +62,6 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-16">
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 items-center">
-          {/* Craft Collage occupying the major visual field */}
-          <div className="lg:col-span-8 lg:col-start-5 lg:row-start-1 relative">
-            <div className="grid grid-cols-12 gap-3 sm:gap-5 items-start">
-              {/* Primary large craft print: Indigo chitenje dyeing */}
-              <div
-                ref={printOneRef}
-                style={{ transform: 'rotate(-1.6deg)' }}
-                className="col-span-7 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_14px_34px_rgba(26,46,76,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-5 bg-[#E9DFCB]/90 border border-[#1F1B18]/15 -rotate-2 z-10"
-                />
-                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
-                  <img
-                    src="/hero/prog_fashion_textiles_1795640095971.jpg"
-                    alt="Fashion designer working with colorful patterned fabric in a craft studio"
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#1A2E4C] leading-none">
-                  fashion &amp; textiles
-                </p>
-              </div>
-
-              {/* Upper right pinned print: Hands carving wood */}
-              <div
-                ref={printTwoRef}
-                style={{ transform: 'rotate(2.4deg)' }}
-                className="col-span-5 mt-3 sm:mt-6 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(31,27,24,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-2 right-5 w-3.5 h-3.5 rounded-full bg-[#A8432A] ring-2 ring-[#FAF7F0] shadow-sm z-10"
-                />
-                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
-                  <img
-                    src="/hero/prog_leather_beadwork_1795640095942.jpg"
-                    alt="Leatherwork, beadwork and handmade accessories arranged in a studio"
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#86331F] leading-none">
-                  leather &amp; beadwork
-                </p>
-              </div>
-
-              {/* Lower-mid print: Beadwork hands on raffia */}
-              <div
-                ref={printThreeRef}
-                style={{ transform: 'rotate(-2.2deg)' }}
-                className="col-span-6 col-start-2 mt-2 sm:-mt-5 relative z-10 bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_16px_36px_rgba(31,27,24,0.16)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-2.5 left-6 w-12 h-4 bg-[#E09F3E]/45 border border-[#1F1B18]/15 rotate-3 z-10"
-                />
-                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
-                  <img
-                    src="/hero/prog_pottery_ceramics_1795640095183.jpg"
-                    alt="Handmade pottery and ceramics displayed in a working studio"
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#1F1B18] leading-none">
-                  pottery &amp; ceramics
-                </p>
-              </div>
-
-              {/* Lower-right print: Reed basketry */}
-              <div
-                ref={printFourRef}
-                style={{ transform: 'rotate(1.5deg)' }}
-                className="col-span-5 mt-1 sm:-mt-3 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(31,27,24,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-2 left-5 w-3.5 h-3.5 rounded-full bg-[#254D8F] ring-2 ring-[#FAF7F0] shadow-sm z-10"
-                />
-                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
-                  <img
-                    src="/hero/prog_recycling_art_1795640096992.jpg"
-                    alt="Recycled craft materials and handmade furniture in a creative studio"
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#2D6A4F] leading-none">
-                  recycling &amp; craft design
-                </p>
-              </div>
-            </div>
-          </div>
-
           {/* Overlapping Editorial Headline & Quiet Sign */}
           <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 relative z-20 lg:pr-8">
             <div className="bg-[#F4EFE4]/92 backdrop-blur-sm border border-[#1F1B18]/10 p-5 sm:p-7 lg:p-8 shadow-[0_18px_45px_rgba(31,27,24,0.08)]">
@@ -174,7 +73,6 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
                 Where Creativity Becomes Opportunity.
               </h1>
 
-              {/* Hand-drawn ochre & clay brush underline */}
               <svg
                 viewBox="0 0 280 18"
                 className="mt-3 w-52 sm:w-64 h-4 text-[#E09F3E]"
@@ -227,6 +125,108 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
               </p>
             </div>
           </div>
+
+          {/* Craft Collage occupying the major visual field */}
+          <div className="lg:col-span-8 lg:col-start-5 lg:row-start-1 relative">
+            <div className="grid grid-cols-12 gap-3 sm:gap-5 items-start">
+              {/* Primary large craft print: fashion and textiles */}
+              <div
+                ref={printOneRef}
+                style={{ transform: 'rotate(-1.6deg)' }}
+                className="col-span-7 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_14px_34px_rgba(26,46,76,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-5 bg-[#E9DFCB]/90 border border-[#1F1B18]/15 -rotate-2 z-10"
+                />
+                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
+                  <img
+                    src="/hero/prog_fashion_textiles_1795640095971.jpg"
+                    alt="Fashion designer working with colorful patterned fabric in a craft studio"
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#1A2E4C] leading-none">
+                  fashion &amp; textiles
+                </p>
+              </div>
+
+              {/* Upper right pinned print: leather and beadwork */}
+              <div
+                ref={printTwoRef}
+                style={{ transform: 'rotate(2.4deg)' }}
+                className="col-span-5 mt-3 sm:mt-6 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(31,27,24,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2 right-5 w-3.5 h-3.5 rounded-full bg-[#A8432A] ring-2 ring-[#FAF7F0] shadow-sm z-10"
+                />
+                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
+                  <img
+                    src="/hero/prog_leather_beadwork_1795640095942.jpg"
+                    alt="Leatherwork, beadwork and handmade accessories arranged in a studio"
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#86331F] leading-none">
+                  leather &amp; beadwork
+                </p>
+              </div>
+
+              {/* Lower-mid print: music and performance */}
+              <div
+                ref={printThreeRef}
+                style={{ transform: 'rotate(-2.2deg)' }}
+                className="col-span-6 col-start-2 mt-2 sm:-mt-5 relative z-10 bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_16px_36px_rgba(31,27,24,0.16)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2.5 left-6 w-12 h-4 bg-[#E09F3E]/45 border border-[#1F1B18]/15 rotate-3 z-10"
+                />
+                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
+                  <img
+                    src="/src/assets/images/craft_music_drums_courtyard_1796198523548.jpg"
+                    alt="Illustrative courtyard gathering with Malawian drummers, guitarist, and dancers"
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#1F1B18] leading-none">
+                  music &amp; performance
+                </p>
+              </div>
+
+              {/* Lower-right print: recycled craft design */}
+              <div
+                ref={printFourRef}
+                style={{ transform: 'rotate(1.5deg)' }}
+                className="col-span-5 mt-1 sm:-mt-3 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(31,27,24,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2 left-5 w-3.5 h-3.5 rounded-full bg-[#254D8F] ring-2 ring-[#FAF7F0] shadow-sm z-10"
+                />
+                <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
+                  <img
+                    src="/hero/prog_recycling_art_1795640096992.jpg"
+                    alt="Recycled craft materials and handmade furniture in a creative studio"
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#2D6A4F] leading-none">
+                  recycling &amp; craft design
+                </p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>

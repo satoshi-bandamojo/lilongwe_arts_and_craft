@@ -25,7 +25,7 @@ const FEATURED_HOME_PROGRAMMES = FEATURED_HOME_PROGRAMME_IDS.map((id) =>
   PROGRAMMES.find((p) => p.id === id)
 ).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-const FEATURED_WALL_IDS = ['gal-05', 'gal-08', 'gal-12', 'gal-11'];
+const FEATURED_WALL_IDS = ['gal-05', 'gal-08', 'gal-12', 'gal-06'];
 const FEATURED_WALL_ITEMS = FEATURED_WALL_IDS.map((id) =>
   GALLERY_ITEMS.find((item) => item.id === id)
 ).filter((item): item is NonNullable<typeof item> => Boolean(item));
@@ -64,7 +64,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <div className="lg:col-span-7">
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-7 items-start">
-                {/* Existing basket-weaving photograph kept */}
                 <figure className="sm:col-span-6 relative bg-[#FAF7F0] p-2.5 sm:p-3 border border-[#1F1B18]/14 shadow-[0_14px_32px_rgba(31,27,24,0.08)] md:-rotate-[1.2deg]">
                   <span
                     aria-hidden="true"
@@ -87,7 +86,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </figcaption>
                 </figure>
 
-                {/* New photograph featuring a younger individual engaged in creative craft */}
                 <figure className="sm:col-span-6 sm:mt-10 relative bg-[#FAF7F0] p-2.5 sm:p-3 border border-[#1F1B18]/14 shadow-[0_14px_32px_rgba(31,27,24,0.09)] md:rotate-[1.3deg]">
                   <span
                     aria-hidden="true"

@@ -72,13 +72,13 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-06',
-    title: 'Heritage Motif Digital Illustration',
+    title: 'Graphic Design Studio',
     category: 'Digital Arts',
-    medium: 'Digital stylus illustration & hand-drawn pattern studies (Illustrative visual)',
+    medium: 'Digital design workspace and product-layout studies (Illustrative studio visual)',
     caption:
-      'Illustrative digital studio study translating Malawian geometric patterns into digital artwork.',
-    image: '/src/assets/images/craft_digital_illustration_studio_1796370154571.jpg',
-    imageAlt: 'Illustrative studio desk where a young artist draws geometric Malawian motifs on a digital tablet',
+      'Illustrative scene of a designer reviewing woven product layouts and fabric swatches.',
+    image: '/src/assets/images/craft_digital_media_studio_1796198523908.jpg',
+    imageAlt: 'Illustrative studio scene of a designer reviewing woven product layouts and fabric swatches',
     aspect: 'tall',
   },
   {
