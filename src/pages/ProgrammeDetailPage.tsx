@@ -3,6 +3,7 @@ import { PROGRAMMES } from '../data/programmes';
 import { ENTREPRENEURSHIP_TOPICS, LIFE_SKILLS_TOPICS } from '../data/site';
 import { buildProgrammePath } from '../utils/router';
 import { Button } from '../components/Button';
+import { EditorialImage } from '../components/EditorialImage';
 
 interface ProgrammeDetailPageProps {
   slug?: string;
@@ -67,7 +68,14 @@ export function ProgrammeDetailPage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[4/3] overflow-hidden border border-[#1F1B18]/14 bg-[#E9DFCB] shadow-[0_12px_30px_rgba(31,27,24,0.08)]" />
+              <div className="aspect-[4/3] overflow-hidden border border-[#1F1B18]/14 bg-[#E9DFCB] shadow-[0_12px_30px_rgba(31,27,24,0.08)]">
+                <EditorialImage
+                  src={programme.image}
+                  alt={programme.imageAlt}
+                  loading="eager"
+                  containerClassName="w-full h-full"
+                />
+              </div>
             </div>
           </div>
         </div>

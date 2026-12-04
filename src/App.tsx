@@ -7,8 +7,10 @@ import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
 import { NewsPage } from './pages/NewsPage';
 import { PartnershipsPage } from './pages/PartnershipsPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { ProgrammeDetailPage } from './pages/ProgrammeDetailPage';
 import { ProgrammesPage } from './pages/ProgrammesPage';
+import { TermsPage } from './pages/TermsPage';
 import type { RouteMatch } from './types/lcac';
 import { parseRoute } from './utils/router';
 
@@ -56,6 +58,10 @@ export default function App() {
         return <PartnershipsPage onNavigate={navigate} />;
       case 'contact':
         return <ContactPage />;
+      case 'terms':
+        return <TermsPage onNavigate={navigate} />;
+      case 'privacy':
+        return <PrivacyPage onNavigate={navigate} />;
       case 'home':
       default:
         return <HomePage onNavigate={navigate} />;

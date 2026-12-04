@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { PROGRAMME_CATEGORIES, PROGRAMMES } from '../data/programmes';
-import { ENTREPRENEURSHIP_TOPICS, LIFE_SKILLS_TOPICS } from '../data/site';
+import { BEYOND_SKILLS_PILLARS, ENTREPRENEURSHIP_TOPICS, LIFE_SKILLS_TOPICS } from '../data/site';
 import type { ProgrammeCategoryGroup } from '../types/lcac';
 import { filterProgrammes } from '../utils/filters';
+import { CraftPatternStrip } from '../components/CraftPatternStrip';
 import { HeroSection } from '../components/HeroSection';
 import { ProgrammeCard } from '../components/ProgrammeCard';
 import { SectionHeading } from '../components/SectionHeading';
@@ -169,6 +170,40 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+
+          <CraftPatternStrip variant="bead-row" />
+
+          <div className="space-y-8">
+            <SectionHeading
+              kicker="Beyond Creative Skills"
+              title="Innovation Hub, Incubation & Market Pathways"
+              description="The proposed LCAC model links practical studio training with material experimentation, cooperative enterprise support, and buyer connections."
+            />
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {BEYOND_SKILLS_PILLARS.map((pillar) => (
+                <div
+                  key={pillar.id}
+                  className="p-6 sm:p-7 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/14 flex flex-col space-y-3"
+                >
+                  <p className="font-serif text-xl font-semibold text-[#A8432A] tabular-nums">
+                    {pillar.number}
+                  </p>
+                  <h3 className="font-serif text-xl font-semibold text-[#1F1B18]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-[#1F1B18]/80 leading-relaxed flex-1">
+                    {pillar.summary}
+                  </p>
+                  <ul className="pt-3 border-t border-[#1F1B18]/10 space-y-1.5 text-xs text-[#1A2E4C] font-medium">
+                    {pillar.points.map((point) => (
+                      <li key={point}>• {point}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </div>

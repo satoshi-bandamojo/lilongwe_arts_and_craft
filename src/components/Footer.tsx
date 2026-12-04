@@ -85,11 +85,26 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-[#F4EFE4]/15 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#F4EFE4]/65">
+        <div className="mt-10 border-t border-[#F4EFE4]/15 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#F4EFE4]/70">
           <span>
             © {new Date().getFullYear()} Lilongwe Centre for Arts and Craft (LCAC) · Mtandire, Lilongwe, Malawi
           </span>
-          <span>Proposed community institution</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href="/terms"
+              onClick={(event) => handleLink(event, '/terms')}
+              className="transition-colors hover:text-[#E09F3E] focus-visible:outline-none focus-visible:text-[#E09F3E]"
+            >
+              Terms of Use
+            </a>
+            <a
+              href="/privacy"
+              onClick={(event) => handleLink(event, '/privacy')}
+              className="transition-colors hover:text-[#E09F3E] focus-visible:outline-none focus-visible:text-[#E09F3E]"
+            >
+              Privacy Policy
+            </a>
+          </div>
         </div>
       </div>
     </footer>

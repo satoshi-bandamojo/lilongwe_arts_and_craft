@@ -33,7 +33,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     medium: 'Woven natural sisal and reed fibres (Illustrative craft visual)',
     caption:
       'Illustrative craft study highlighting geometric Malawian reed and sisal basket weaving.',
-    image: '/hero/about_basket_weaving_1795640094024.jpg',
+    image: '/src/assets/images/about_basket_weaving_1795640094024.jpg',
     imageAlt: 'Illustrative close-up of artisan hands weaving a patterned natural reed basket',
     aspect: 'square',
   },
@@ -72,13 +72,13 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-06',
-    title: 'Chitenje Draping & Tailored Silhouettes',
+    title: 'Heritage Motif Digital Illustration',
     category: 'Digital Arts',
-    medium: 'Surface pattern & garment tailoring (Illustrative studio visual)',
+    medium: 'Digital stylus illustration & hand-drawn pattern studies (Illustrative visual)',
     caption:
-      'Illustrative textile atelier piece combining printed patterns with tailored silhouettes.',
-    image: '/hero/prog_fashion_textiles_1795640095971.jpg',
-    imageAlt: 'Illustrative image of an African fashion designer draping patterned fabric on a dress form',
+      'Illustrative digital studio study translating Malawian geometric patterns into digital artwork.',
+    image: '/src/assets/images/craft_digital_illustration_studio_1796370154571.jpg',
+    imageAlt: 'Illustrative studio desk where a young artist draws geometric Malawian motifs on a digital tablet',
     aspect: 'tall',
   },
   {
@@ -121,7 +121,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     medium: 'Forged & welded iron and bronze wall art (Illustrative craft visual)',
     caption:
       'Illustrative workshop visual representing decorative metalwork and sculptural homeware.',
-    image: '/hero/prog_metal_art_1795640097184.jpg',
+    image: '/src/assets/images/prog_metal_art_1795640097184.jpg',
     imageAlt: 'Illustrative scene of an artist creating sculptural metal artwork',
     aspect: 'square',
   },

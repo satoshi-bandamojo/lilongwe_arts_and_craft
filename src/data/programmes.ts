@@ -120,7 +120,7 @@ export const PROGRAMMES: Programme[] = [
       'Commissioned public art and garden installations',
       'Mixed-material furniture frames paired with timber or woven elements',
     ],
-    image: '/hero/prog_metal_art_1795640097184.jpg',
+    image: '/src/assets/images/prog_metal_art_1795640097184.jpg',
     imageAlt: 'Illustrative scene of an African metal artist shaping sculptural iron and patinated bronze wall art',
   },
   {
@@ -138,7 +138,7 @@ export const PROGRAMMES: Programme[] = [
       'Women- and youth-led weaving cooperatives',
       'Hotel, lodge, and export wholesale partnerships',
     ],
-    image: '/hero/about_basket_weaving_1795640094024.jpg',
+    image: '/src/assets/images/about_basket_weaving_1795640094024.jpg',
     imageAlt: 'Illustrative close-up of artisan hands weaving a geometric natural reed basket in sunlight',
   },
   {
@@ -220,8 +220,8 @@ export const PROGRAMMES: Programme[] = [
       'Community portrait studios and event documentation',
       'Editorial storytelling and visual journalism',
     ],
-    image: '/src/assets/images/craft_digital_media_studio_1796198523908.jpg',
-    imageAlt: 'Illustrative creative studio desk with camera lens, craft swatches, and visual documentation layout',
+    image: '/src/assets/images/craft_photography_studio_1796370152807.jpg',
+    imageAlt: 'Illustrative daylight studio scene of a young Malawian photographer lighting woven baskets and terracotta pottery',
   },
   {
     id: 'videography',
@@ -242,8 +242,8 @@ export const PROGRAMMES: Programme[] = [
       'Commercial video reels for Malawian businesses and tourism',
       'Digital content creation and social media studio retainers',
     ],
-    image: '/src/assets/images/craft_music_drums_courtyard_1796198523548.jpg',
-    imageAlt: 'Illustrative cultural performance scene suited to documentary filmmaking and event storytelling',
+    image: '/src/assets/images/craft_videography_documentary_1796370154323.jpg',
+    imageAlt: 'Illustrative golden-hour courtyard documentary shoot capturing textile weaving on a loom',
   },
   {
     id: 'digital-arts',
@@ -265,8 +265,8 @@ export const PROGRAMMES: Programme[] = [
       'Digital asset creation for regional creative agencies',
       'Original art prints and licensed visual merchandise',
     ],
-    image: '/hero/prog_fashion_textiles_1795640095971.jpg',
-    imageAlt: 'Illustrative textile and surface pattern design studio combining hand-drawn motifs with production',
+    image: '/src/assets/images/craft_digital_illustration_studio_1796370154571.jpg',
+    imageAlt: 'Illustrative studio desk where a young illustrator sketches geometric Malawian motifs on a drawing tablet',
   },
   {
     id: 'music-and-performing-arts',

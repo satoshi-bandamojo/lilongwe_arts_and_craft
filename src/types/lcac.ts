@@ -6,7 +6,9 @@ export type PageKey =
   | 'gallery'
   | 'news'
   | 'partnerships'
-  | 'contact';
+  | 'contact'
+  | 'terms'
+  | 'privacy';
 
 export interface RouteMatch {
   page: PageKey;

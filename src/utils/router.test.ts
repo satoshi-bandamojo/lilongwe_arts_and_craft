@@ -21,6 +21,10 @@ test('parseRoute resolves primary pages and programme detail routes', () => {
   assert.deepEqual(parseRoute('/news'), { page: 'news' });
   assert.deepEqual(parseRoute('/partnerships'), { page: 'partnerships' });
   assert.deepEqual(parseRoute('/contact'), { page: 'contact' });
+  assert.deepEqual(parseRoute('/terms'), { page: 'terms' });
+  assert.deepEqual(parseRoute('/terms-of-use'), { page: 'terms' });
+  assert.deepEqual(parseRoute('/privacy'), { page: 'privacy' });
+  assert.deepEqual(parseRoute('/privacy-policy'), { page: 'privacy' });
 });
 
 test('buildProgrammePath and isNavActive handle detail pages correctly', () => {

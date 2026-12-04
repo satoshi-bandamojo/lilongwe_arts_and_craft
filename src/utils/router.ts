@@ -38,6 +38,12 @@ export function parseRoute(pathname: string): RouteMatch {
   if (path === '/contact') {
     return { page: 'contact' };
   }
+  if (path === '/terms' || path === '/terms-of-use') {
+    return { page: 'terms' };
+  }
+  if (path === '/privacy' || path === '/privacy-policy') {
+    return { page: 'privacy' };
+  }
 
   return { page: 'home' };
 }
