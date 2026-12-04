@@ -48,7 +48,6 @@ export type GalleryCategory =
   | 'Basketry'
   | 'Beadwork'
   | 'Recycling Art'
-  | 'Videography'
   | 'Digital Arts'
   | 'Music and Performing Arts';
 

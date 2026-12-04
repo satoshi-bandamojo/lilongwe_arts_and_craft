@@ -10,7 +10,6 @@ export const GALLERY_CATEGORIES: GalleryCategory[] = [
   'Basketry',
   'Beadwork',
   'Recycling Art',
-  'Videography',
   'Digital Arts',
   'Music and Performing Arts',
 ];
@@ -136,16 +135,5 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     image: '/hero/prog_recycling_art_1795640096992.jpg',
     imageAlt: 'Illustrative display of furniture and lighting made from reclaimed wood and recycled materials',
     aspect: 'tall',
-  },
-  {
-    id: 'gal-14',
-    title: 'Documentary Courtyard Storytelling',
-    category: 'Videography',
-    medium: 'Performance documentation & cultural film (Illustrative visual)',
-    caption:
-      'Illustrative cultural scene suited to documentary film and community visual storytelling.',
-    image: '/src/assets/images/craft_music_drums_courtyard_1796198523548.jpg',
-    imageAlt: 'Illustrative courtyard performance scene for documentary video storytelling',
-    aspect: 'wide',
   },
 ];
