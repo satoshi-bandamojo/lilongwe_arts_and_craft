@@ -63,7 +63,7 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-16">
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 items-center">
           {/* Overlapping Editorial Headline & Quiet Sign */}
-          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 relative z-20 lg:pr-8">
+          <div className="order-2 lg:order-2 lg:col-span-6 lg:col-start-1 lg:row-start-1 relative z-20 lg:pr-8 -mt-20 sm:-mt-28 lg:mt-0">
             <div className="bg-[#F4EFE4]/92 backdrop-blur-sm border border-[#1F1B18]/10 p-5 sm:p-7 lg:p-8 shadow-[0_18px_45px_rgba(31,27,24,0.08)]">
               <p className="font-hand text-xl sm:text-2xl text-[#A8432A] mb-1.5">
                 Mtandire Township · Lilongwe
@@ -127,13 +127,13 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
           </div>
 
           {/* Craft Collage occupying the major visual field */}
-          <div className="lg:col-span-8 lg:col-start-5 lg:row-start-1 relative">
-            <div className="grid grid-cols-12 gap-3 sm:gap-5 items-start">
+          <div className="order-1 lg:order-1 lg:col-span-8 lg:col-start-5 lg:row-start-1 relative z-10">
+            <div className="hero-print-grid grid grid-cols-12 gap-3 sm:gap-5 items-start">
               {/* Primary large craft print: fashion and textiles */}
               <div
                 ref={printOneRef}
                 style={{ transform: 'rotate(-1.6deg)' }}
-                className="col-span-7 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_14px_34px_rgba(26,46,76,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
+                className="hero-print-float col-span-7 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_14px_34px_rgba(26,46,76,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
               >
                 <span
                   aria-hidden="true"
@@ -157,7 +157,7 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
               <div
                 ref={printTwoRef}
                 style={{ transform: 'rotate(2.4deg)' }}
-                className="col-span-5 mt-3 sm:mt-6 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(31,27,24,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
+                className="hero-print-float col-span-5 mt-3 sm:mt-6 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(31,27,24,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
               >
                 <span
                   aria-hidden="true"
@@ -181,7 +181,7 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
               <div
                 ref={printThreeRef}
                 style={{ transform: 'rotate(-2.2deg)' }}
-                className="col-span-6 col-start-2 mt-2 sm:-mt-5 relative z-10 bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_16px_36px_rgba(31,27,24,0.16)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
+                className="hero-print-float col-span-6 col-start-2 mt-2 sm:-mt-5 relative z-10 bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_16px_36px_rgba(31,27,24,0.16)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
               >
                 <span
                   aria-hidden="true"
@@ -205,7 +205,7 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
               <div
                 ref={printFourRef}
                 style={{ transform: 'rotate(1.5deg)' }}
-                className="col-span-5 mt-1 sm:-mt-3 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(31,27,24,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
+                className="hero-print-float col-span-5 mt-1 sm:-mt-3 relative bg-[#FAF7F0] p-2 sm:p-2.5 shadow-[0_12px_28px_rgba(31,27,24,0.14)] border border-[#1F1B18]/12 transition-transform duration-200 will-change-transform"
               >
                 <span
                   aria-hidden="true"

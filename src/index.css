@@ -102,10 +102,36 @@
   animation: pattern-drift-right 42s linear infinite;
 }
 
+@keyframes hero-print-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+.hero-print-float {
+  animation: hero-print-float 7.5s ease-in-out infinite;
+}
+
+.hero-print-grid > .hero-print-float:nth-child(2) {
+  animation-delay: -1.875s;
+}
+
+.hero-print-grid > .hero-print-float:nth-child(3) {
+  animation-delay: -3.75s;
+}
+
+.hero-print-grid > .hero-print-float:nth-child(4) {
+  animation-delay: -5.625s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-arrow-drift,
   .animate-pattern-left,
-  .animate-pattern-right {
+  .animate-pattern-right,
+  .hero-print-float {
     animation: none;
   }
 }
