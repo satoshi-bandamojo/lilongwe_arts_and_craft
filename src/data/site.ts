@@ -1,7 +1,6 @@
 import type { NavItem } from '../types/lcac';
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', path: '/', pageKey: 'home' },
   { label: 'About Us', path: '/about', pageKey: 'about' },
   { label: 'Programmes', path: '/programmes', pageKey: 'programmes' },
   { label: 'Gallery', path: '/gallery', pageKey: 'gallery' },
@@ -265,9 +264,7 @@ export const CONTACT_PLACEHOLDERS = {
   emailPlaceholder: 'Institutional email to be confirmed upon establishment',
   phonePlaceholder: 'Telephone contact to be confirmed upon establishment',
   socialPlaceholders: [
-    { platform: 'Instagram', handle: 'Official channel to be announced' },
     { platform: 'Facebook', handle: 'Official channel to be announced' },
     { platform: 'LinkedIn', handle: 'Official channel to be announced' },
-    { platform: 'YouTube', handle: 'Official channel to be announced' },
   ],
 };

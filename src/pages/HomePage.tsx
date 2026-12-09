@@ -1,8 +1,7 @@
 import { ArrowRight, BriefcaseBusiness, Palette } from 'lucide-react';
-import aboutImage from '../assets/images/about_basket_weaving_1795640094024.jpg';
-import { GALLERY_ITEMS } from '../data/gallery';
-import { PROGRAMMES } from '../data/programmes';
 import { BEYOND_SKILLS_PILLARS } from '../data/site';
+import { useGalleryItems } from '../hooks/useGalleryItems';
+import { useProgrammes } from '../hooks/useProgrammes';
 import { buildProgrammePath } from '../utils/router';
 import { Button } from '../components/Button';
 import { CraftPatternStrip } from '../components/CraftPatternStrip';
@@ -15,26 +14,25 @@ interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
-const FEATURED_HOME_PROGRAMME_IDS = [
-  'fine-arts',
-  'wood-craft',
-  'photography',
-  'digital-arts',
-];
-const FEATURED_HOME_PROGRAMMES = FEATURED_HOME_PROGRAMME_IDS.map((id) =>
-  PROGRAMMES.find((p) => p.id === id)
-).filter((item): item is NonNullable<typeof item> => Boolean(item));
-
-const FEATURED_WALL_IDS = ['gal-05', 'gal-08', 'gal-12', 'gal-06'];
-const FEATURED_WALL_ITEMS = FEATURED_WALL_IDS.map((id) =>
-  GALLERY_ITEMS.find((item) => item.id === id)
-).filter((item): item is NonNullable<typeof item> => Boolean(item));
-
 export function HomePage({ onNavigate }: HomePageProps) {
+  const { programmes, isLoading: programmesLoading, error: programmesError } = useProgrammes();
+  const {
+    items: galleryItems,
+    isLoading: galleryLoading,
+    error: galleryError,
+  } = useGalleryItems();
+  const featuredProgrammes = programmes.slice(0, 4);
+  const featuredGalleryItems = galleryItems.slice(0, 4);
+  const firstProgramme = programmes[0];
+  const secondProgramme = programmes[1];
+  const musicProgramme = programmes.find(
+    (programme) => programme.slug === 'music-and-performing-arts'
+  );
+
   return (
     <div>
       {/* Hero Craft Collage — scroll-reactive studio centrepiece */}
-      <HeroCraftCollage onNavigate={onNavigate} />
+      <HeroCraftCollage onNavigate={onNavigate} musicProgramme={musicProgramme} />
 
       {/* 1. Who We Are — immediately after hero, paired heritage & youth craft diptych */}
       <section className="py-22 sm:py-28 lg:py-32 bg-[#FAF7F0] border-b border-[#1F1B18]/12">
@@ -70,15 +68,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     className="hidden sm:block absolute -top-2.5 left-8 w-14 h-4 bg-[#E9DFCB]/90 border border-[#1F1B18]/15 -rotate-2 z-10"
                   />
                   <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
-                    <EditorialImage
-                      src={aboutImage}
-                      alt="Illustrative close-up of artisan hands weaving a natural-fibre reed and sisal basket"
-                      containerClassName="w-full h-full"
-                    />
+                    {firstProgramme ? (
+                      <EditorialImage
+                        src={firstProgramme.image}
+                        alt={firstProgramme.imageAlt}
+                        containerClassName="w-full h-full"
+                      />
+                    ) : (
+                      <div role="img" aria-label="Programme image unavailable" className="w-full h-full flex items-center justify-center p-5 text-center text-sm text-[#1F1B18]/70">
+                        {programmesError ?? (programmesLoading ? 'Loading programme image...' : 'Programme image unavailable.')}
+                      </div>
+                    )}
                   </div>
                   <figcaption className="mt-2.5 px-1 flex items-baseline justify-between gap-2">
                     <span className="font-hand text-lg text-[#1A2E4C]">
-                      reed &amp; sisal heritage
+                      {firstProgramme?.title ?? 'Craft heritage'}
                     </span>
                     <span className="text-[11px] text-[#1F1B18]/55">
                       Illustrative craft image
@@ -92,15 +96,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     className="hidden sm:block absolute -top-2 right-6 w-3.5 h-3.5 rounded-full bg-[#A8432A] ring-2 ring-[#FAF7F0] shadow-sm z-10"
                   />
                   <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
-                    <EditorialImage
-                      src="/hero/prog_pottery_ceramics_1795640095183.jpg"
-                      alt="Illustrative photograph of terracotta clay bowls and glazed ceramic mugs on a timber shelf"
-                      containerClassName="w-full h-full"
-                    />
+                    {secondProgramme ? (
+                      <EditorialImage
+                        src={secondProgramme.image}
+                        alt={secondProgramme.imageAlt}
+                        containerClassName="w-full h-full"
+                      />
+                    ) : (
+                      <div role="img" aria-label="Programme image unavailable" className="w-full h-full flex items-center justify-center p-5 text-center text-sm text-[#1F1B18]/70">
+                        {programmesError ?? (programmesLoading ? 'Loading programme image...' : 'Programme image unavailable.')}
+                      </div>
+                    )}
                   </div>
                   <figcaption className="mt-2.5 px-1 flex items-baseline justify-between gap-2">
                     <span className="font-hand text-lg text-[#A8432A]">
-                      pottery &amp; ceramics
+                      {secondProgramme?.title ?? 'Creative disciplines'}
                     </span>
                     <span className="text-[11px] text-[#1F1B18]/55">
                       Illustrative studio image
@@ -126,7 +136,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <SectionHeading
               kicker="Proposed Training Framework"
               title="Explore featured disciplines"
-              description="A glimpse into LCAC’s fourteen proposed programmes across traditional craft, fashion, digital media, and performing arts."
+              description="A glimpse into LCAC’s proposed programmes across traditional craft, fashion, digital media, and performing arts."
             />
             <div className="shrink-0">
               <Button
@@ -135,7 +145,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 variant="outline"
                 size="md"
               >
-                Explore all 14 programmes
+                Explore all programmes
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Button>
             </div>
@@ -145,7 +155,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             data-testid="home-disciplines-grid"
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7"
           >
-            {FEATURED_HOME_PROGRAMMES.map((programme, index) => {
+            {featuredProgrammes.map((programme, index) => {
               const detailPath = buildProgrammePath(programme.slug);
               const tiltClass =
                 index % 2 === 0 ? 'md:-rotate-[0.6deg]' : 'md:rotate-[0.6deg]';
@@ -180,12 +190,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       </p>
                     </div>
                     <span className="font-serif text-xs text-[#A8432A] tabular-nums shrink-0">
-                      {String(PROGRAMMES.findIndex((p) => p.id === programme.id) + 1).padStart(2, '0')}
+                      {String(programmes.findIndex((item) => item.slug === programme.slug) + 1).padStart(2, '0')}
                     </span>
                   </div>
                 </a>
               );
             })}
+            {!programmesLoading && programmesError && (
+              <p role="alert" className="sm:col-span-2 lg:col-span-4 p-6 text-center text-sm text-[#A8432A]">
+                {programmesError}
+              </p>
+            )}
+            {!programmesLoading && !programmesError && programmes.length === 0 && (
+              <p className="sm:col-span-2 lg:col-span-4 p-6 text-center text-sm text-[#1F1B18]/70">
+                Published programme information will appear here.
+              </p>
+            )}
+            {!programmesLoading && !programmesError && programmes.length > 0 && featuredProgrammes.length === 0 && (
+              <p className="sm:col-span-2 lg:col-span-4 p-6 text-center text-sm text-[#1F1B18]/70">
+                No featured programmes are currently available.
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -215,7 +240,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 items-start">
-            {FEATURED_WALL_ITEMS.map((item, idx) => {
+            {featuredGalleryItems.map((item, idx) => {
               const tilt =
                 idx % 2 === 0 ? 'md:-rotate-[0.9deg]' : 'md:rotate-[0.9deg]';
               const step = idx % 2 === 1 ? 'lg:mt-7' : '';
@@ -250,6 +275,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </a>
               );
             })}
+            {galleryLoading && (
+              <p role="status" className="sm:col-span-2 lg:col-span-4 p-6 text-center text-sm text-[#1F1B18]/70">
+                Loading gallery...
+              </p>
+            )}
+            {!galleryLoading && galleryError && (
+              <p role="alert" className="sm:col-span-2 lg:col-span-4 p-6 text-center text-sm text-[#A8432A]">
+                {galleryError}
+              </p>
+            )}
+            {!galleryLoading && !galleryError && galleryItems.length === 0 && (
+              <p className="sm:col-span-2 lg:col-span-4 p-6 text-center text-sm text-[#1F1B18]/70">
+                Gallery works will appear here once they are published.
+              </p>
+            )}
           </div>
         </div>
       </section>

@@ -1,15 +1,22 @@
 interface BrandMarkProps {
   variant?: 'dark' | 'light';
   showSymbol?: boolean;
+  label?: string;
+  labelClassName?: string;
 }
 
-export function BrandMark({ variant = 'dark', showSymbol = true }: BrandMarkProps) {
+export function BrandMark({
+  variant = 'dark',
+  showSymbol = true,
+  label = 'LCAC',
+  labelClassName,
+}: BrandMarkProps) {
   const strokeColor = variant === 'light' ? '#F4EFE4' : '#1A2E4C';
   const accentColor = variant === 'light' ? '#E09F3E' : '#A8432A';
   const textColor = variant === 'light' ? 'text-[#F4EFE4]' : 'text-[#1F1B18]';
 
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+    <span className="inline-flex items-center gap-2.5 shrink-0">
       {showSymbol && (
         <svg
           width="28"
@@ -53,8 +60,8 @@ export function BrandMark({ variant = 'dark', showSymbol = true }: BrandMarkProp
         />
         </svg>
       )}
-      <span className={`font-serif text-xl font-semibold tracking-tight ${textColor}`}>
-        LCAC
+      <span className={`font-serif text-xl font-semibold tracking-tight ${textColor} ${labelClassName ?? ''}`}>
+        {label}
       </span>
     </span>
   );

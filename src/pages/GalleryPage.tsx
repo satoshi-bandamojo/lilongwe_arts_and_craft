@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/gallery';
+import { useGalleryItems } from '../hooks/useGalleryItems';
 import type { GalleryCategory } from '../types/lcac';
 import { filterGalleryItems } from '../utils/filters';
 import { CraftPatternStrip } from '../components/CraftPatternStrip';
@@ -8,12 +8,14 @@ import { HeroSection } from '../components/HeroSection';
 import { LightboxModal } from '../components/LightboxModal';
 
 export function GalleryPage() {
+  const { items, isLoading, error } = useGalleryItems();
   const [selectedCategory, setSelectedCategory] = useState<
     GalleryCategory | 'All'
   >('All');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  const filteredItems = filterGalleryItems(GALLERY_ITEMS, selectedCategory);
+  const categories = [...new Set(items.map((item) => item.category))];
+  const filteredItems = filterGalleryItems(items, selectedCategory);
 
   return (
     <div>
@@ -45,9 +47,9 @@ export function GalleryPage() {
                     : 'bg-[#FAF7F0] text-[#1F1B18] border border-[#1F1B18]/16 hover:border-[#1A2E4C]'
                 }`}
               >
-                All Works ({GALLERY_ITEMS.length})
+                All Works ({items.length})
               </button>
-              {GALLERY_CATEGORIES.map((category) => (
+              {categories.map((category) => (
                 <button
                   key={category}
                   type="button"
@@ -69,17 +71,31 @@ export function GalleryPage() {
 
             <div className="flex items-center justify-between gap-4">
               <p className="text-xs text-[#1F1B18]/70 tabular-nums">
-                Showing {filteredItems.length} of {GALLERY_ITEMS.length} illustrative craft studies
+                Showing {filteredItems.length} of {items.length} works
               </p>
             </div>
           </div>
 
           <CraftPatternStrip variant="bead-row" />
 
-          <GalleryGrid
-            items={filteredItems}
-            onSelect={(idx) => setActiveIndex(idx)}
-          />
+          {isLoading ? (
+            <p role="status" className="p-10 rounded-sm bg-[#FAF7F0] text-center text-sm text-[#1F1B18]/75">
+              Loading gallery...
+            </p>
+          ) : error ? (
+            <p role="alert" className="p-10 rounded-sm bg-[#FAF7F0] border border-[#A8432A]/30 text-center text-sm text-[#A8432A]">
+              {error}
+            </p>
+          ) : items.length === 0 ? (
+            <p className="p-10 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 text-center text-sm text-[#1F1B18]/75">
+              Gallery works will appear here once they are published.
+            </p>
+          ) : (
+            <GalleryGrid
+              items={filteredItems}
+              onSelect={(idx) => setActiveIndex(idx)}
+            />
+          )}
         </div>
       </section>
 

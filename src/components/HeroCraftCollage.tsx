@@ -1,12 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
+import type { Programme } from '../types/lcac';
+import { EditorialImage } from './EditorialImage';
 import { Button } from './Button';
 
 interface HeroCraftCollageProps {
   onNavigate: (path: string) => void;
+  musicProgramme?: Pick<Programme, 'image' | 'imageAlt'>;
 }
 
-export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
+export function HeroCraftCollage({
+  onNavigate,
+  musicProgramme,
+}: HeroCraftCollageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const printOneRef = useRef<HTMLDivElement>(null);
   const printTwoRef = useRef<HTMLDivElement>(null);
@@ -188,13 +194,22 @@ export function HeroCraftCollage({ onNavigate }: HeroCraftCollageProps) {
                   className="absolute -top-2.5 left-6 w-12 h-4 bg-[#E09F3E]/45 border border-[#1F1B18]/15 rotate-3 z-10"
                 />
                 <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
-                  <img
-                    src="/src/assets/images/craft_music_drums_courtyard_1796198523548.jpg"
-                    alt="Illustrative courtyard gathering with Malawian drummers, guitarist, and dancers"
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
+                  {musicProgramme ? (
+                    <EditorialImage
+                      src={musicProgramme.image}
+                      alt={musicProgramme.imageAlt}
+                      loading="eager"
+                      containerClassName="w-full h-full"
+                    />
+                  ) : (
+                    <div
+                      role="img"
+                      aria-label="Music and performance programme image unavailable"
+                      className="w-full h-full flex items-center justify-center p-4 text-center font-serif text-lg text-[#1A2E4C]"
+                    >
+                      Music &amp; Performance
+                    </div>
+                  )}
                 </div>
                 <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#1F1B18] leading-none">
                   music &amp; performance

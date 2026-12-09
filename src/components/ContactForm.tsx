@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
-import { PROGRAMMES } from '../data/programmes';
+import { useProgrammes } from '../hooks/useProgrammes';
 import type {
   ContactFormData,
   ContactValidationErrors,
   EnquiryCategory,
 } from '../types/lcac';
+import { supabase, supabaseConfigurationMessage } from '../lib/supabase';
 import { validateContactForm } from '../utils/validation';
 import { Button } from './Button';
 
@@ -27,6 +28,7 @@ export function ContactForm({
   initialCategory,
   initialProgrammeSlug = '',
 }: ContactFormProps) {
+  const { programmes, isLoading: programmesLoading, error: programmesError } = useProgrammes();
   const [formData, setFormData] = useState<ContactFormData>({
     fullName: '',
     email: '',
@@ -36,35 +38,95 @@ export function ContactForm({
     message: '',
   });
   const [errors, setErrors] = useState<ContactValidationErrors>({});
-  const [submissionStatus, setSubmissionStatus] = useState('');
+  const [submissionStatus, setSubmissionStatus] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (
+      !programmesLoading &&
+      formData.programmeSlug &&
+      (programmesError ||
+        !programmes.some((programme) => programme.slug === formData.programmeSlug))
+    ) {
+      setFormData((previous) => ({ ...previous, programmeSlug: '' }));
+    }
+  }, [formData.programmeSlug, programmes, programmesError, programmesLoading]);
 
   const handleChange = (field: keyof ContactFormData, value: string) => {
     setFormData((previous) => ({ ...previous, [field]: value }));
-    setSubmissionStatus('');
+    setSubmissionStatus(null);
     if (errors[field]) {
       setErrors((previous) => ({ ...previous, [field]: undefined }));
     }
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const result = validateContactForm(formData);
     setErrors(result.errors);
 
     if (!result.isValid) {
-      setSubmissionStatus('');
+      setSubmissionStatus(null);
       return;
     }
 
-    setSubmissionStatus(
-      'Your details are complete, but this website is not connected to an enquiry service. Your message has not been sent.'
-    );
+    if (!supabase) {
+      setSubmissionStatus({
+        type: 'error',
+        message: supabaseConfigurationMessage,
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const { error } = await supabase.from('contact_enquiries').insert({
+        full_name: formData.fullName.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim() || null,
+        category: formData.category,
+        programme_slug: formData.programmeSlug || null,
+        message: formData.message.trim(),
+      });
+
+      if (error) {
+        setSubmissionStatus({
+          type: 'error',
+          message: 'We could not send your enquiry. Please try again later.',
+        });
+        return;
+      }
+
+      setFormData((previous) => ({
+        ...previous,
+        fullName: '',
+        email: '',
+        phone: '',
+        message: '',
+      }));
+      setSubmissionStatus({
+        type: 'success',
+        message: 'Thank you. Your enquiry has been sent.',
+      });
+    } catch {
+      setSubmissionStatus({
+        type: 'error',
+        message: 'We could not send your enquiry. Please try again later.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
+      aria-busy={isSubmitting}
       className="p-6 sm:p-8 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 space-y-5 shadow-[0_6px_22px_rgba(31,27,24,0.05)]"
     >
       <div className="pb-4 border-b border-[#1F1B18]/12">
@@ -72,7 +134,7 @@ export function ContactForm({
           Send an Enquiry
         </h2>
         <p className="mt-1.5 text-sm text-[#1F1B18]/75 leading-relaxed">
-          Use this form to outline a programme question, partnership idea or general enquiry. It does not currently send or store messages.
+          Send a programme question, partnership idea or general enquiry for the LCAC team to review.
         </p>
       </div>
 
@@ -170,11 +232,20 @@ export function ContactForm({
           className="w-full px-3.5 py-2.5 rounded-sm bg-[#F4EFE4] border border-[#1F1B18]/25 text-sm text-[#1F1B18] focus:border-[#254D8F] focus:outline-none min-h-[42px]"
         >
           <option value="">No specific programme</option>
-          {PROGRAMMES.map((programme) => (
+          {programmesLoading && <option value="" disabled>Loading programmes...</option>}
+          {programmes.map((programme) => (
             <option key={programme.slug} value={programme.slug}>{programme.title}</option>
           ))}
+          {!programmesLoading && !programmesError && programmes.length === 0 && (
+            <option value="" disabled>No published programmes available</option>
+          )}
         </select>
         {errors.programmeSlug && <FieldError id="error-programme">{errors.programmeSlug}</FieldError>}
+        {programmesError && (
+          <p role="alert" className="mt-1.5 text-xs text-[#A8432A]">
+            Programme options could not be loaded: {programmesError}
+          </p>
+        )}
       </div>
 
       <div>
@@ -197,14 +268,27 @@ export function ContactForm({
       </div>
 
       {submissionStatus && (
-        <p role="status" aria-live="polite" className="rounded-sm border border-[#1A2E4C]/30 bg-[#1A2E4C]/5 p-4 text-sm leading-relaxed text-[#1A2E4C]">
-          {submissionStatus}
+        <p
+          role={submissionStatus.type === 'error' ? 'alert' : 'status'}
+          className={
+            submissionStatus.type === 'error'
+              ? 'rounded-sm border border-[#A8432A]/30 bg-[#A8432A]/5 p-4 text-sm leading-relaxed text-[#A8432A]'
+              : 'rounded-sm border border-[#1A2E4C]/30 bg-[#1A2E4C]/5 p-4 text-sm leading-relaxed text-[#1A2E4C]'
+          }
+        >
+          {submissionStatus.message}
         </p>
       )}
 
       <div className="pt-2">
-        <Button type="submit" variant="primary" size="lg">
-          Submit Enquiry
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          disabled={isSubmitting}
+          className="disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isSubmitting ? 'Sending...' : 'Submit Enquiry'}
         </Button>
       </div>
     </form>

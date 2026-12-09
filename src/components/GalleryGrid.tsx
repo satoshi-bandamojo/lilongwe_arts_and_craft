@@ -17,10 +17,10 @@ export function GalleryGrid({
     return (
       <div className="p-10 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 text-center">
         <p className="font-serif text-xl text-[#1F1B18]">
-          No illustrative works in this category yet.
+          No works in this category yet.
         </p>
         <p className="mt-2 text-sm text-[#1F1B18]/70">
-          Select another discipline filter to explore LCAC’s planned creative areas.
+          Select another category to view more gallery works.
         </p>
       </div>
     );

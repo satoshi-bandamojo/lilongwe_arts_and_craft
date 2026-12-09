@@ -1,6 +1,5 @@
 import { MapPin, Mail, Phone, Globe } from 'lucide-react';
 import { CONTACT_PLACEHOLDERS, INSTITUTIONAL_IDENTITY } from '../data/site';
-import { PROGRAMMES } from '../data/programmes';
 import type { EnquiryCategory } from '../types/lcac';
 import { ContactForm } from '../components/ContactForm';
 import { HeroSection } from '../components/HeroSection';
@@ -17,12 +16,7 @@ export function ContactPage() {
     'Other',
   ];
   const initialCategory = categories.find((category) => category === requestedCategory);
-  const requestedProgramme = searchParams.get('programme') ?? '';
-  const initialProgrammeSlug = PROGRAMMES.some(
-    (programme) => programme.slug === requestedProgramme
-  )
-    ? requestedProgramme
-    : '';
+  const initialProgrammeSlug = searchParams.get('programme') ?? '';
 
   return (
     <div>

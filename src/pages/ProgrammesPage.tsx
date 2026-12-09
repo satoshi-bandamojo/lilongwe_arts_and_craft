@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Search } from 'lucide-react';
-import { PROGRAMME_CATEGORIES, PROGRAMMES } from '../data/programmes';
+import { PROGRAMME_CATEGORIES } from '../data/programmes';
 import { BEYOND_SKILLS_PILLARS, ENTREPRENEURSHIP_TOPICS, LIFE_SKILLS_TOPICS } from '../data/site';
+import { useProgrammes } from '../hooks/useProgrammes';
 import type { ProgrammeCategoryGroup } from '../types/lcac';
 import { filterProgrammes } from '../utils/filters';
 import { CraftPatternStrip } from '../components/CraftPatternStrip';
@@ -14,12 +15,13 @@ interface ProgrammesPageProps {
 }
 
 export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
+  const { programmes, isLoading, error } = useProgrammes();
   const [selectedCategory, setSelectedCategory] = useState<
     ProgrammeCategoryGroup | 'All'
   >('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filtered = filterProgrammes(PROGRAMMES, selectedCategory, searchQuery);
+  const filtered = filterProgrammes(programmes, selectedCategory, searchQuery);
 
   return (
     <div>
@@ -87,24 +89,36 @@ export function ProgrammesPage({ onNavigate }: ProgrammesPageProps) {
             </div>
           </div>
 
-          {filtered.length === 0 ? (
+          {isLoading ? (
+            <p role="status" className="p-10 rounded-sm bg-[#FAF7F0] text-center text-sm text-[#1F1B18]/75">
+              Loading programmes...
+            </p>
+          ) : error ? (
+            <p role="alert" className="p-10 rounded-sm bg-[#FAF7F0] border border-[#A8432A]/30 text-center text-sm text-[#A8432A]">
+              {error}
+            </p>
+          ) : filtered.length === 0 ? (
             <div className="p-10 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 text-center">
               <h2 className="font-serif text-2xl font-semibold text-[#1F1B18]">
-                No matching disciplines found
+                {programmes.length === 0 ? 'No programmes are currently available' : 'No matching disciplines found'}
               </h2>
               <p className="mt-2 text-sm text-[#1F1B18]/75">
-                Try clearing your search term or selecting “All Disciplines”.
+                {programmes.length === 0
+                  ? 'Please check back later for published programme information.'
+                  : 'Try clearing your search term or selecting “All Disciplines”.'}
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory('All');
-                  setSearchQuery('');
-                }}
-                className="mt-4 px-5 py-2.5 rounded-sm bg-[#A8432A] text-[#F4EFE4] text-sm font-medium cursor-pointer"
-              >
-                Reset Filters
-              </button>
+              {programmes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory('All');
+                    setSearchQuery('');
+                  }}
+                  className="mt-4 px-5 py-2.5 rounded-sm bg-[#A8432A] text-[#F4EFE4] text-sm font-medium cursor-pointer"
+                >
+                  Reset Filters
+                </button>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">

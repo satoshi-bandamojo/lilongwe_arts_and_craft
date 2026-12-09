@@ -9,47 +9,108 @@ interface TermsPageProps {
 const TERMS_SECTIONS = [
   {
     number: '01',
-    title: 'Institutional Planning Status & Informational Purpose',
+    title: 'About These Terms',
     body: [
-      'The Lilongwe Centre for Arts and Craft (LCAC) is a proposed community-based creative skills development centre planned for Mtandire Township, Lilongwe, Malawi.',
-      'All content published on this website—including proposed training disciplines, governance structures, five-year planning projections, and strategic partnership areas—is provided solely for public information, community consultation, and establishment planning. Nothing on this site constitutes a formal offer of enrolment, employment, grant award, or binding institutional contract.',
+      'Welcome to the website of the Lilongwe Centre for Arts and Craft (LCAC).',
+      'These Terms of Use explain the conditions that apply when accessing and using this website. By visiting or using the website, you agree to follow these terms.',
+      'If you do not agree with these terms, please discontinue use of the website.',
     ],
   },
   {
     number: '02',
-    title: 'Illustrative Imagery & Pre-Establishment Materials',
+    title: 'Institutional Status and Website Purpose',
     body: [
-      'Because LCAC has not yet opened physical studios or enrolled cohorts, studio and craft photographs displayed across this site are illustrative representations of Malawian artistic disciplines and workshop settings rather than photographs of completed LCAC facilities or active students.',
-      'Visual assets, programme descriptions, and curriculum outlines remain subject to revision as community consultations, tutor appointments, and facility planning advance.',
+      'The Lilongwe Centre for Arts and Craft (LCAC) is a proposed community-based creative skills development centre planned for Mtandire Township, Lilongwe, Malawi.',
+      'This website has been developed to introduce the proposed institution, explain its objectives and programmes, showcase creative disciplines, and provide information to individuals and organisations interested in its establishment.',
+      'Information published on the website, including proposed programmes, governance arrangements, facilities, partnerships and five-year targets, is provided for general information and planning purposes.',
+      'Nothing on this website should be interpreted as a formal offer of enrolment, employment, funding, partnership or any other binding institutional agreement.',
     ],
   },
   {
     number: '03',
-    title: 'Acceptable Use of Website & Enquiry Channels',
+    title: 'Programme Information and Illustrative Materials',
     body: [
-      'Visitors may browse this website and submit general, programme-interest, sponsorship, volunteering, or partnership enquiries strictly for legitimate communication connected to LCAC’s proposed establishment.',
-      'You agree not to submit false, misleading, harmful, or automated bulk messages through the website forms, nor attempt to disrupt site availability, integrity, or security.',
+      'The creative programmes and activities presented on this website reflect LCAC’s proposed areas of work.',
+      'Programme descriptions, learning activities and institutional plans may change as the establishment process develops.',
+      'Photographs and other visual materials may be used to illustrate creative disciplines, craft traditions and workshop environments. Unless clearly identified otherwise, these images should not be interpreted as photographs of operational LCAC facilities, enrolled students or completed institutional projects.',
+      'Visitors should contact LCAC for clarification about any information they wish to rely on.',
     ],
   },
   {
     number: '04',
-    title: 'Intellectual Property & Attribution',
+    title: 'Acceptable Use',
     body: [
-      'Unless otherwise noted, the LCAC name, institutional statements, programme frameworks, and site copy belong to the Lilongwe Centre for Arts and Craft planning initiative. Non-commercial community sharing and educational reference are welcomed with clear attribution to LCAC.',
+      'Visitors are welcome to browse the website, share its public information and use the available contact channels for legitimate enquiries.',
+      'When using the website, you agree not to: submit false, misleading or harmful information; use contact forms to send spam or unsolicited bulk messages; attempt to gain unauthorised access to the website or its systems; interfere with the website’s operation, security or availability; use the website for unlawful purposes; or copy or distribute website content in a way that infringes the rights of others.',
+      'LCAC reserves the right to restrict access where website use threatens its security or proper operation.',
     ],
   },
   {
     number: '05',
-    title: 'External Links & Prospective Partnerships',
+    title: 'Contact Forms and Enquiries',
     body: [
-      'Any future references to external organisations, supporting agencies, or craft networks are provided for informational context only. Prospective partnership categories do not imply existing endorsements or signed agreements.',
+      'The website may provide contact forms for programme enquiries, general questions, partnership interests, sponsorship and volunteering.',
+      'Submitting an enquiry does not constitute an application for admission, confirmation of enrolment, acceptance into a programme or a commitment by LCAC to provide a service.',
+      'LCAC will make reasonable efforts to respond to enquiries through the contact details provided. However, submitting a form does not guarantee a response within a particular period.',
+      'Visitors are responsible for ensuring that the information they provide is accurate and appropriate.',
+      'Personal information submitted through the website is handled in accordance with the LCAC Privacy Policy.',
     ],
   },
   {
     number: '06',
-    title: 'Updates to These Terms',
+    title: 'Intellectual Property and Use of Content',
     body: [
-      'These Terms of Use will be reviewed and updated once LCAC completes formal registration, governance onboarding, and student admission policies. Continued use of the website constitutes acceptance of the published terms.',
+      'Website content, including written materials, institutional statements, programme descriptions, graphic elements and branding, is intended to represent the LCAC planning initiative.',
+      'Unless otherwise stated, this material should not be reproduced, modified or used commercially without appropriate permission.',
+      'Non-commercial educational reference and community sharing are welcome where the source is properly acknowledged.',
+      'Some photographs, illustrations and other materials may belong to their respective creators or rights holders. Their inclusion on the website does not automatically transfer ownership or grant permission for unrestricted reuse.',
+      'If you wish to reproduce material from the website, please contact LCAC for clarification.',
+    ],
+  },
+  {
+    number: '07',
+    title: 'External Links and Prospective Partnerships',
+    body: [
+      'The website may contain links to external websites or refer to organisations, institutions and networks that may have an interest in supporting LCAC.',
+      'These references are provided for information purposes. They do not necessarily represent formal partnerships, endorsements or signed agreements.',
+      'LCAC does not control external websites and cannot guarantee the accuracy, availability or privacy practices of their content.',
+      'Visitors should review the relevant terms and privacy policies when using external services.',
+    ],
+  },
+  {
+    number: '08',
+    title: 'Website Availability and Accuracy',
+    body: [
+      'LCAC makes reasonable efforts to keep the website information clear and up to date.',
+      'However, information may occasionally be incomplete, outdated or subject to change as institutional plans develop.',
+      'LCAC does not guarantee uninterrupted access to the website. Maintenance, technical issues or circumstances beyond its control may affect availability.',
+      'Visitors should contact LCAC directly where confirmation of particular information is required.',
+    ],
+  },
+  {
+    number: '09',
+    title: 'Limitation of Responsibility',
+    body: [
+      'Website information is provided for general informational purposes.',
+      'LCAC is not responsible for decisions made solely on the basis of preliminary information published on the website, particularly where programme arrangements, facilities or institutional plans have not yet been finalised.',
+      'Nothing in these terms is intended to exclude responsibilities that cannot lawfully be excluded under applicable law.',
+    ],
+  },
+  {
+    number: '10',
+    title: 'Changes to These Terms',
+    body: [
+      'These Terms of Use may be revised as LCAC progresses towards formal establishment and develops its programmes and services.',
+      'Updates will be published on this page with a revised effective date.',
+      'Visitors are encouraged to review the terms periodically.',
+    ],
+  },
+  {
+    number: '11',
+    title: 'Contact',
+    body: [
+      'For questions about these Terms of Use or the information published on this website, please contact LCAC through the Contact page.',
+      'Lilongwe Centre for Arts and Craft (LCAC) — Mtandire Township, Lilongwe, Malawi.',
     ],
   },
 ];
@@ -60,7 +121,7 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
       <HeroSection
         kicker="Institutional Policy"
         title="Terms of Use"
-        description="Guidelines governing access to and use of the Lilongwe Centre for Arts and Craft (LCAC) website during the centre’s planning and establishment phase."
+        description="Terms governing access to and use of the Lilongwe Centre for Arts and Craft (LCAC) website."
         note={INSTITUTIONAL_IDENTITY.statusNotice}
       />
 
@@ -68,7 +129,7 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#1F1B18]/12 text-xs text-[#1F1B18]/70">
             <span>Applicable to: Lilongwe Centre for Arts and Craft (LCAC)</span>
-            <span>Effective during planning stage · 2026</span>
+            <span>Effective date: December 2026</span>
           </div>
 
           <div className="space-y-5">

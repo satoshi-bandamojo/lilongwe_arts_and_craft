@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { PROGRAMMES } from '../data/programmes';
+import { useProgrammes } from '../hooks/useProgrammes';
 import { ENTREPRENEURSHIP_TOPICS, LIFE_SKILLS_TOPICS } from '../data/site';
 import { buildProgrammePath } from '../utils/router';
 import { Button } from '../components/Button';
@@ -14,12 +14,41 @@ export function ProgrammeDetailPage({
   slug,
   onNavigate,
 }: ProgrammeDetailPageProps) {
-  const index = PROGRAMMES.findIndex((p) => p.slug === slug);
-  const programme = index >= 0 ? PROGRAMMES[index] : PROGRAMMES[0];
-  const currentIndex = index >= 0 ? index : 0;
+  const { programmes, isLoading, error } = useProgrammes();
+  const index = programmes.findIndex((p) => p.slug === slug);
+  const programme = index >= 0 ? programmes[index] : undefined;
+
+  if (isLoading || error || !programme) {
+    return (
+      <section className="min-h-[40vh] bg-[#FAF7F0]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          {isLoading ? (
+            <p role="status" className="text-sm text-[#1F1B18]/75">Loading programme...</p>
+          ) : error ? (
+            <p role="alert" className="text-sm text-[#A8432A]">{error}</p>
+          ) : (
+            <>
+              <h1 className="font-serif text-3xl font-semibold text-[#1F1B18]">
+                Programme not found
+              </h1>
+              <p className="mt-2 text-sm text-[#1F1B18]/75">
+                This programme may no longer be published.
+              </p>
+            </>
+          )}
+          <div className="mt-6">
+            <Button href="/programmes" onNavigate={onNavigate} variant="outline" size="md">
+              Back to all programmes
+            </Button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   const prevProgramme =
-    PROGRAMMES[(currentIndex - 1 + PROGRAMMES.length) % PROGRAMMES.length];
-  const nextProgramme = PROGRAMMES[(currentIndex + 1) % PROGRAMMES.length];
+    programmes[(index - 1 + programmes.length) % programmes.length];
+  const nextProgramme = programmes[(index + 1) % programmes.length];
 
   return (
     <div>
@@ -157,7 +186,7 @@ export function ProgrammeDetailPage({
       </section>
 
       {/* Sequential Discipline Navigation */}
-      <section className="py-10 bg-[#FAF7F0]">
+      {programmes.length > 1 && <section className="py-10 bg-[#FAF7F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <a
             href={buildProgrammePath(prevProgramme.slug)}
@@ -191,7 +220,7 @@ export function ProgrammeDetailPage({
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

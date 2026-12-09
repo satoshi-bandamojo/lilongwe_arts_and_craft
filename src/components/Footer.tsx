@@ -1,8 +1,6 @@
 import {
   Facebook,
-  Instagram,
   Linkedin,
-  Youtube,
   type LucideIcon,
 } from 'lucide-react';
 import { CONTACT_PLACEHOLDERS, INSTITUTIONAL_IDENTITY, NAV_ITEMS } from '../data/site';
@@ -14,10 +12,8 @@ interface FooterProps {
 }
 
 const SOCIAL_ICONS: Record<string, LucideIcon> = {
-  Instagram,
   Facebook,
   LinkedIn: Linkedin,
-  YouTube: Youtube,
 };
 
 export function Footer({ onNavigate }: FooterProps) {
