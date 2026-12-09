@@ -27,7 +27,6 @@ export async function fetchProgrammes(): Promise<Programme[]> {
     .from('programmes')
     .select(PROGRAMME_FIELDS)
     .eq('is_published', true)
-    .order('sort_order', { ascending: true })
     .order('title', { ascending: true });
 
   if (error) {
