@@ -47,14 +47,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               />
               <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
                 <EditorialImage
-                  src="/src/assets/images/craft_wood_carving_hands_1796198522864.jpg"
-                  alt="Illustrative close-up of artisan hands carving patterned hardwood with a chisel"
+                  src="/hero/prog_fashion_textiles_1795640095971.jpg"
+                  alt="Illustrative fashion designer fitting a colourful textile garment in a creative studio"
                   containerClassName="w-full h-full"
                 />
               </div>
               <figcaption className="mt-2.5 px-1 flex items-baseline justify-between gap-3">
                 <span className="font-hand text-lg text-[#86331F]">
-                  hand-carved hardwood study
+                  fashion and textile design
                 </span>
                 <span className="text-[11px] text-[#1F1B18]/55">
                   Illustrative craft visual
