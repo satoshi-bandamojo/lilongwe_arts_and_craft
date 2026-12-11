@@ -26,6 +26,7 @@ The site presents the proposed institution, creative disciplines, gallery, partn
 - Session consent acknowledgement with policy-version tracking
 - Static institutional and partnership content
 - Published news and events loaded from Supabase
+- Subtle viewport reveals for page sections with reduced-motion support
 - Responsive, accessible interface elements and a skip-to-content link
 
 ## Requirements

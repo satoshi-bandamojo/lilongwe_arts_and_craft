@@ -12,6 +12,7 @@ import { PrivacyPage } from './pages/PrivacyPage';
 import { ProgrammeDetailPage } from './pages/ProgrammeDetailPage';
 import { ProgrammesPage } from './pages/ProgrammesPage';
 import { TermsPage } from './pages/TermsPage';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import type { RouteMatch } from './types/lcac';
 import { parseRoute } from './utils/router';
 
@@ -20,6 +21,7 @@ export default function App() {
   const [route, setRoute] = useState<RouteMatch>(() =>
     parseRoute(window.location.pathname)
   );
+  useScrollReveal(route.page);
 
   useEffect(() => {
     const handlePopState = () => {

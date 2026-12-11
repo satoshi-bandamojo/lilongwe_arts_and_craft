@@ -12,7 +12,10 @@ export function HeroSection({
   note,
 }: HeroSectionProps) {
   return (
-    <section className="border-b border-[#1F1B18]/12 bg-[#FAF7F0] craft-grain">
+    <section
+      data-no-reveal
+      className="border-b border-[#1F1B18]/12 bg-[#FAF7F0] craft-grain"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 lg:py-20">
         <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#A8432A] mb-4">
           {kicker}
