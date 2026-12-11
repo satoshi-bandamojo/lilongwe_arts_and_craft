@@ -23,16 +23,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
   } = useGalleryItems();
   const featuredProgrammes = programmes.slice(0, 4);
   const featuredGalleryItems = galleryItems.slice(0, 4);
-  const firstProgramme = programmes[0];
-  const secondProgramme = programmes[1];
+  const firstProgramme = programmes.find(
+    (programme) => programme.slug === 'pottery-and-ceramics'
+  );
+  const secondProgramme = programmes.find(
+    (programme) => programme.slug === 'videography'
+  );
   const musicProgramme = programmes.find(
     (programme) => programme.slug === 'music-and-performing-arts'
+  );
+  const fashionProgramme = programmes.find(
+    (programme) => programme.slug === 'fashion-and-textile-design'
   );
 
   return (
     <div>
       {/* Hero Craft Collage — scroll-reactive studio centrepiece */}
-      <HeroCraftCollage onNavigate={onNavigate} musicProgramme={musicProgramme} />
+      <HeroCraftCollage
+        onNavigate={onNavigate}
+        musicProgramme={musicProgramme}
+        fashionProgramme={fashionProgramme}
+      />
 
       {/* 1. Who We Are — immediately after hero, paired heritage & youth craft diptych */}
       <section className="py-22 sm:py-28 lg:py-32 bg-[#FAF7F0] border-b border-[#1F1B18]/12">
@@ -98,8 +109,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
                     {secondProgramme ? (
                       <EditorialImage
-                        src={secondProgramme.image}
-                        alt={secondProgramme.imageAlt}
+                        src="/hero/videography.jpg"
+                        alt="Videography studio setup with cameras and production equipment"
                         containerClassName="w-full h-full"
                       />
                     ) : (

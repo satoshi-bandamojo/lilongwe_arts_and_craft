@@ -7,11 +7,13 @@ import { Button } from './Button';
 interface HeroCraftCollageProps {
   onNavigate: (path: string) => void;
   musicProgramme?: Pick<Programme, 'image' | 'imageAlt'>;
+  fashionProgramme?: Pick<Programme, 'image' | 'imageAlt'>;
 }
 
 export function HeroCraftCollage({
   onNavigate,
   musicProgramme,
+  fashionProgramme,
 }: HeroCraftCollageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const printOneRef = useRef<HTMLDivElement>(null);
@@ -146,13 +148,22 @@ export function HeroCraftCollage({
                   className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-5 bg-[#E9DFCB]/90 border border-[#1F1B18]/15 -rotate-2 z-10"
                 />
                 <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
-                  <img
-                    src="/hero/prog_fashion_textiles_1795640095971.jpg"
-                    alt="Fashion designer working with colorful patterned fabric in a craft studio"
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
+                  {fashionProgramme ? (
+                    <EditorialImage
+                      src={fashionProgramme.image}
+                      alt={fashionProgramme.imageAlt}
+                      loading="eager"
+                      containerClassName="w-full h-full"
+                    />
+                  ) : (
+                    <div
+                      role="img"
+                      aria-label="Fashion and Textile Design programme image unavailable"
+                      className="w-full h-full flex items-center justify-center p-4 text-center font-serif text-lg text-[#1A2E4C]"
+                    >
+                      Fashion &amp; Textiles
+                    </div>
+                  )}
                 </div>
                 <p className="mt-1.5 px-1 font-hand text-base sm:text-lg text-[#1A2E4C] leading-none">
                   fashion &amp; textiles
