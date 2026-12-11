@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
+import { ConsentPrompt, hasCurrentSessionConsent } from './components/ConsentPrompt';
 import { Navbar } from './components/Navbar';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
@@ -15,6 +16,7 @@ import type { RouteMatch } from './types/lcac';
 import { parseRoute } from './utils/router';
 
 export default function App() {
+  const [hasConsent, setHasConsent] = useState(hasCurrentSessionConsent);
   const [route, setRoute] = useState<RouteMatch>(() =>
     parseRoute(window.location.pathname)
   );
@@ -68,22 +70,46 @@ export default function App() {
     }
   };
 
+  const isPolicyReviewPage =
+    route.page === 'privacy' || route.page === 'terms';
+  const showConsentPrompt = !hasConsent && !isPolicyReviewPage;
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4EFE4] text-[#1F1B18] craft-grain">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-sm focus:bg-[#1A2E4C] focus:text-[#F4EFE4] focus:text-sm focus:font-medium"
+    <>
+      <div
+        inert={showConsentPrompt}
+        aria-hidden={showConsentPrompt}
+        className={`min-h-screen flex flex-col bg-[#F4EFE4] text-[#1F1B18] craft-grain ${
+          showConsentPrompt ? 'pointer-events-none select-none blur-[2px]' : ''
+        }`}
       >
-        Skip to main content
-      </a>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-sm focus:bg-[#1A2E4C] focus:text-[#F4EFE4] focus:text-sm focus:font-medium"
+        >
+          Skip to main content
+        </a>
 
-      <Navbar currentPage={route.page} onNavigate={navigate} />
+        <Navbar
+          currentPage={showConsentPrompt ? 'home' : route.page}
+          onNavigate={navigate}
+        />
 
-      <main id="main-content" className="flex-1">
-        {renderPage()}
-      </main>
+        <main id="main-content" className="flex-1">
+          {showConsentPrompt ? <HomePage onNavigate={navigate} /> : renderPage()}
+        </main>
 
-      <Footer onNavigate={navigate} />
-    </div>
+        <Footer onNavigate={navigate} />
+      </div>
+      {showConsentPrompt && (
+        <>
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 z-[60] bg-[#1F1B18]/10"
+          />
+          <ConsentPrompt onAccepted={() => setHasConsent(true)} />
+        </>
+      )}
+    </>
   );
 }

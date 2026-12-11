@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { CalendarOff } from 'lucide-react';
-import {
-  NEWS_ARTICLES,
-  NEWS_CATEGORIES,
-} from '../data/news';
+import { NEWS_CATEGORIES } from '../data/news';
 import type { NewsArticle, NewsCategory } from '../types/lcac';
 import { filterNewsArticles } from '../utils/filters';
+import { useNewsArticles } from '../hooks/useNewsArticles';
 import { ArticleDetailView } from '../components/ArticleDetailView';
 import { Button } from '../components/Button';
 import { HeroSection } from '../components/HeroSection';
@@ -16,12 +14,13 @@ interface NewsPageProps {
 }
 
 export function NewsPage({ onNavigate }: NewsPageProps) {
+  const { articles, isLoading, error } = useNewsArticles();
   const [selectedCategory, setSelectedCategory] = useState<
     NewsCategory | 'All'
   >('All');
   const [activeArticle, setActiveArticle] = useState<NewsArticle | null>(null);
 
-  const filteredArticles = filterNewsArticles(NEWS_ARTICLES, selectedCategory);
+  const filteredArticles = filterNewsArticles(articles, selectedCategory);
 
   return (
     <div>
@@ -75,7 +74,21 @@ export function NewsPage({ onNavigate }: NewsPageProps) {
                 ))}
               </div>
 
-              {filteredArticles.length === 0 ? (
+              {isLoading ? (
+                <p
+                  role="status"
+                  className="p-10 rounded-sm bg-[#FAF7F0] text-center text-sm text-[#1F1B18]/75"
+                >
+                  Loading news and events...
+                </p>
+              ) : error ? (
+                <p
+                  role="alert"
+                  className="p-10 rounded-sm bg-[#FAF7F0] border border-[#A8432A]/30 text-center text-sm text-[#A8432A]"
+                >
+                  {error}
+                </p>
+              ) : filteredArticles.length === 0 ? (
                 <div className="p-10 sm:p-12 rounded-sm bg-[#FAF7F0] border border-[#1F1B18]/14 text-center max-w-3xl mx-auto space-y-4">
                   <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#E9DFCB] text-[#A8432A]">
                     <CalendarOff className="w-6 h-6" aria-hidden="true" />

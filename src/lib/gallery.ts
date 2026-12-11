@@ -1,17 +1,11 @@
-import type { GalleryCategory, GalleryItem } from '../types/lcac';
+import type { GalleryItem } from '../types/lcac';
 import { getSiteImageUrl } from './siteImages';
 import { supabase, supabaseConfigurationMessage } from './supabase';
-
-interface GalleryRecord {
-  id: string;
-  title: string;
-  category: GalleryCategory;
-  medium: string;
-  caption: string;
-  image: string;
-  image_alt: string;
-  aspect: GalleryItem['aspect'];
-}
+import {
+  isGalleryRecord,
+  validateDatabaseRecords,
+  type GalleryRecord,
+} from '../utils/databaseRecords';
 
 export async function fetchGalleryItems(): Promise<GalleryItem[]> {
   if (!supabase) {
@@ -29,7 +23,13 @@ export async function fetchGalleryItems(): Promise<GalleryItem[]> {
     throw new Error(`Could not load gallery items: ${error.message}`);
   }
 
-  return ((data ?? []) as GalleryRecord[]).map((record) => ({
+  const records = validateDatabaseRecords(
+    data ?? [],
+    isGalleryRecord,
+    'gallery_items',
+  );
+
+  return records.map((record: GalleryRecord) => ({
     id: record.id,
     title: record.title,
     category: record.category,

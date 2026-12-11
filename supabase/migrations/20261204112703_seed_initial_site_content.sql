@@ -23,7 +23,7 @@ values
       'Exhibition curation and gallery representation',
       'Commercial illustration and art education facilitation'
     ]::text[],
-    '/src/assets/images/craft_painting_studio_hands_1796198525863.jpg',
+    'craft_painting_studio_hands_1796198525863.jpg',
     'Illustrative scene of a young Malawian artist mixing red earth and ochre pigments on a palette beside a vibrant canvas',
     0
   ),
@@ -39,7 +39,7 @@ values
       'Hospitality and tourism carved homeware production',
       'Collaborative furniture design with upcycled and sustainable timber'
     ]::text[],
-    '/src/assets/images/craft_wood_carving_hands_1796198522864.jpg',
+    'craft_wood_carving_hands_1796198522864.jpg',
     'Illustrative close-up of artisan hands carving intricate geometric relief into hardwood with a hand chisel',
     1
   ),
@@ -55,7 +55,7 @@ values
       'Decorative architectural ceramics and planters',
       'Cooperative kiln sharing and craft market retail'
     ]::text[],
-    '/hero/prog_pottery_ceramics_1795640095183.jpg',
+    'prog_pottery_ceramics_1795640095183.jpg',
     'Illustrative still life of hand-thrown terracotta clay vessels and glazed stoneware ceramics on a wooden shelf',
     2
   ),
@@ -78,7 +78,7 @@ values
       'Custom printed and hand-dyed textile yardage for interiors and apparel',
       'Seasonal lookbooks, craft market showcases, and creative commissions'
     ]::text[],
-    '/src/assets/images/craft_indigo_chitenje_dye_1796198521632.jpg',
+    'craft_indigo_chitenje_dye_1796198521632.jpg',
     'Illustrative courtyard dye scene showing deep indigo and marigold chitenje cloth lifted from a dye vat',
     3
   ),
@@ -94,7 +94,7 @@ values
       'Footwear crafting, repair, and custom sizing services',
       'Export-ready travel and lifestyle goods'
     ]::text[],
-    '/hero/prog_leather_beadwork_1795640095942.jpg',
+    'prog_leather_beadwork_1795640095942.jpg',
     'Illustrative still life of handcrafted vegetable-tanned leather satchels, belts, and sandals on linen',
     4
   ),
@@ -110,7 +110,7 @@ values
       'Commissioned public art and garden installations',
       'Mixed-material furniture frames paired with timber or woven elements'
     ]::text[],
-    '/src/assets/images/prog_metal_art_1795640097184.jpg',
+    'prog_metal_art_1795640097184.jpg',
     'Illustrative scene of an African metal artist shaping sculptural iron and patinated bronze wall art',
     5
   ),
@@ -126,7 +126,7 @@ values
       'Women- and youth-led weaving cooperatives',
       'Hotel, lodge, and export wholesale partnerships'
     ]::text[],
-    '/src/assets/images/about_basket_weaving_1795640094024.jpg',
+    'about_basket_weaving_1795640094024.jpg',
     'Illustrative close-up of artisan hands weaving a geometric natural reed basket in sunlight',
     6
   ),
@@ -142,7 +142,7 @@ values
       'Tourism and cultural festival merchandise',
       'Combined leather-and-beadwork lifestyle products'
     ]::text[],
-    '/src/assets/images/craft_beadwork_closeup_1796198525046.jpg',
+    'craft_beadwork_closeup_1796198525046.jpg',
     'Illustrative overhead close-up of hands threading bright red, cobalt, marigold, and green glass beads over a raffia mat',
     7
   ),
@@ -163,7 +163,7 @@ values
       'Eco-conscious corporate gifts and installation art',
       'Community environmental awareness and upcycling workshops'
     ]::text[],
-    '/hero/prog_recycling_art_1795640096992.jpg',
+    'prog_recycling_art_1795640096992.jpg',
     'Illustrative gallery view of upcycled furniture and lighting woven from reclaimed wood, glass, and recycled plastics',
     8
   ),
@@ -184,7 +184,7 @@ values
       'Packaging and labelling support for local artisan cooperatives',
       'Digital marketing assets for SMEs and cultural organisations'
     ]::text[],
-    '/src/assets/images/craft_digital_media_studio_1796198523908.jpg',
+    'craft_digital_media_studio_1796198523908.jpg',
     'Illustrative studio scene of a young African graphic designer reviewing woven product layouts and fabric swatches',
     9
   ),
@@ -200,7 +200,7 @@ values
       'Community portrait studios and event documentation',
       'Editorial storytelling and visual journalism'
     ]::text[],
-    '/illustrations/photography-studio.svg',
+    'photography-studio.svg',
     'Illustrative product-photography setup with a camera, pottery, and woven crafts',
     10
   ),
@@ -220,7 +220,7 @@ values
       'Commercial video reels for Malawian businesses and tourism',
       'Digital content creation and social media studio retainers'
     ]::text[],
-    '/illustrations/videography-studio.svg',
+    'videography-studio.svg',
     'Illustrative documentary video setup with a camera, viewfinder, and clapboard',
     11
   ),
@@ -241,7 +241,7 @@ values
       'Digital asset creation for regional creative agencies',
       'Original art prints and licensed visual merchandise'
     ]::text[],
-    '/illustrations/digital-arts-studio.svg',
+    'digital-arts-studio.svg',
     'Illustrative digital-art workspace with a drawing tablet, stylus, and geometric artwork',
     12
   ),
@@ -262,7 +262,7 @@ values
       'Community theatre for social dialogue and youth outreach',
       'Independent audio recording, sound design, and live event production'
     ]::text[],
-    '/src/assets/images/craft_music_drums_courtyard_1796198523548.jpg',
+    'craft_music_drums_courtyard_1796198523548.jpg',
     'Illustrative courtyard gathering of Malawian drummers, guitarist, and traditional dancers in golden sunlight',
     13
   );

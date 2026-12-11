@@ -148,6 +148,7 @@ export function ContactForm({
             name="fullName"
             autoComplete="name"
             required
+            maxLength={120}
             value={formData.fullName}
             onChange={(event) => handleChange('fullName', event.target.value)}
             aria-invalid={Boolean(errors.fullName)}
@@ -167,6 +168,7 @@ export function ContactForm({
             type="email"
             autoComplete="email"
             required
+            maxLength={320}
             value={formData.email}
             onChange={(event) => handleChange('email', event.target.value)}
             aria-invalid={Boolean(errors.email)}
@@ -186,6 +188,7 @@ export function ContactForm({
             name="phone"
             type="tel"
             autoComplete="tel"
+            maxLength={40}
             value={formData.phone}
             onChange={(event) => handleChange('phone', event.target.value)}
             aria-invalid={Boolean(errors.phone)}
@@ -257,6 +260,7 @@ export function ContactForm({
           name="message"
           rows={5}
           required
+          maxLength={5000}
           value={formData.message}
           onChange={(event) => handleChange('message', event.target.value)}
           aria-invalid={Boolean(errors.message)}

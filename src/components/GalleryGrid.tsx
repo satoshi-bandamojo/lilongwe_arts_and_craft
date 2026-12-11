@@ -5,13 +5,11 @@ import { EditorialImage } from './EditorialImage';
 interface GalleryGridProps {
   items: GalleryItem[];
   onSelect: (index: number) => void;
-  variedLayout?: boolean;
 }
 
 export function GalleryGrid({
   items,
   onSelect,
-  variedLayout = true,
 }: GalleryGridProps) {
   if (items.length === 0) {
     return (
@@ -27,16 +25,14 @@ export function GalleryGrid({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
       {items.map((item, idx) => {
-        const spanClass =
-          variedLayout && item.aspect === 'wide'
-            ? 'sm:col-span-2 lg:col-span-2'
-            : '';
-        const heightClass =
-          variedLayout && item.aspect === 'wide'
-            ? 'aspect-[16/9]'
-            : 'aspect-[4/3]';
+        const aspectClass =
+          item.aspect === 'wide'
+            ? 'aspect-[3/2]'
+            : item.aspect === 'square'
+              ? 'aspect-square'
+              : 'aspect-[4/5]';
         const tiltClass =
           idx % 3 === 0
             ? 'md:-rotate-[0.7deg]'
@@ -47,19 +43,19 @@ export function GalleryGrid({
         return (
           <article
             key={item.id}
-            className={`group flex flex-col bg-[#FAF7F0] p-2.5 sm:p-3 border border-[#1F1B18]/14 shadow-[0_8px_24px_rgba(31,27,24,0.07)] transition-transform duration-200 ${tiltClass} hover:rotate-0 ${spanClass}`}
+            className={`group flex flex-col bg-[#FAF7F0] p-2.5 sm:p-3 border border-[#1F1B18]/14 shadow-[0_8px_24px_rgba(31,27,24,0.07)] transition-transform duration-200 ${tiltClass} hover:rotate-0`}
           >
             <button
               type="button"
               onClick={() => onSelect(idx)}
               aria-label={`Enlarge ${item.title} (${item.category})`}
-              className={`relative w-full ${heightClass} overflow-hidden bg-[#E9DFCB] text-left cursor-pointer`}
+              className={`relative w-full ${aspectClass} overflow-hidden bg-[#E9DFCB] text-left cursor-pointer`}
             >
               <EditorialImage
                 src={item.image}
                 alt={item.imageAlt}
                 containerClassName="w-full h-full"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-[#1A2E4C]/88 text-[#F4EFE4] text-xs font-medium opacity-90 group-hover:opacity-100 transition-opacity">
                 <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />

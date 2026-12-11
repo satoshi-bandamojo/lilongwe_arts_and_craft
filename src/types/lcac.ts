@@ -83,6 +83,11 @@ export interface NewsArticle {
   publishedAt: string;
   image?: string;
   imageAlt?: string;
+  itemType?: 'news' | 'event';
+  eventStartsAt?: string;
+  eventEndsAt?: string;
+  eventLocation?: string;
+  registrationUrl?: string;
 }
 
 export type EnquiryCategory =

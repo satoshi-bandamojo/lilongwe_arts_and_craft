@@ -12,8 +12,8 @@ const TERMS_SECTIONS = [
     title: 'About These Terms',
     body: [
       'Welcome to the website of the Lilongwe Centre for Arts and Craft (LCAC).',
-      'These Terms of Use explain the conditions that apply when accessing and using this website. By visiting or using the website, you agree to follow these terms.',
-      'If you do not agree with these terms, please discontinue use of the website.',
+      'These Terms of Use explain the conditions that apply when accessing and using this website. Before continuing to the website, visitors are asked to confirm that they agree to these terms and acknowledge the Privacy Policy.',
+      'If you do not agree with these terms, please leave the website.',
     ],
   },
   {

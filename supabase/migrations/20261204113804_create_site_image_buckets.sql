@@ -35,8 +35,8 @@ values
     ]::text[]
   ),
   (
-    'news-event-images',
-    'news-event-images',
+    'event-news-images',
+    'event-news-images',
     true,
     10485760,
     array[

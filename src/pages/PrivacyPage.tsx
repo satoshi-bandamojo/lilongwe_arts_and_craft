@@ -20,8 +20,9 @@ const PRIVACY_SECTIONS = [
     number: '02',
     title: 'Information We Collect',
     body: [
-      'Visitors can browse the website without providing personal information.',
+      'Visitors can browse the public information without submitting contact details. Policy acceptance is recorded as described below.',
       'When using the contact form, visitors may be asked to provide: full name, email address, optional telephone number, type of enquiry, optional programme of interest, and message.',
+      'When a visitor accepts the website policies, LCAC records a randomly generated browser-session identifier, the versions of the Terms of Use and Privacy Policy, and the time of acceptance. This record does not include an IP address or account identity.',
       'If a newsletter subscription service is available, we may also collect an email address from individuals who choose to subscribe.',
       'We only request information that is relevant to the enquiry or service being provided.',
     ],
@@ -65,7 +66,7 @@ const PRIVACY_SECTIONS = [
     number: '07',
     title: 'Cookies and Website Usage',
     body: [
-      'The website may use essential browser functions to support navigation and display.',
+      'The website uses browser session storage to remember policy acceptance during the current browser session. This is not a cookie and is not used for cross-site tracking.',
       'LCAC does not intend to use invasive advertising trackers or behavioural profiling to monitor visitors across other websites.',
       'If additional analytics or third-party tracking services are introduced, this policy will be updated to explain their use.',
     ],
@@ -75,6 +76,7 @@ const PRIVACY_SECTIONS = [
     title: 'How Long We Keep Information',
     body: [
       'Personal information will only be kept for as long as it is needed for the purpose for which it was collected, or as required by applicable legal or administrative obligations.',
+      'Policy consent records are retained as needed to document acceptance and meet applicable legal or administrative obligations.',
       'Enquiries that are no longer needed should be securely deleted or otherwise disposed of.',
       'Newsletter subscribers may request to stop receiving communications at any time.',
     ],

@@ -1,19 +1,11 @@
-import type { Programme, ProgrammeCategoryGroup } from '../types/lcac';
+import type { Programme } from '../types/lcac';
 import { supabase, supabaseConfigurationMessage } from './supabase';
 import { getSiteImageUrl } from './siteImages';
-
-interface ProgrammeRecord {
-  id: string;
-  slug: string;
-  title: string;
-  category_group: ProgrammeCategoryGroup;
-  short_description: string;
-  overview: string;
-  skills_taught: string[];
-  enterprise_pathways: string[];
-  image: string;
-  image_alt: string;
-}
+import {
+  isProgrammeRecord,
+  validateDatabaseRecords,
+  type ProgrammeRecord,
+} from '../utils/databaseRecords';
 
 const PROGRAMME_FIELDS =
   'id,slug,title,category_group,short_description,overview,skills_taught,enterprise_pathways,image,image_alt';
@@ -33,7 +25,13 @@ export async function fetchProgrammes(): Promise<Programme[]> {
     throw new Error(`Could not load programmes: ${error.message}`);
   }
 
-  return ((data ?? []) as ProgrammeRecord[]).map((record) => ({
+  const records = validateDatabaseRecords(
+    data ?? [],
+    isProgrammeRecord,
+    'programmes',
+  );
+
+  return records.map((record: ProgrammeRecord) => ({
     id: record.id,
     slug: record.slug,
     title: record.title,
