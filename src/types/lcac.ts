@@ -8,7 +8,8 @@ export type PageKey =
   | 'partnerships'
   | 'contact'
   | 'terms'
-  | 'privacy';
+  | 'privacy'
+  | 'admin';
 
 export interface RouteMatch {
   page: PageKey;

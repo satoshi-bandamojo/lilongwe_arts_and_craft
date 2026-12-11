@@ -26,6 +26,7 @@ The site presents the proposed institution, creative disciplines, gallery, partn
 - Session consent acknowledgement with policy-version tracking
 - Static institutional and partnership content
 - Published news and events loaded from Supabase
+- Protected Supabase-authenticated administration portal for gallery, news, events and enquiries
 - Subtle viewport reveals for page sections with reduced-motion support
 - Responsive, accessible interface elements and a skip-to-content link
 
@@ -117,6 +118,8 @@ supabase db push
 
 Public read access is granted only for published programmes, published gallery items, and published news events. Public insert access is intentionally limited to contact enquiries and visitor-consent records.
 
+The administration migration creates `admin_users` and database-level administrator policies. It does not create administrator accounts. Create a user in Supabase Auth, then manually add the matching `auth.users.id` to `public.admin_users` with `role = 'admin'`.
+
 ### Database tables
 
 - `programmes`: proposed creative disciplines
@@ -124,6 +127,7 @@ Public read access is granted only for published programmes, published gallery i
 - `news_events`: news and event records
 - `contact_enquiries`: contact-form submissions
 - `site_visit_consents`: anonymous session consent acknowledgements
+- `admin_users`: manually authorised Supabase Auth administrators
 
 ### Storage buckets
 

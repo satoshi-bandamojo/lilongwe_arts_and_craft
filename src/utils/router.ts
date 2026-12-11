@@ -44,6 +44,9 @@ export function parseRoute(pathname: string): RouteMatch {
   if (path === '/privacy' || path === '/privacy-policy') {
     return { page: 'privacy' };
   }
+  if (path === '/admin' || path === '/admin/login' || path.startsWith('/admin/')) {
+    return { page: 'admin' };
+  }
 
   return { page: 'home' };
 }

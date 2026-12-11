@@ -26,7 +26,11 @@ test('parseRoute resolves primary pages and programme detail routes', () => {
   assert.deepEqual(parseRoute('/privacy'), { page: 'privacy' });
   assert.deepEqual(parseRoute('/privacy-policy'), { page: 'privacy' });
 });
-
+test('parseRoute resolves protected administration routes', () => {
+  assert.deepEqual(parseRoute('/admin'), { page: 'admin' });
+  assert.deepEqual(parseRoute('/admin/login'), { page: 'admin' });
+  assert.deepEqual(parseRoute('/admin/gallery'), { page: 'admin' });
+});
 test('buildProgrammePath and isNavActive handle detail pages correctly', () => {
   assert.equal(buildProgrammePath('fine-arts'), '/programmes/fine-arts');
   assert.equal(isNavActive('programme-detail', 'programmes'), true);

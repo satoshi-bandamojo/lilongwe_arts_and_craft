@@ -60,13 +60,13 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             }
           }}
           aria-label="Lilongwe Centre for Arts and Craft — Home"
-          className="shrink-0 py-1 max-w-[200px] sm:max-w-[220px] lg:max-w-none"
+          className="flex-1 min-w-0 py-1 max-w-[240px] sm:max-w-[280px] lg:max-w-none"
         >
           <BrandMark
             variant="dark"
             showSymbol={false}
             label="Lilongwe Centre for Arts and Craft"
-            labelClassName="text-[12px] leading-[1.15] sm:text-[14px] sm:leading-tight lg:text-base xl:text-lg"
+            labelClassName="text-[16px] leading-[1.08] sm:text-[17px] sm:leading-tight lg:text-base xl:text-lg"
           />
         </a>
 

@@ -100,6 +100,13 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               Privacy Policy
             </a>
+            <a
+              href="/admin/login"
+              onClick={(event) => handleLink(event, '/admin/login')}
+              className="transition-colors hover:text-[#E09F3E] focus-visible:outline-none focus-visible:text-[#E09F3E]"
+            >
+              Administration
+            </a>
           </div>
         </div>
       </div>
