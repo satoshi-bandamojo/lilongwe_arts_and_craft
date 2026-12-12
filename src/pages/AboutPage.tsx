@@ -3,6 +3,7 @@ import { Button } from '../components/Button';
 import { EditorialImage } from '../components/EditorialImage';
 import { HeroSection } from '../components/HeroSection';
 import { SectionHeading } from '../components/SectionHeading';
+import aboutBasketWeaving from '../assets/images/about_basket_weaving_1795640094024.jpg';
 
 interface AboutPageProps {
   onNavigate: (path: string) => void;
@@ -47,14 +48,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               />
               <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCB]">
                 <EditorialImage
-                  src="/hero/prog_fashion_textiles_1795640095971.jpg"
-                  alt="Illustrative fashion designer fitting a colourful textile garment in a creative studio"
+                  src={aboutBasketWeaving}
+                  alt="Hands weaving a natural reed basket in a craft workshop"
                   containerClassName="w-full h-full"
                 />
               </div>
               <figcaption className="mt-2.5 px-1 flex items-baseline justify-between gap-3">
                 <span className="font-hand text-lg text-[#86331F]">
-                  fashion and textile design
+                  basket weaving
                 </span>
                 <span className="text-[11px] text-[#1F1B18]/55">
                   Illustrative craft visual

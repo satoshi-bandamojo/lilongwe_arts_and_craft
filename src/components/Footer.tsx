@@ -4,7 +4,6 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { CONTACT_PLACEHOLDERS, INSTITUTIONAL_IDENTITY, NAV_ITEMS } from '../data/site';
-import { BrandMark } from './BrandMark';
 import { CraftPatternStrip } from './CraftPatternStrip';
 
 interface FooterProps {
@@ -30,8 +29,13 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-3.5">
-            <a href="/" onClick={(event) => handleLink(event, '/')} aria-label="LCAC home">
-              <BrandMark variant="light" />
+            <a
+              href="/"
+              onClick={(event) => handleLink(event, '/')}
+              aria-label="LCAC home"
+              className="font-serif text-xl font-semibold text-[#F4EFE4]"
+            >
+              LCAC
             </a>
             <p className="font-serif text-lg text-[#F4EFE4]">
               {INSTITUTIONAL_IDENTITY.name}
