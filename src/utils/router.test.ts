@@ -29,6 +29,7 @@ test('parseRoute resolves primary pages and programme detail routes', () => {
 test('parseRoute resolves protected administration routes', () => {
   assert.deepEqual(parseRoute('/admin'), { page: 'admin' });
   assert.deepEqual(parseRoute('/admin/login'), { page: 'admin' });
+  assert.deepEqual(parseRoute('/admin/programmes'), { page: 'admin' });
   assert.deepEqual(parseRoute('/admin/gallery'), { page: 'admin' });
 });
 test('buildProgrammePath and isNavActive handle detail pages correctly', () => {

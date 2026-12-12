@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import {
   Archive,
+  BookOpen,
   CalendarDays,
   Image as ImageIcon,
   Inbox,
@@ -18,12 +19,17 @@ interface AdminPortalProps {
   onNavigate: (path: string) => void;
 }
 
-type AdminSection = 'overview' | 'gallery' | 'news' | 'events' | 'enquiries';
+type AdminSection = 'overview' | 'programmes' | 'gallery' | 'news' | 'events' | 'enquiries';
 
 const GALLERY_CATEGORIES = [
   'Fine Arts', 'Wood Craft', 'Pottery and Ceramics', 'Fashion and Textile Design',
   'Leather Craft', 'Metal Art', 'Basketry', 'Beadwork', 'Recycling Art',
   'Digital Arts', 'Music and Performing Arts',
+];
+
+const PROGRAMME_CATEGORY_GROUPS = [
+  'Traditional Arts & Crafts', 'Fashion & Design',
+  'Digital & Media Arts', 'Music & Performing Arts',
 ];
 
 const NEWS_CATEGORIES = [
@@ -33,7 +39,7 @@ const NEWS_CATEGORIES = [
 
 const sectionFromPath = (pathname: string): AdminSection => {
   const section = pathname.replace('/admin/', '').split('/')[0];
-  return ['gallery', 'news', 'events', 'enquiries'].includes(section)
+  return ['programmes', 'gallery', 'news', 'events', 'enquiries'].includes(section)
     ? section as AdminSection
     : 'overview';
 };
@@ -129,6 +135,7 @@ export function AdminPortal({ onNavigate }: AdminPortalProps) {
 
   const navItems: Array<{ id: AdminSection; label: string; icon: typeof LayoutDashboard }> = [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+    { id: 'programmes', label: 'Programmes', icon: BookOpen },
     { id: 'gallery', label: 'Gallery', icon: ImageIcon },
     { id: 'news', label: 'News', icon: Newspaper },
     { id: 'events', label: 'Events', icon: CalendarDays },
@@ -181,6 +188,7 @@ export function AdminPortal({ onNavigate }: AdminPortalProps) {
         </header>
         <div className="p-4 lg:p-8">
           {section === 'overview' && <Overview />}
+          {section === 'programmes' && <ProgrammesManager />}
           {section === 'gallery' && <GalleryManager />}
           {section === 'news' && <NewsEventsManager itemType="news" />}
           {section === 'events' && <NewsEventsManager itemType="event" />}
@@ -255,22 +263,23 @@ function AdminLogin({ onAuthenticated, onNavigate }: { onAuthenticated: (email: 
 }
 
 function Overview() {
-  const [counts, setCounts] = useState<{ gallery: number; news: number; events: number; enquiries: number } | null>(null);
+  const [counts, setCounts] = useState<{ programmes: number; gallery: number; news: number; events: number; enquiries: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const client = supabase;
     if (!client) return;
     const load = async () => {
-      const [gallery, news, events, enquiries] = await Promise.all([
+      const [programmes, gallery, news, events, enquiries] = await Promise.all([
+        client.from('programmes').select('id', { count: 'exact', head: true }).eq('is_published', true),
         client.from('gallery_items').select('id', { count: 'exact', head: true }).eq('is_published', true),
         client.from('news_events').select('id', { count: 'exact', head: true }).eq('item_type', 'news').eq('status', 'published'),
         client.from('news_events').select('id', { count: 'exact', head: true }).eq('item_type', 'event').eq('status', 'published').gte('event_starts_at', new Date().toISOString()),
         client.from('contact_enquiries').select('id', { count: 'exact', head: true }).eq('status', 'new'),
       ]);
-      const failed = [gallery, news, events, enquiries].find((result) => result.error);
+      const failed = [programmes, gallery, news, events, enquiries].find((result) => result.error);
       if (failed?.error) setError(failed.error.message);
-      else setCounts({ gallery: gallery.count ?? 0, news: news.count ?? 0, events: events.count ?? 0, enquiries: enquiries.count ?? 0 });
+      else setCounts({ programmes: programmes.count ?? 0, gallery: gallery.count ?? 0, news: news.count ?? 0, events: events.count ?? 0, enquiries: enquiries.count ?? 0 });
     };
     void load();
   }, []);
@@ -281,7 +290,7 @@ function Overview() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {[
-        ['Published gallery items', counts.gallery], ['Published news articles', counts.news],
+        ['Published programmes', counts.programmes], ['Published gallery items', counts.gallery], ['Published news articles', counts.news],
         ['Upcoming events', counts.events], ['New enquiries', counts.enquiries],
       ].map(([label, count]) => (
         <section key={String(label)} className="rounded-sm border border-[#1F1B18]/10 bg-[#FAF7F0] p-5">
@@ -289,6 +298,185 @@ function Overview() {
           <p className="mt-3 font-serif text-4xl font-semibold text-[#1A2E4C]">{count}</p>
         </section>
       ))}
+    </div>
+  );
+}
+
+function ProgrammesManager() {
+  const [rows, setRows] = useState<any[]>([]);
+  const [editing, setEditing] = useState<any | null>(null);
+  const [search, setSearch] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = async () => {
+    if (!supabase) return;
+    setLoading(true);
+    const { data, error } = await supabase
+      .from('programmes')
+      .select('*')
+      .order('sort_order', { ascending: true })
+      .order('title', { ascending: true });
+    if (error) setError(error.message);
+    else setRows(data ?? []);
+    setLoading(false);
+  };
+
+  useEffect(() => { void load(); }, []);
+
+  const filteredRows = rows.filter((row) =>
+    `${row.title} ${row.category_group} ${row.slug}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
+
+  return (
+    <div>
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <label className="text-xs font-bold">
+          Search
+          <input
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Title, slug or category"
+            className="mt-2 h-10 w-full rounded-sm border border-[#1F1B18]/20 bg-[#FAF7F0] px-3 text-sm sm:w-72"
+          />
+        </label>
+        <p className="text-xs text-[#1F1B18]/55">{rows.length} established programmes</p>
+      </div>
+      {error && <p role="alert" className="mb-4 text-sm text-[#A8432A]">{error}</p>}
+      {loading ? (
+        <p role="status" className="text-sm text-[#1F1B18]/65">Loading programmes...</p>
+      ) : (
+        <div className="overflow-x-auto rounded-sm border border-[#1F1B18]/10 bg-[#FAF7F0]">
+          <table className="w-full min-w-[760px] text-left text-sm">
+            <thead className="border-b border-[#1F1B18]/10 text-xs uppercase text-[#1F1B18]/55">
+              <tr><th className="p-4">Programme</th><th className="p-4">Category</th><th className="p-4">Status</th><th className="p-4">Actions</th></tr>
+            </thead>
+            <tbody>
+              {filteredRows.map((row) => (
+                <tr key={row.id} className="border-b border-[#1F1B18]/8 last:border-0">
+                  <td className="p-4"><p className="font-bold">{row.title}</p><p className="mt-1 text-xs text-[#1F1B18]/55">/{row.slug}</p></td>
+                  <td className="p-4">{row.category_group}</td>
+                  <td className="p-4"><span className="rounded-sm bg-[#E9DFCB] px-2 py-1 text-xs font-bold">{row.is_published ? 'Published' : 'Unpublished'}</span></td>
+                  <td className="p-4"><button type="button" onClick={() => setEditing(row)} className="font-bold underline underline-offset-4">Edit</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {editing && (
+        <ProgrammeEditor
+          row={editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => { setEditing(null); void load(); }}
+        />
+      )}
+    </div>
+  );
+}
+
+function ProgrammeEditor({ row, onClose, onSaved }: { row: any; onClose: () => void; onSaved: () => void }) {
+  const [form, setForm] = useState({
+    title: row.title ?? '',
+    category_group: row.category_group ?? PROGRAMME_CATEGORY_GROUPS[0],
+    short_description: row.short_description ?? '',
+    overview: row.overview ?? '',
+    skills_taught: (row.skills_taught ?? []).join('\n'),
+    enterprise_pathways: (row.enterprise_pathways ?? []).join('\n'),
+    image: row.image ?? '',
+    image_alt: row.image_alt ?? '',
+    sort_order: row.sort_order ?? 0,
+    is_published: row.is_published ?? true,
+  });
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState(() => {
+    if (!row.image) return '';
+    if (/^https?:\/\//i.test(row.image) || row.image.startsWith('/') || row.image.startsWith('programme-illustrations/')) return row.image;
+    return supabase ? supabase.storage.from('programme-images').getPublicUrl(row.image).data.publicUrl : '';
+  });
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!supabase) return;
+    setSaving(true);
+    setError(null);
+    let image = form.image;
+
+    try {
+      if (file) {
+        if (!/^image\/(jpeg|png|webp|avif|gif|svg\+xml)$/.test(file.type)) {
+          throw new Error('Choose a JPG, PNG, WebP, AVIF, GIF, or SVG image.');
+        }
+        if (file.size > 10 * 1024 * 1024) throw new Error('Image files must be 10 MB or smaller.');
+        setUploading(true);
+        const path = `${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
+        const { error } = await supabase.storage.from('programme-images').upload(path, file, {
+          upsert: false,
+          contentType: file.type,
+        });
+        if (error) throw error;
+        image = path;
+      }
+
+      const skills = form.skills_taught.split('\n').map((value: string) => value.trim()).filter(Boolean);
+      const pathways = form.enterprise_pathways.split('\n').map((value: string) => value.trim()).filter(Boolean);
+      if (!form.title.trim() || !form.short_description.trim() || !form.overview.trim() || !form.image_alt.trim() || !image) {
+        throw new Error('Title, short description, overview, alt text, and an image are required.');
+      }
+
+      const payload = {
+        title: form.title.trim(),
+        category_group: form.category_group,
+        short_description: form.short_description.trim(),
+        overview: form.overview.trim(),
+        skills_taught: skills,
+        enterprise_pathways: pathways,
+        image,
+        image_alt: form.image_alt.trim(),
+        sort_order: Number(form.sort_order),
+        is_published: form.is_published,
+      };
+      const { error } = await supabase.from('programmes').update(payload).eq('id', row.id);
+      if (error) throw error;
+      onSaved();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Could not save programme.');
+    } finally {
+      setUploading(false);
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-[80] flex justify-end bg-[#1F1B18]/35">
+      <form onSubmit={submit} className="h-full w-full max-w-xl overflow-y-auto bg-[#FAF7F0] p-5 shadow-xl sm:p-7">
+        <div className="flex items-center justify-between">
+          <div><p className="text-xs text-[#1F1B18]/55">/{row.slug}</p><h2 className="mt-1 font-serif text-2xl font-semibold">Edit programme</h2></div>
+          <button type="button" onClick={onClose} aria-label="Close"><X className="h-5 w-5" /></button>
+        </div>
+        <div className="mt-6 space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="text-xs font-bold">Title<input value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} className="mt-2 h-11 w-full rounded-sm border border-[#1F1B18]/20 px-3 text-sm" /></label>
+            <label className="text-xs font-bold">Category<select value={form.category_group} onChange={(event) => setForm({ ...form, category_group: event.target.value })} className="mt-2 h-11 w-full rounded-sm border border-[#1F1B18]/20 px-3 text-sm">{PROGRAMME_CATEGORY_GROUPS.map((category) => <option key={category}>{category}</option>)}</select></label>
+          </div>
+          <label className="block text-xs font-bold">Short description<textarea rows={2} value={form.short_description} onChange={(event) => setForm({ ...form, short_description: event.target.value })} className="mt-2 w-full rounded-sm border border-[#1F1B18]/20 px-3 py-2 text-sm" /></label>
+          <label className="block text-xs font-bold">Overview<textarea rows={7} value={form.overview} onChange={(event) => setForm({ ...form, overview: event.target.value })} className="mt-2 w-full rounded-sm border border-[#1F1B18]/20 px-3 py-2 text-sm" /></label>
+          <label className="block text-xs font-bold">Skills taught<textarea rows={5} value={form.skills_taught} onChange={(event) => setForm({ ...form, skills_taught: event.target.value })} className="mt-2 w-full rounded-sm border border-[#1F1B18]/20 px-3 py-2 text-sm" /><span className="mt-1 block font-normal text-[#1F1B18]/55">One skill per line.</span></label>
+          <label className="block text-xs font-bold">Enterprise pathways<textarea rows={5} value={form.enterprise_pathways} onChange={(event) => setForm({ ...form, enterprise_pathways: event.target.value })} className="mt-2 w-full rounded-sm border border-[#1F1B18]/20 px-3 py-2 text-sm" /><span className="mt-1 block font-normal text-[#1F1B18]/55">One pathway per line.</span></label>
+          {preview && <img src={preview} alt="Programme preview" className="h-48 w-full rounded-sm object-cover" />}
+          <label className="block text-xs font-bold">Replace image<input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml" onChange={(event) => { const next = event.target.files?.[0] ?? null; setFile(next); if (next) setPreview(URL.createObjectURL(next)); }} className="mt-2 block w-full text-sm" /></label>
+          {uploading && <p role="status" className="text-sm text-[#1A2E4C]">Uploading image...</p>}
+          <label className="block text-xs font-bold">Image alt text<input value={form.image_alt} onChange={(event) => setForm({ ...form, image_alt: event.target.value })} className="mt-2 h-11 w-full rounded-sm border border-[#1F1B18]/20 px-3 text-sm" /></label>
+          <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-bold">Sort order<input type="number" min="0" value={form.sort_order} onChange={(event) => setForm({ ...form, sort_order: Number(event.target.value) })} className="mt-2 h-11 w-full rounded-sm border border-[#1F1B18]/20 px-3 text-sm" /></label><label className="flex items-end gap-2 pb-3 text-sm"><input type="checkbox" checked={form.is_published} onChange={(event) => setForm({ ...form, is_published: event.target.checked })} />Published</label></div>
+          {error && <p role="alert" className="text-sm text-[#A8432A]">{error}</p>}
+          <div className="flex gap-3 border-t border-[#1F1B18]/10 pt-5"><button type="submit" disabled={saving} className="min-h-11 rounded-sm bg-[#1A2E4C] px-5 text-sm font-bold text-white disabled:opacity-50">{saving ? 'Saving...' : 'Save programme'}</button><button type="button" onClick={onClose} className="min-h-11 px-3 text-sm font-bold underline underline-offset-4">Cancel</button></div>
+        </div>
+      </form>
     </div>
   );
 }
